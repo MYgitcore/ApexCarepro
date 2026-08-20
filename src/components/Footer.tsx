@@ -15,22 +15,20 @@ export default function Footer() {
             Professional air duct cleaning and HVAC restoration services. We improve your indoor air quality and system efficiency.
           </p>
           <div className="flex items-center gap-4">
-            <a href="#" className="p-2 bg-slate-800 rounded-full hover:bg-blue-600 hover:text-white transition-all">
+            <a href="https://www.facebook.com/ApexDuctCleaningUSA/" className="p-2 bg-slate-800 rounded-full hover:bg-blue-600 hover:text-white transition-all">
               <Facebook size={18} />
             </a>
             <a href="#" className="p-2 bg-slate-800 rounded-full hover:bg-blue-600 hover:text-white transition-all">
               <Twitter size={18} />
             </a>
-            <a href="#" className="p-2 bg-slate-800 rounded-full hover:bg-blue-600 hover:text-white transition-all">
+            <a href="https://www.instagram.com/apexduct.cleaning" className="p-2 bg-slate-800 rounded-full hover:bg-blue-600 hover:text-white transition-all">
               <Instagram size={18} />
             </a>
             <a href="#" className="p-2 bg-slate-800 rounded-full hover:bg-blue-600 hover:text-white transition-all">
               <Linkedin size={18} />
             </a>
           </div>
-        </div>
-
-        {/* Quick Links */}
+        </div>        {/* Quick Links */}
         <div className="flex flex-col gap-6">
           <h4 className="text-white font-bold text-lg">Quick Links</h4>
           <ul className="flex flex-col gap-4">
