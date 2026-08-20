@@ -329,27 +329,27 @@ export default function Contact() {
               <h3 className="text-xl font-bold mb-6">Connect With Us</h3>
               <div className="flex gap-4">
                 {[
-                  { icon: Facebook, label: 'Facebook' },
-                  { icon: Twitter, label: 'Twitter' },
-                  { icon: Instagram, label: 'Instagram' },
-                  { icon: Linkedin, label: 'LinkedIn' },
+                  { icon: Facebook, label: 'Facebook', href: 'https://www.facebook.com/ApexDuctCleaningUSA' },
+                  { icon: Twitter, label: 'Twitter', href: '#' },
+                  { icon: Instagram, label: 'Instagram', href: 'https://www.instagram.com/apexduct.cleaning' },
+                  { icon: Linkedin, label: 'LinkedIn', href: '#' },
                 ].map((social) => (
                   <a
                     key={social.label}
-                    href="#"
+                    href={social.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
                     className="w-12 h-12 rounded-xl bg-white/20 flex items-center justify-center hover:bg-white/40 transition-all active:scale-90"
                     aria-label={social.label}
                   >
                     <social.icon size={24} />
                   </a>
                 ))}
-              </div>
+            </div>
               <p className="mt-6 text-blue-100 text-sm leading-relaxed">
                 Follow us for air quality tips, special offers, and behind-the-scenes looks at our restoration projects.
               </p>
             </div>
-          </div>
-        </div>
 
         {/* ✅ Trust Badges Section */}
         <div className="mt-16 pt-16 border-t border-gray-200">
