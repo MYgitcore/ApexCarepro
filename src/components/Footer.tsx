@@ -15,9 +15,14 @@ export default function Footer() {
             Professional air duct cleaning and HVAC restoration services. We improve your indoor air quality and system efficiency.
           </p>
           <div className="flex items-center gap-4">
-            <a href="#" className="p-2 bg-slate-800 rounded-full hover:bg-blue-600 hover:text-white transition-all">
-              <Facebook size={18} />
-            </a>
+           <a
+  href="https://www.facebook.com/ApexDuctCleaningUSA/"
+  target="_blank"
+  rel="noopener noreferrer"
+  className="p-2 bg-slate-800 rounded-full hover:bg-blue-600 hover:text-white transition-all"
+>
+  <Facebook size={18} />
+</a>
             <a href="#" className="p-2 bg-slate-800 rounded-full hover:bg-blue-600 hover:text-white transition-all">
               <Twitter size={18} />
             </a>
