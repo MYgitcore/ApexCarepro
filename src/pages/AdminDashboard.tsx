@@ -246,13 +246,13 @@ function DashboardOverview({ showConfirm }: { showConfirm: (title: string, messa
               let content = {};
               if (page === 'homepage') {
                 content = {
-                  hero: { title: 'Breathe Cleaner Air with Apex Care Pro', description: 'Expert air duct cleaning and HVAC restoration.', badge: 'Certified Professionals', image: 'https://images.unsplash.com/photo-1581094288338-2314dddb79a8?auto=format&fit=crop&q=80' },
-                  stats: [{ label: 'Happy Clients', value: '5k+' }, { label: 'Years Exp', value: '15+' }, { label: 'Rating', value: '4.9/5' }]
+                  hero: { title: 'Breathe Cleaner Air with Apex Duct Cleaning', description: 'Expert air duct cleaning and HVAC restoration.', badge: 'Certified Professionals', image: 'https://images.unsplash.com/photo-1581094288338-2314dddb79a8?auto=format&fit=crop&q=80' },
+                  stats: [{ label: 'Happy Clients', value: '5k+' }, { label: 'Years Exp', value: '15+' }, { label: 'Rating', value: 'Pay After' }]
                 };
               } else if (page === 'about') {
-                content = { story: { title: 'Our Mission', description1: 'Dedicated to pure air.', image: 'https://picsum.photos/seed/about/800/600' } };
+                content = { story: { title: 'Our Mission', description1: 'Dedicated to pure air.', image: '/images/apex-branded-truck-houston.webp' } };
               } else if (page === 'contact') {
-                content = { info: { title: 'Get in Touch', phone: '888-850-5817', email: 'info@apexductcleaning.com', address: '123 Air Way, Houston, TX' } };
+                content = { info: { title: 'Get in Touch', phone: '(608) 925-0728', email: 'info@apexductcleaning.com', address: 'Serving Houston, TX & Nationwide USA Partner Cities' } };
               }
               await updateDoc(doc(db, 'page_content', page), content).catch(async () => {
                 const { setDoc } = await import('firebase/firestore');
@@ -1485,14 +1485,14 @@ function PageContentManager({ showConfirm }: { showConfirm: (title: string, mess
       initialContent = {
         hero: {
           badge: 'Certified HVAC Professionals',
-          title: 'Breathe Cleaner Air with Apex Care Pro',
+          title: 'Breathe Cleaner Air with Apex Duct Cleaning',
           description: 'Professional air duct cleaning and HVAC restoration services for homes and businesses. We improve your health and save you money.',
           image: 'https://q3zyn4woatazi.ok.kimi.link/images/hero-technician.jpg'
         },
         whyChooseUs: [
           { title: 'Before & After Photo Proof', description: 'We document our work with high-resolution photos so you can see the results for yourself.', iconName: 'Camera' },
-          { title: '127-Point Cleaning Checklist', description: 'Our rigorous inspection and cleaning protocol ensures no detail is overlooked.', iconName: 'ClipboardCheck' },
-          { title: 'Certified & Insured Technicians', description: 'Our team is NADCA certified and fully insured for your complete peace of mind.', iconName: 'Award' },
+          { title: 'Detailed Cleaning Checklist', description: 'Our rigorous inspection and cleaning protocol ensures no detail is overlooked.', iconName: 'ClipboardCheck' },
+          { title: 'Certified & Insured Technicians', description: 'Our team is performed to NADCA (ACR) industry standards by vetted, certified technicians for your complete peace of mind.', iconName: 'Award' },
           { title: 'Upfront Honest Pricing', description: 'No hidden fees or surprise upcharges. We provide clear, detailed quotes before any work begins.', iconName: 'BadgeDollarSign' },
         ],
         testimonials: [
@@ -1503,12 +1503,12 @@ function PageContentManager({ showConfirm }: { showConfirm: (title: string, mess
         stats: [
           { label: 'Years Experience', value: '15+' },
           { label: 'Happy Clients', value: '5k+' },
-          { label: 'Average Rating', value: '4.9/5' },
+          { label: 'Average Rating', value: 'Pay After' },
         ],
         cta: {
           title: 'Ready for a Healthier Home Environment?',
           description: 'Contact us today for a free inspection and quote. Our experts are ready to help you breathe easier.',
-          phone: '888-850-5817'
+          phone: '(608) 925-0728'
         }
       };
     } else if (activeTab === 'about') {
@@ -1517,8 +1517,8 @@ function PageContentManager({ showConfirm }: { showConfirm: (title: string, mess
           badge: 'Our Story',
           title: 'Dedicated to Pure Air and Healthy Homes',
           description1: 'Founded in 2009, Apex Duct Cleaning started with a simple mission: to provide the highest quality air duct cleaning services using the most advanced technology available.',
-          description2: 'Over the years, we\'ve expanded our expertise to include full HVAC restoration, dryer vent cleaning, and specialized disaster recovery. Our team of NADCA-certified technicians is committed to excellence in every job, large or small.',
-          image: 'https://picsum.photos/seed/about/800/1000'
+          description2: 'Over the years, we\'ve expanded our expertise to include full HVAC restoration, dryer vent cleaning, and specialized disaster recovery. Our team of vetted, certified technicians working to NADCA (ACR) industry standards is committed to excellence in every job, large or small.',
+          image: '/images/apex-branded-truck-houston.webp'
         },
         stats: [
           { label: 'Years Experience', value: '15+', iconName: 'Award' },
@@ -1566,8 +1566,8 @@ function PageContentManager({ showConfirm }: { showConfirm: (title: string, mess
         info: {
           title: 'Get in Touch',
           description: 'Have questions about our services or need to schedule an inspection? Our team is here to help you breathe easier.',
-          address: '123 Air Quality Way, Suite 100, Houston, TX 77001',
-          phone: '888-850-5817',
+          address: 'Serving Houston, TX & Nationwide USA Partner Cities',
+          phone: '(608) 925-0728',
           email: 'info@apexductcleaning.com',
           hours: 'Mon-Fri: 8am - 6pm, Sat: 9am - 2pm'
         }
@@ -2041,9 +2041,9 @@ function SettingsManager() {
       } else {
         setSettings({
           contact: {
-            phone: '888-850-5817',
+            phone: '(608) 925-0728',
             email: 'info@apexductcleaning.com',
-            address: '123 Clean Air Way, Suite 100, Houston, TX 77001'
+            address: 'Serving Houston, TX & Nationwide USA Partner Cities'
           },
           social: {
             facebook: '',

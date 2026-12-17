@@ -65,7 +65,7 @@ export default function About() {
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               {[
                 'Family Owned & Operated',
-                'NADCA Certified Technicians',
+                'Vetted, Certified Technicians',
                 'State-of-the-Art Equipment',
                 'Eco-Friendly Solutions',
               ].map((item) => (
@@ -177,7 +177,7 @@ export default function About() {
                 transition={{ delay: 0.1 }}
                 className="text-lg text-slate-600"
               >
-                Dedicated, NADCA-certified technicians with years of experience in HVAC restoration and air quality solutions.
+                Dedicated, vetted, certified technicians working to NADCA (ACR) industry standards with years of experience in HVAC restoration and air quality solutions.
               </motion.p>
             </div>
 

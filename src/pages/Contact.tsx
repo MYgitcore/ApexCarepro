@@ -102,7 +102,7 @@ export default function Contact() {
       description: 'Have questions about our services or need to schedule an inspection? Our team is here to help you breathe easier.',
       phone: '(608) 925-0728',
       email: 'info@apexductcleaning.com',
-      address: '123 Air Quality Way, Suite 100, Houston, TX 77001'
+      address: 'Serving Houston, TX & Nationwide USA Partner Cities'
     }),
     phone: '(608) 925-0728'
   };
@@ -302,7 +302,7 @@ export default function Contact() {
                 referrerPolicy="no-referrer"
                 loading="lazy"
                 onError={(e) => {
-                  (e.target as HTMLImageElement).src = 'https://picsum.photos/seed/hvac-support/800/600';
+                  (e.target as HTMLImageElement).src = '/images/apex-technician-vacuum-equipment.webp';
                 }}
               />
               <div className="absolute inset-0 flex flex-col items-center justify-center p-8 text-center bg-slate-900/40 backdrop-blur-[2px]">
@@ -364,7 +364,7 @@ export default function Contact() {
           </motion.div>
 
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6">
-            {/* Badge 1: NADCA Certified */}
+            {/* Standards badge */}
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
@@ -376,7 +376,7 @@ export default function Contact() {
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
                 </svg>
               </div>
-              <span className="text-xs md:text-sm font-bold text-slate-700 text-center">NADCA Certified</span>
+              <span className="text-xs md:text-sm font-bold text-slate-700 text-center">NADCA (ACR) Standards</span>
               <span className="text-xs text-slate-500 text-center">Industry Standard</span>
             </motion.div>
 
@@ -392,8 +392,8 @@ export default function Contact() {
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
                 </svg>
               </div>
-              <span className="text-xs md:text-sm font-bold text-slate-700 text-center">Licensed & Insured</span>
-              <span className="text-xs text-slate-500 text-center">Full Protection</span>
+              <span className="text-xs md:text-sm font-bold text-slate-700 text-center">Written Scope First</span>
+              <span className="text-xs text-slate-500 text-center">No Surprise Charges</span>
             </motion.div>
 
             {/* Badge 3: 5-Star Service */}
@@ -408,8 +408,8 @@ export default function Contact() {
                   <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
                 </svg>
               </div>
-              <span className="text-xs md:text-sm font-bold text-slate-700 text-center">5-Star Service</span>
-              <span className="text-xs text-slate-500 text-center">★★★★★ 4.9/5</span>
+              <span className="text-xs md:text-sm font-bold text-slate-700 text-center">Clean & Professional</span>
+              <span className="text-xs text-slate-500 text-center">Pay After Job Done</span>
             </motion.div>
 
             {/* Badge 4: No Hidden Charges */}
@@ -430,6 +430,8 @@ export default function Contact() {
           </div>
         </div>
       </div>
+      </div>
     </div>
+      </div>
   );
 }

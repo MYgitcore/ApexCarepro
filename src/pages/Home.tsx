@@ -73,13 +73,13 @@ const whyChooseUs = [
     icon: Camera,
   },
   {
-    title: '127-Point Cleaning Checklist',
+    title: 'Detailed Cleaning Checklist',
     description: 'Our rigorous inspection and cleaning protocol ensures no detail is overlooked.',
     icon: ClipboardCheck,
   },
   {
     title: 'Certified & Insured Technicians',
-    description: 'Our team is NADCA certified and fully insured for your complete peace of mind.',
+    description: 'Our team is performed to NADCA (ACR) industry standards by vetted, certified technicians for your complete peace of mind.',
     icon: Award,
   },
   {
@@ -165,14 +165,14 @@ export default function Home() {
 
   const rawHero = pageContent?.hero || {
     badge: 'Certified HVAC Professionals',
-    title: 'Breathe Cleaner Air with Apex Care Pro',
+    title: 'Breathe Cleaner Air with Apex Duct Cleaning',
     description: 'Professional air duct cleaning and HVAC restoration services for homes and businesses. We improve your health and save you money.',
     image: 'https://q3zyn4woatazi.ok.kimi.link/images/hero-technician.jpg'
   };
 
   const heroContent = {
     ...rawHero,
-    title: rawHero.title?.replace('AirCare Pro', 'Apex Care Pro').replace('ApexCare Pro', 'Apex Care Pro') || 'Breathe Cleaner Air with Apex Care Pro'
+    title: rawHero.title?.replace('Apex Duct Cleaning', 'Apex Duct Cleaning').replace('Apex Duct Cleaning', 'Apex Duct Cleaning') || 'Breathe Cleaner Air with Apex Duct Cleaning'
   };
 
   const whyChooseUsContent = pageContent?.whyChooseUs || [
@@ -182,13 +182,13 @@ export default function Home() {
       iconName: 'Camera',
     },
     {
-      title: '127-Point Cleaning Checklist',
+      title: 'Detailed Cleaning Checklist',
       description: 'Our rigorous inspection and cleaning protocol ensures no detail is overlooked.',
       iconName: 'ClipboardCheck',
     },
     {
       title: 'Certified & Insured Technicians',
-      description: 'Our team is NADCA certified and fully insured for your complete peace of mind.',
+      description: 'Our team is performed to NADCA (ACR) industry standards by vetted, certified technicians for your complete peace of mind.',
       iconName: 'Award',
     },
     {
@@ -222,7 +222,7 @@ export default function Home() {
   const statsContent = pageContent?.stats || [
     { label: 'Years Experience', value: '15+' },
     { label: 'Happy Clients', value: '5k+' },
-    { label: 'Average Rating', value: '4.9/5' },
+    { label: 'Average Rating', value: 'Pay After' },
   ];
 
   const ctaContent = {
@@ -251,7 +251,7 @@ export default function Home() {
           "telephone": ctaContent.phone,
           "address": {
             "@type": "PostalAddress",
-            "streetAddress": "123 Clean Air Way",
+            
             "addressLocality": "Houston",
             "addressRegion": "TX",
             "postalCode": "77001",

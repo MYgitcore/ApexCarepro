@@ -1,134 +1,51 @@
 import { Link, useLocation } from 'react-router-dom';
-import { Menu, X, LayoutDashboard, MessageCircle } from 'lucide-react';
-import { useState, useEffect } from 'react';
-import { cn } from '../lib/utils';
-import { motion, AnimatePresence } from 'motion/react';
+import { Menu, X, ChevronDown } from 'lucide-react';
+import { useEffect, useState } from 'react';
 import Logo from './Logo';
-import { useAuth } from '../context/AuthContext';
 
-const navLinks = [
-  { name: 'Home', path: '/' },
-  { name: 'About', path: '/about' },
-  { name: 'Services', path: '/services' },
-  { name: 'Blog', path: '/blog' },
-  { name: 'Contact', path: '/contact' },
+const services = [
+  { name: 'Air Duct Cleaning', path: '/air-duct-cleaning-houston/' },
+  { name: 'Dryer Vent Cleaning', path: '/dryer-vent-cleaning-houston/' },
+  { name: 'Commercial', path: '/commercial-air-duct-cleaning/' },
 ];
 
 export default function Navbar() {
-  const [isOpen, setIsOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
+  const [open, setOpen] = useState(false);
+  const [drop, setDrop] = useState(false);
   const location = useLocation();
-  const { isAuthenticated } = useAuth();
-
-  useEffect(() => {
-    const handleScroll = () => {
-      setScrolled(window.scrollY > 20);
-    };
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
-
-  useEffect(() => {
-    setIsOpen(false);
-  }, [location]);
-
+  useEffect(() => { setOpen(false); setDrop(false); }, [location]);
+  const linkCls = 'text-sm font-semibold text-slate-700 hover:text-[#0052CC]';
   return (
-    <nav
-      className={cn(
-        'fixed top-0 left-0 w-full z-50 transition-all duration-300',
-        scrolled ? 'bg-white/90 backdrop-blur-md shadow-sm py-3' : 'bg-transparent py-5'
-      )}
-    >
-      <div className="container mx-auto px-4 flex items-center justify-between">
-        <Link to="/">
-          <Logo />
-        </Link>
-
-        {/* Desktop Nav */}
-        <div className="hidden md:flex items-center gap-8">
-          {navLinks.map((link) => (
-            <Link
-              key={link.path}
-              to={link.path}
-              className={cn(
-                'text-sm font-medium transition-colors hover:text-blue-600',
-                location.pathname === link.path ? 'text-blue-600' : 'text-slate-600'
-              )}
-            >
-              {link.name}
-            </Link>
-          ))}
-          <Link
-            to="/contact"
-            className="bg-blue-600 text-white px-5 py-2.5 rounded-full text-sm font-semibold hover:bg-blue-700 transition-all hover:shadow-lg active:scale-95"
-          >
-            Request Service
-          </Link>
-          <div className="flex items-center gap-2 border-l border-slate-200 pl-6 ml-2">
-            <MessageCircle className="text-blue-500 shrink-0" size={20} />
-            <a
-              href="https://wa.me/16089250728?text=Hello%2C%20I%27m%20interested%20in%20your%20duct%20cleaning%20services"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-slate-800 font-bold hover:text-blue-600 transition-colors"
-            >
-              (608) 925-0728
-            </a>
+    <header className="fixed left-0 top-0 z-50 w-full border-b border-[#EBF3FA] bg-white/95 shadow-sm backdrop-blur">
+      <div className="container mx-auto flex items-center justify-between px-4 py-2.5">
+        <Link to="/" aria-label="Apex Duct Cleaning home"><Logo /></Link>
+        <nav className="hidden items-center gap-7 lg:flex" aria-label="Main">
+          <Link className={linkCls} to="/">Home</Link>
+          <div className="relative">
+            <button className={`${linkCls} flex items-center gap-1`} onClick={() => setDrop(!drop)} aria-expanded={drop}>Services <ChevronDown size={16} /></button>
+            {drop && <div className="absolute left-0 top-8 w-60 rounded-2xl border border-slate-200 bg-white p-2 shadow-lg">
+              {services.map((s) => <Link key={s.path} to={s.path} className="block rounded-xl px-3 py-2.5 font-semibold text-slate-700 hover:bg-[#EBF3FA] hover:text-[#0052CC]">{s.name}</Link>)}
+            </div>}
           </div>
-        </div>
-
-        {/* Mobile Toggle */}
-        <button
-          className="md:hidden p-2 text-slate-600"
-          onClick={() => setIsOpen(!isOpen)}
-        >
-          {isOpen ? <X size={24} /> : <Menu size={24} />}
-        </button>
+          <Link className={linkCls} to="/air-duct-cleaning-cost-houston/">Pricing</Link>
+          <Link className={linkCls} to="/about/">About</Link>
+          <Link className={linkCls} to="/contact/">Contact</Link>
+          <a href="#quote" className="rounded-full bg-[#0052CC] px-5 py-2.5 text-sm font-bold text-white hover:bg-[#0B2545]">Free Quote</a>
+        </nav>
+        <button className="p-2 text-[#0B2545] lg:hidden" onClick={() => setOpen(!open)} aria-label="Menu">{open ? <X size={26} /> : <Menu size={26} />}</button>
       </div>
-
-      {/* Mobile Nav */}
-      <AnimatePresence>
-        {isOpen && (
-          <motion.div
-            initial={{ opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: 'auto' }}
-            exit={{ opacity: 0, height: 0 }}
-            className="md:hidden bg-white border-t border-slate-100 overflow-hidden"
-          >
-            <div className="container mx-auto px-4 py-6 flex flex-col gap-4">
-              {navLinks.map((link) => (
-                <Link
-                  key={link.path}
-                  to={link.path}
-                  className={cn(
-                    'text-lg font-medium py-2',
-                    location.pathname === link.path ? 'text-blue-600' : 'text-slate-600'
-                  )}
-                >
-                  {link.name}
-                </Link>
-              ))}
-              <Link
-                to="/contact"
-                className="bg-blue-600 text-white px-5 py-3 rounded-xl text-center font-semibold hover:bg-blue-700 transition-all"
-              >
-                Request Service
-              </Link>
-              <div className="flex items-center justify-center gap-2 mt-4 pb-2">
-                <MessageCircle className="text-blue-500 shrink-0" size={20} />
-                <a
-                  href="https://wa.me/16089250728?text=Hello%2C%20I%27m%20interested%20in%20your%20duct%20cleaning%20services"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-slate-800 font-bold hover:text-blue-600 transition-colors"
-                >
-                  (608) 925-0728
-                </a>
-              </div>
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
-    </nav>
+      {open && (
+        <nav className="border-t border-[#EBF3FA] bg-white px-4 py-4 lg:hidden" aria-label="Mobile">
+          <div className="flex flex-col gap-1 text-lg font-semibold text-slate-800">
+            <Link className="py-2" to="/">Home</Link>
+            {services.map((s) => <Link key={s.path} className="py-2 pl-4 text-base" to={s.path}>{s.name}</Link>)}
+            <Link className="py-2" to="/air-duct-cleaning-cost-houston/">Pricing</Link>
+            <Link className="py-2" to="/about/">About</Link>
+            <Link className="py-2" to="/contact/">Contact</Link>
+            <a href="#quote" onClick={() => setOpen(false)} className="mt-2 rounded-xl bg-[#0052CC] px-5 py-3.5 text-center font-bold text-white">Free Quote</a>
+          </div>
+        </nav>
+      )}
+    </header>
   );
 }

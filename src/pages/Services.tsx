@@ -239,7 +239,7 @@ export default function Services() {
           </div>
           <div className="lg:w-1/2 relative">
             <div className="rounded-3xl overflow-hidden shadow-2xl">
-              <img src="https://picsum.photos/seed/process/800/1000" alt="Our process" className="w-full h-auto" referrerPolicy="no-referrer" loading="lazy" />
+              <img src="/images/rotary-brush-duct-cleaning.webp" alt="Our process" className="w-full h-auto" referrerPolicy="no-referrer" loading="lazy" />
             </div>
             <div className="absolute -bottom-10 -right-10 bg-white p-8 rounded-3xl shadow-xl border border-slate-100 hidden md:block">
               <div className="flex items-center gap-4">
