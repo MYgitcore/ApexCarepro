@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { motion } from 'motion/react';
 import { useSearchParams } from 'react-router-dom';
-import { Phone, Mail, MapPin, Send, CheckCircle, Facebook, Twitter, Instagram, Linkedin, Loader2, MessageCircle } from 'lucide-react';
+import { Phone, Mail, MapPin, Send, CheckCircle, CheckCircle2, Lock, Star, ShieldCheck, Facebook, Twitter, Instagram, Linkedin, Loader2, MessageCircle } from 'lucide-react';
 import { db, handleFirestoreError, OperationType } from '../lib/firebase';
 import { collection, doc, onSnapshot, query, orderBy } from 'firebase/firestore';
 import { Service } from '../types';
@@ -117,6 +117,13 @@ export default function Contact() {
     { icon: MessageCircle, label: 'WhatsApp', value: '(608) 925-0728', href: 'https://wa.me/16089250728?text=Hello%2C%20I%27m%20interested%20in%20your%20duct%20cleaning%20services', color: 'bg-blue-100 text-blue-600' },
     { icon: Mail, label: 'Email Us', value: contactInfo.email, href: `mailto:${contactInfo.email}`, color: 'bg-blue-100 text-blue-600' },
     { icon: MapPin, label: 'Visit Us', value: contactInfo.address, color: 'bg-blue-100 text-blue-600' },
+  ];
+
+  const whyChooseUs = [
+    { icon: CheckCircle2, title: 'NADCA (ACR) Standards', sub: 'Industry Standard', card: 'bg-blue-50/70 border-blue-100 hover:border-blue-200', tile: 'bg-blue-100 text-blue-600' },
+    { icon: Lock, title: 'Written Scope First', sub: 'No Surprise Charges', card: 'bg-sky-50/70 border-sky-100 hover:border-sky-200', tile: 'bg-sky-100 text-sky-600' },
+    { icon: Star, title: 'Clean & Professional', sub: 'Pay After Job Done', card: 'bg-amber-50/80 border-amber-100 hover:border-amber-200', tile: 'bg-amber-100 text-amber-500' },
+    { icon: ShieldCheck, title: 'No Hidden Charges', sub: 'Pay After Job Done', card: 'bg-green-50/70 border-green-100 hover:border-green-200', tile: 'bg-green-100 text-green-600' },
   ];
 
   return (
@@ -350,88 +357,42 @@ export default function Contact() {
                 Follow us for air quality tips, special offers, and behind-the-scenes looks at our restoration projects.
               </p>
             </div>
-
-        {/* ✅ Trust Badges Section */}
-        <div className="mt-16 pt-16 border-t border-gray-200">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.3 }}
-            className="text-center mb-12"
-          >
-            <h2 className="text-3xl md:text-4xl font-bold text-slate-900 mb-3">Why Choose Us?</h2>
-            <p className="text-lg text-slate-600">Trusted by thousands for professional service and quality</p>
-          </motion.div>
-
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6">
-            {/* Standards badge */}
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.4 }}
-              className="flex flex-col items-center p-4 md:p-6 rounded-2xl md:rounded-3xl bg-blue-50/50 hover:bg-blue-50 transition-all group border border-blue-100/50 hover:border-blue-200 hover:shadow-lg"
-            >
-              <div className="w-12 h-12 md:w-14 md:h-14 bg-blue-600/10 rounded-full flex items-center justify-center mb-3 md:mb-4 group-hover:scale-110 transition-all">
-                <svg className="w-6 h-6 md:w-7 md:h-7 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
-                </svg>
-              </div>
-              <span className="text-xs md:text-sm font-bold text-slate-700 text-center">NADCA (ACR) Standards</span>
-              <span className="text-xs text-slate-500 text-center">Industry Standard</span>
-            </motion.div>
-
-            {/* Badge 2: Licensed & Insured */}
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.5 }}
-              className="flex flex-col items-center p-4 md:p-6 rounded-2xl md:rounded-3xl bg-blue-50/50 hover:bg-blue-50 transition-all group border border-blue-100/50 hover:border-blue-200 hover:shadow-lg"
-            >
-              <div className="w-12 h-12 md:w-14 md:h-14 bg-blue-600/10 rounded-full flex items-center justify-center mb-3 md:mb-4 group-hover:scale-110 transition-all">
-                <svg className="w-6 h-6 md:w-7 md:h-7 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
-                </svg>
-              </div>
-              <span className="text-xs md:text-sm font-bold text-slate-700 text-center">Written Scope First</span>
-              <span className="text-xs text-slate-500 text-center">No Surprise Charges</span>
-            </motion.div>
-
-            {/* Badge 3: 5-Star Service */}
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.6 }}
-              className="flex flex-col items-center p-4 md:p-6 rounded-2xl md:rounded-3xl bg-yellow-50/50 hover:bg-yellow-50 transition-all group border border-yellow-100/50 hover:border-yellow-200 hover:shadow-lg"
-            >
-              <div className="w-12 h-12 md:w-14 md:h-14 bg-yellow-500/10 rounded-full flex items-center justify-center mb-3 md:mb-4 group-hover:scale-110 transition-all">
-                <svg className="w-6 h-6 md:w-7 md:h-7 text-yellow-500" fill="currentColor" viewBox="0 0 20 20">
-                  <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
-                </svg>
-              </div>
-              <span className="text-xs md:text-sm font-bold text-slate-700 text-center">Clean & Professional</span>
-              <span className="text-xs text-slate-500 text-center">Pay After Job Done</span>
-            </motion.div>
-
-            {/* Badge 4: No Hidden Charges */}
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.7 }}
-              className="flex flex-col items-center p-4 md:p-6 rounded-2xl md:rounded-3xl bg-green-50/50 hover:bg-green-50 transition-all group border border-green-100/50 hover:border-green-200 hover:shadow-lg"
-            >
-              <div className="w-12 h-12 md:w-14 md:h-14 bg-green-500/10 rounded-full flex items-center justify-center mb-3 md:mb-4 group-hover:scale-110 transition-all">
-                <svg className="w-6 h-6 md:w-7 md:h-7 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
-                </svg>
-              </div>
-              <span className="text-xs md:text-sm font-bold text-slate-700 text-center">No Hidden Charges</span>
-              <span className="text-xs text-slate-500 text-center">Pay After Job Done</span>
-            </motion.div>
           </div>
         </div>
-      </div>
+
+        {/* Why Choose Us — below the contact form */}
+        <section aria-labelledby="why-choose-us" className="mt-20 md:mt-24 pt-16 md:pt-20 border-t border-slate-200 pb-4">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: '-80px' }}
+            transition={{ duration: 0.5 }}
+            className="text-center max-w-3xl mx-auto mb-12 md:mb-14"
+          >
+            <h2 id="why-choose-us" className="text-4xl md:text-5xl font-extrabold text-[#0B2545] tracking-tight">Why Choose Us?</h2>
+            <p className="text-lg md:text-xl text-slate-600 mt-4 leading-relaxed">Professional service, written scope and pay-after-job-done peace of mind</p>
+          </motion.div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 md:gap-6 max-w-6xl mx-auto">
+            {whyChooseUs.map((item, i) => (
+              <motion.div
+                key={item.title}
+                initial={{ opacity: 0, y: 24 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: '-60px' }}
+                transition={{ duration: 0.45, delay: i * 0.08 }}
+                className={`flex flex-col items-center text-center px-6 py-10 md:py-12 rounded-[32px] border transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-slate-900/5 ${item.card}`}
+              >
+                <div className={`w-16 h-16 md:w-[72px] md:h-[72px] rounded-full flex items-center justify-center mb-6 ${item.tile}`}>
+                  <item.icon size={32} strokeWidth={2.2} aria-hidden="true" />
+                </div>
+                <h3 className="text-xl md:text-2xl font-extrabold text-[#0B2545] leading-snug">{item.title}</h3>
+                <p className="text-base md:text-lg text-slate-500 mt-2 leading-relaxed">{item.sub}</p>
+              </motion.div>
+            ))}
+          </div>
+        </section>
       </div>
     </div>
-      </div>
   );
 }
