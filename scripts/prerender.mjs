@@ -16,10 +16,62 @@ function schema(page){
   if(page.service){ const s={"@type":"Service","name":page.h1,"serviceType":page.service,"provider":{"@id":"https://apexductcleaning.com/#business"},"areaServed":{"@type":"City","name":"Houston","addressRegion":"TX"},"url":url,"description":page.answer}; if(page.price) s.offers={"@type":"Offer","priceCurrency":"USD","price":page.price,"description":"Starting price; written quote before work, pay after job done."}; graph.push(s); }
   return JSON.stringify({"@context":"https://schema.org","@graph":graph});
 }
+const CSS = `<style>
+*{box-sizing:border-box}body{margin:0;font-family:Inter,ui-sans-serif,system-ui,sans-serif;color:#0f172a;background:#fff;-webkit-font-smoothing:antialiased}
+a{text-decoration:none}.wrap{max-width:1280px;margin:0 auto;padding:0 16px}
+.hdr{position:fixed;top:0;left:0;right:0;z-index:50;background:rgba(255,255,255,.9);backdrop-filter:blur(8px);box-shadow:0 1px 3px rgba(15,23,42,.08)}
+.hdr-in{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 16px;max-width:1280px;margin:0 auto}
+.logo{display:flex;align-items:center;gap:10px;color:#0B2545;font-weight:900;text-transform:uppercase;letter-spacing:-.02em;line-height:1}
+.logo img{height:46px;width:auto}.logo small{display:block;font-size:9px;letter-spacing:.35em;margin-top:3px}.logo b{color:#0052CC}
+.nav{display:flex;gap:26px;align-items:center;font-size:14px;font-weight:500}.nav a{color:#475569}.nav a:hover{color:#2563eb}
+.pillbtn{background:#2563eb;color:#fff!important;padding:10px 20px;border-radius:999px;font-weight:600}
+.phone{color:#1e293b!important;font-weight:700;border-left:1px solid #e2e8f0;padding-left:22px}
+.hero{background:linear-gradient(135deg,#eff6ff,#fff 55%,#EBF3FA);padding:128px 0 72px}
+.hero-grid{display:grid;grid-template-columns:55% 45%;gap:44px;align-items:center}
+.badge{display:inline-flex;gap:8px;padding:8px 16px;background:#dbeafe;color:#1d4ed8;border-radius:999px;font-size:14px;font-weight:700}
+h1{font-size:clamp(2.35rem,5vw,3.75rem);line-height:1.08;letter-spacing:-.02em;font-weight:800;margin:22px 0 0}
+.sub{font-size:20px;color:#475569;line-height:1.6;max-width:36rem;margin:20px 0 0}
+.trust{display:flex;flex-wrap:wrap;gap:8px 20px;margin:20px 0 0;padding:0;list-style:none;font-size:14px;font-weight:600;color:#334155}
+.trust li:before{content:"✓ ";color:#2563eb;font-weight:800}
+.ctas{display:flex;gap:14px;flex-wrap:wrap;margin-top:28px}
+.btn1{background:#2563eb;color:#fff;padding:16px 32px;border-radius:999px;font-size:18px;font-weight:700;box-shadow:0 10px 24px rgba(37,99,235,.28)}
+.btn2{background:#fff;color:#0f172a;border:1px solid #e2e8f0;padding:16px 32px;border-radius:999px;font-size:18px;font-weight:700}
+.dispatch{font-size:14px;color:#64748b;font-weight:500;margin-top:20px}.dispatch a{color:#1e293b;font-weight:700}
+.hero-img{position:relative}.hero-img img{width:100%;aspect-ratio:5/4;object-fit:cover;border-radius:24px;border:8px solid #fff;box-shadow:0 25px 50px rgba(11,37,69,.22)}
+.float{position:absolute;left:20px;bottom:-18px;background:#fff;border:1px solid #f1f5f9;border-radius:16px;box-shadow:0 20px 40px rgba(11,37,69,.16);padding:12px 20px;display:flex;gap:12px;align-items:center}
+.float b{font-size:24px;color:#2563eb}.float span{font-size:14px;font-weight:700;line-height:1.25}.float small{color:#64748b;font-weight:600}
+.sec{padding:72px 0}.alt{background:#F4F8FE}.eyebrow{color:#2563eb;font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:14px}
+.answer{font-size:20px;color:#475569;line-height:1.65;max-width:48rem;margin:16px 0 0}
+.cards{display:grid;grid-template-columns:1fr 420px;gap:44px;align-items:start}
+.card{background:#fff;border:1px solid #f1f5f9;border-radius:32px;box-shadow:0 2px 10px rgba(11,37,69,.05);padding:36px;margin-bottom:28px}
+.card h2{font-size:30px;letter-spacing:-.02em;margin:10px 0 0}.card p{font-size:18px;color:#475569;line-height:1.65}
+.card img{width:100%;aspect-ratio:5/3;object-fit:cover;border-radius:24px;border:4px solid #fff;box-shadow:0 12px 28px rgba(11,37,69,.14);margin-top:20px}
+details{background:#F4F8FE;border:1px solid #f1f5f9;border-radius:24px;padding:18px 24px;margin-top:12px}
+summary{font-weight:700;cursor:pointer}details p{font-size:16px}
+.quote{background:#fff;border:1px solid #f1f5f9;border-radius:32px;box-shadow:0 24px 48px rgba(11,37,69,.12);padding:30px}
+.quote h2{margin:0;font-size:24px}.quote p{color:#475569;line-height:1.6}
+.cover{background:#0B2545;border-radius:40px;padding:52px 28px;text-align:center;color:#fff;box-shadow:0 25px 50px rgba(11,37,69,.25)}
+.cover h2{font-size:clamp(1.8rem,4vw,3rem);margin:14px 0 0;letter-spacing:-.02em}
+.city{display:inline-block;margin:4px;padding:8px 16px;border-radius:999px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.16);font-size:14px;font-weight:600}
+.ftr{background:#EBF3FA;border-top:4px solid #2196F3;padding:52px 0 36px;color:#334155}
+.ftr-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:36px}.ftr h3{color:#0B2545;margin:0 0 14px}
+.ftr a{color:#334155;font-weight:600;display:block;margin:8px 0}.ftr p{line-height:1.65}
+@media(max-width:1100px){.nav{display:none}}
+@media(max-width:860px){.hero{padding:104px 0 52px}.hero-grid,.cards{grid-template-columns:1fr}.ftr-grid{grid-template-columns:1fr 1fr}.sec{padding:52px 0}.card{padding:26px}.ctas a{flex:1;text-align:center}}
+</style>`;
+function header(){
+  return `<header class="hdr"><div class="hdr-in"><a class="logo" href="/"><img src="/images/apex-logo-transparent.png" alt="Apex Duct Cleaning logo" width="40" height="46"><span>Apex <b>Duct</b><small>Cleaning</small></span></a><nav class="nav"><a href="/">Home</a><a href="/air-duct-cleaning-houston/">Services</a><a href="/air-duct-cleaning-cost-houston/">Pricing</a><a href="/about/">About</a><a href="/contact/">Contact</a><a class="pillbtn" href="#quote">Free Quote</a><a class="phone" href="https://wa.me/16089250728">(608) 925-0728</a></nav></div></header>`;
+}
+function footer(){
+  return `<footer class="ftr"><div class="wrap"><div class="ftr-grid"><div><p><strong style="color:#0B2545">Apex Duct Cleaning</strong><br>${esc(site.tagline)}</p><p>Pay After Job Done — No Upfront Payment, Transparent Written Scope &amp; Fast WhatsApp Booking.</p></div><div><h3>Quick Links</h3><a href="/">Home</a><a href="/about/">About Us</a><a href="/air-duct-cleaning-cost-houston/">Pricing</a><a href="/contact/">Contact Us</a></div><div><h3>Services</h3><a href="/air-duct-cleaning-houston/">Air Duct Cleaning</a><a href="/dryer-vent-cleaning-houston/">Dryer Vent Cleaning</a><a href="/commercial-air-duct-cleaning/">Commercial Cleaning</a><a href="/air-duct-cleaning-cost-houston/">Cost &amp; Pricing</a></div><div><h3>Contact Info</h3><p>${esc(site.area)}</p><p>Nationwide / WhatsApp Dispatch Line<br><a href="https://wa.me/16089250728">(608) 925-0728</a></p><p><a href="mailto:info@apexductcleaning.com">info@apexductcleaning.com</a></p><p><strong>${esc(site.hours)}</strong></p></div></div><p style="margin-top:32px;font-size:14px">© Apex Duct Cleaning. All rights reserved. · <a style="display:inline" href="/privacy/">Privacy Policy</a> · <a style="display:inline" href="/terms/">Terms of Service</a></p></div></footer>`;
+}
 function body(page){
-  const sections = page.sections.map(s=>`<section><h2>${esc(s.h2)}</h2><p>${esc(s.body)}</p>${s.img?`<img src="${s.img}" alt="${esc(s.alt)}" width="900" height="720" loading="lazy">`:''}</section>`).join('\n');
+  const sections = page.sections.map((s,i)=>`<article class="card"><span class="eyebrow">Step ${String(i+1).padStart(2,'0')}</span><h2>${esc(s.h2)}</h2><p>${esc(s.body)}</p>${s.img?`<img src="${s.img}" alt="${esc(s.alt)}" width="900" height="720" loading="lazy">`:''}</article>`).join('\n');
   const faqs = (page.faqs||[]).map(f=>`<details><summary>${esc(f.q)}</summary><p>${esc(f.a)}</p></details>`).join('\n');
-  return `<header><nav><a href="/">Home</a> <a href="/air-duct-cleaning-houston/">Air Duct Cleaning</a> <a href="/dryer-vent-cleaning-houston/">Dryer Vent Cleaning</a> <a href="/commercial-air-duct-cleaning/">Commercial</a> <a href="/air-duct-cleaning-cost-houston/">Pricing</a> <a href="/about/">About</a> <a href="/contact/">Contact</a></nav></header><main><p>${esc(site.area)}</p><h1>${esc(page.h1)}</h1><p>${esc(page.answer)}</p>${page.badge?`<p><strong>${esc(page.badge)}</strong></p>`:''}<p>${esc(site.usp)}</p><p><a href="https://wa.me/16089250728">WhatsApp Now</a> <a href="#quote">60-Sec Quote</a></p><p>Nationwide / WhatsApp Dispatch Line: <a href="tel:+16089250728">(608) 925-0728</a> · ${esc(site.tagline)}</p>${page.heroImg?`<img src="${page.heroImg}" alt="${esc(page.heroAlt)}" width="1118" height="896">`:''}${sections}${faqs?`<section><h2>Frequently Asked Questions</h2>${faqs}</section>`:''}<p>${esc(site.nadca)}</p></main><footer><p>Apex Duct Cleaning — ${esc(site.tagline)}</p><p>${esc(site.area)}</p><p>Nationwide / WhatsApp Dispatch Line: (608) 925-0728</p><p>${esc(site.hours)}</p></footer>`;
+  const price = page.price ? `$${page.price}` : '$199';
+  const hero = page.heroImg ? `<section class="hero"><div class="wrap"><div class="hero-grid"><div>${page.badge?`<span class="badge">🛡 ${esc(page.badge)}</span>`:''}<h1>${esc(page.h1)}</h1><p class="sub">${esc(page.heroSub||page.answer)}</p><ul class="trust"><li>No Upfront Payment</li><li>Transparent Written Scope</li><li>Fast WhatsApp Booking</li></ul><div class="ctas"><a class="btn1" href="#quote">Request Service →</a><a class="btn2" href="https://wa.me/16089250728">WhatsApp Now</a></div><p class="dispatch">Nationwide / WhatsApp Dispatch Line: <a href="tel:+16089250728">(608) 925-0728</a> · ${esc(site.area)}</p></div><div class="hero-img"><img src="${page.heroImg}" alt="${esc(page.heroAlt)}" width="1118" height="896"><div class="float"><b>${price}</b><span>Starting Price<br><small>Pay After Job Done</small></span></div></div></div></div></section>` : '';
+  const intro = page.heroImg ? `<section class="sec"><div class="wrap"><span class="eyebrow">Overview</span><p class="answer">${esc(page.answer)}</p><p class="answer" style="font-weight:600;color:#1e293b">${esc(site.usp)}</p></div></section>` : `<section class="hero"><div class="wrap"><span class="eyebrow">Apex Duct Cleaning</span><h1>${esc(page.h1)}</h1><p class="sub">${esc(page.answer)}</p></div></section>`;
+  return `${CSS}${header()}<main>${hero}${intro}<section class="sec alt"><div class="wrap"><div class="cards"><div>${sections}${faqs?`<article class="card"><span class="eyebrow">Questions</span><h2>Frequently Asked Questions</h2>${faqs}</article>`:''}</div><aside><div class="quote" id="quote"><h2>Get My 60-Second Quote</h2><p>Pay After Job Done — No Upfront Payment. Message us your ZIP code and service on WhatsApp for a transparent written quote.</p><p><a class="btn1" style="display:block;text-align:center" href="https://wa.me/16089250728?text=Hi%20Apex%20Duct%20Cleaning%2C%20I%20need%20a%20quote.%20My%20ZIP%20is%3A">WhatsApp Now</a></p><p>Nationwide / WhatsApp Dispatch Line: <a href="tel:+16089250728"><strong>(608) 925-0728</strong></a></p></div><p class="card" style="margin-top:20px;font-size:14px;color:#475569;line-height:1.65">${esc(site.nadca)}</p></aside></div></div></section><section class="sec"><div class="wrap"><div class="cover"><span class="eyebrow" style="color:#7dd3fc">Service Area</span><h2>Serving Houston, TX &amp; Nationwide USA Partner Cities</h2><p style="margin:26px auto;max-width:44rem">${['Houston','Katy','Cypress','Sugar Land','Pearland','The Woodlands','Pasadena','Humble','Dallas','Austin','Atlanta'].map(c=>`<span class="city">${c}</span>`).join('')}</p><a class="btn1" href="https://wa.me/16089250728">WhatsApp: (608) 925-0728</a></div></div></section></main>${footer()}`;
 }
 for(const page of data.pages){
   const url='https://apexductcleaning.com'+page.route;
@@ -42,6 +94,6 @@ for(const page of data.pages){
 const nf = data.pages[0];
 let html404 = template.replace(/<title>.*?<\/title>/,'<title>Page Not Found | Apex Duct Cleaning</title>')
   .replace('</head>','<meta name="robots" content="noindex">\n</head>')
-  .replace('<div id="root"></div>',`<div id="root"><main><h1>Page Not Found</h1><p>The page you are looking for does not exist. Try <a href="/air-duct-cleaning-houston/">air duct cleaning in Houston</a>, <a href="/air-duct-cleaning-cost-houston/">pricing</a> or <a href="/contact/">contact us</a>.</p><p>Nationwide / WhatsApp Dispatch Line: <a href="tel:+16089250728">(608) 925-0728</a></p></main></div>`);
+  .replace('<div id="root"></div>',`<div id="root">${CSS}${header()}<main><section class="hero"><div class="wrap"><h1>Page Not Found</h1><p>The page you are looking for does not exist. Try <a href="/air-duct-cleaning-houston/">air duct cleaning in Houston</a>, <a href="/air-duct-cleaning-cost-houston/">pricing</a> or <a href="/contact/">contact us</a>.</p><p>Nationwide / WhatsApp Dispatch Line: <a href="tel:+16089250728">(608) 925-0728</a></p></div></section></main>${footer()}</div>`);
 fs.writeFileSync(path.join(dist,'404.html'),html404);
 console.log('prerendered /404.html');

@@ -38,13 +38,13 @@ export default function QuoteForm({ defaultService = 'Air Duct Cleaning', page =
     } finally { setSubmitting(false); }
   }
 
-  const btn = 'w-full rounded-xl bg-[#0052CC] px-5 py-3.5 font-bold text-white hover:bg-[#0B2545] transition-colors disabled:opacity-60';
+  const btn = 'w-full rounded-full bg-blue-600 px-5 py-3.5 font-bold text-white hover:bg-blue-700 hover:shadow-lg transition-all active:scale-[0.98] disabled:opacity-60';
   const input = 'w-full rounded-xl border border-slate-300 bg-white px-4 py-3.5 text-base text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#2196F3]';
-  const chip = (active: boolean) => `rounded-xl border px-3 py-3 text-sm font-semibold text-left transition-colors ${active ? 'border-[#0052CC] bg-[#0052CC] text-white' : 'border-slate-300 bg-white text-slate-800 hover:border-[#2196F3]'}`;
+  const chip = (active: boolean) => `rounded-full border px-3 py-3 text-sm font-semibold text-left transition-colors ${active ? 'border-[#0052CC] bg-[#0052CC] text-white' : 'border-slate-300 bg-white text-slate-800 hover:border-[#2196F3]'}`;
 
   return (
-    <div id="quote" className="rounded-3xl border border-[#2196F3]/40 bg-[#EBF3FA] p-5 sm:p-7 shadow-sm">
-      <h2 className="text-2xl font-extrabold text-[#0B2545]">Get My 60-Second Quote</h2>
+    <div id="quote" className="rounded-[32px] border border-slate-100 bg-white p-6 sm:p-8 shadow-2xl shadow-blue-900/10">
+      <h2 className="text-2xl font-bold text-slate-900 tracking-tight">Get My 60-Second Quote</h2>
       <p className="mt-1 text-sm text-slate-700">Pay After Job Done — No Upfront Payment. Step {step} of 3</p>
       <div className="mt-3 h-2 rounded-full bg-white"><div className="h-2 rounded-full bg-[#0052CC] transition-all" style={{ width: `${step * 33.33}%` }} /></div>
       <form ref={formRef} onSubmit={submit} className="mt-5 space-y-4">

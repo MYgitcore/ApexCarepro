@@ -1,78 +1,321 @@
 import { Link } from 'react-router-dom';
-import { CheckCircle2, MessageCircle } from 'lucide-react';
+import { motion } from 'motion/react';
+import {
+  Shield, CheckCircle, CheckCircle2, ArrowRight, Wind, Sparkles,
+  Building2, Camera, ClipboardCheck, BadgeDollarSign, MessageCircle, ChevronDown,
+} from 'lucide-react';
 import data from '../content/pages.json';
 import QuoteForm from './QuoteForm';
 
-type Page = (typeof data.pages)[number];
+type Page = (typeof data.pages)[number] & { heroSub?: string };
+
+const WA = 'https://wa.me/16089250728?text=Hi%20Apex%20Duct%20Cleaning%2C%20I%20need%20a%20quote.%20My%20ZIP%20is%3A';
+
+const serviceCards = [
+  {
+    title: 'Air Duct Cleaning', price: 'From $199', path: '/air-duct-cleaning-houston/', icon: Wind,
+    image: '/images/apex-technician-ceiling-vent-cleaning-houston.webp',
+    alt: 'Apex technician cleaning a ceiling air vent in a Houston home',
+    desc: 'Deep removal of dust and debris from vents and ductwork for cleaner airflow.',
+    benefits: ['Improved Air Quality', 'Written Quote First', 'Pay After Job Done'],
+  },
+  {
+    title: 'Dryer Vent Cleaning', price: 'From $129', path: '/dryer-vent-cleaning-houston/', icon: Sparkles,
+    image: '/images/apex-technician-vacuum-equipment.webp',
+    alt: 'Apex technician with professional vacuum equipment',
+    desc: 'High-pressure lint removal to help your dryer run safer and faster.',
+    benefits: ['Fire-Risk Reduction', 'Faster Drying', 'Pay After Job Done'],
+  },
+  {
+    title: 'Commercial Cleaning', price: 'Site Quote', path: '/commercial-air-duct-cleaning/', icon: Building2,
+    image: '/images/apex-branded-truck-houston.webp',
+    alt: 'Apex Duct Cleaning branded service truck in Houston, Texas',
+    desc: 'Apartments, hotels, clinics and laundromats — scoped in writing, per site.',
+    benefits: ['Written Scope', 'Flexible Scheduling', 'Pay After Completion'],
+  },
+];
+
+const process = [
+  { title: 'Book on WhatsApp', desc: 'Send your ZIP and service. Fast, simple, no upfront payment.' },
+  { title: 'Inspection & Photos', desc: 'Technician checks vents and system, documents the condition.' },
+  { title: 'Written Quote', desc: 'Transparent scope and price confirmed before any work starts.' },
+  { title: 'Clean, Then Pay', desc: 'Work completed first. You pay only after the job is done.' },
+];
+
+const whyUs = [
+  { icon: BadgeDollarSign, title: 'Pay After Job Done', desc: 'No upfront payment. Transparent written scope before work begins.' },
+  { icon: Camera, title: 'Real Job Photos', desc: 'Real Apex trucks, technicians and equipment — no stock-photo promises.' },
+  { icon: ClipboardCheck, title: 'Written Scope', desc: 'What is included, what is not, and the price — confirmed in writing.' },
+  { icon: Shield, title: 'Industry Standards', desc: 'Services performed to NADCA (ACR) industry standards by vetted, certified technicians.' },
+];
+
+const cities = ['Houston', 'Katy', 'Cypress', 'Sugar Land', 'Pearland', 'The Woodlands', 'Pasadena', 'Humble', 'Dallas', 'Austin', 'Atlanta'];
+
+function Eyebrow({ children }: { children: string }) {
+  return <span className="text-blue-600 font-bold tracking-widest uppercase text-sm">{children}</span>;
+}
 
 export default function MoneyPage({ route }: { route: string }) {
   const page = data.pages.find((p) => p.route === route) as Page;
   const site = data.site;
-  const wa = `https://wa.me/16089250728?text=${encodeURIComponent(`Hi Apex Duct Cleaning, I need a quote. My ZIP is:`)}`;
+  const isHome = route === '/';
+
   return (
-    <div className="bg-white pb-28 pt-24 lg:pb-16 lg:pt-28">
-      <section className="container mx-auto px-4">
-        <div className="grid items-center gap-8 lg:grid-cols-2">
-          <div>
-            <p className="font-bold uppercase tracking-wide text-[#0052CC]">{site.area}</p>
-            <h1 className="mt-3 text-4xl font-extrabold leading-tight text-[#0B2545] sm:text-5xl">{page.h1}</h1>
-            <p className="mt-4 text-lg leading-relaxed text-slate-700">{page.answer}</p>
-            <div className="mt-5 inline-block rounded-2xl bg-[#0052CC] px-5 py-3 text-lg font-extrabold text-white">{page.badge}</div>
-            <p className="mt-4 font-semibold text-[#0B2545]">{site.usp}</p>
-            <div className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2">
-              <a href={wa} target="_blank" rel="noopener noreferrer" className="flex min-h-[56px] items-center justify-center gap-2 rounded-xl bg-[#0052CC] px-5 py-4 text-lg font-bold text-white hover:bg-[#0B2545]"><MessageCircle /> WhatsApp Now</a>
-              <a href="#quote" className="flex min-h-[56px] items-center justify-center rounded-xl border-2 border-[#0052CC] px-5 py-4 text-lg font-bold text-[#0052CC] hover:bg-[#EBF3FA]">60-Sec Quote</a>
+    <div className="overflow-hidden pb-24 lg:pb-0">
+      {/* ── Hero (original main design system) ─────────────────────────── */}
+      <section className="relative flex items-center pt-28 pb-14 lg:pt-36 lg:pb-24 bg-gradient-to-br from-blue-50 via-white to-[#EBF3FA]">
+        <div className="container mx-auto px-4 grid grid-cols-1 lg:grid-cols-[55%_45%] gap-10 lg:gap-12 items-center">
+          <motion.div initial={{ opacity: 0, x: -40 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.7, ease: 'easeOut' }}
+            className="flex flex-col gap-5 lg:gap-7">
+            <div className="inline-flex items-center gap-2 px-4 py-2 bg-blue-100 text-blue-700 rounded-full text-sm font-bold w-fit">
+              <Shield size={16} /><span>{page.badge}</span>
             </div>
-            <p className="mt-4 text-sm text-slate-600">Nationwide / WhatsApp Dispatch Line: <a className="font-bold text-[#0052CC]" href="tel:+16089250728">(608) 925-0728</a> · {site.tagline}</p>
+            <h1 className="text-[2.35rem] leading-[1.08] sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-slate-900">
+              {page.h1}
+            </h1>
+            <p className="text-lg lg:text-xl text-slate-600 leading-relaxed max-w-xl">{page.heroSub || page.answer}</p>
+            <ul className="flex flex-wrap gap-x-5 gap-y-2 text-sm font-semibold text-slate-700">
+              {['No Upfront Payment', 'Transparent Written Scope', 'Fast WhatsApp Booking'].map((t) => (
+                <li key={t} className="flex items-center gap-1.5"><CheckCircle className="text-blue-500 shrink-0" size={17} />{t}</li>
+              ))}
+            </ul>
+            <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5">
+              <a href="#quote"
+                className="bg-blue-600 text-white px-8 py-4 rounded-full text-lg font-bold hover:bg-blue-700 transition-all hover:shadow-xl active:scale-95 flex items-center justify-center gap-2">
+                Request Service <ArrowRight size={20} />
+              </a>
+              <a href={WA} target="_blank" rel="noopener noreferrer"
+                className="bg-white text-slate-900 border border-slate-200 px-8 py-4 rounded-full text-lg font-bold hover:bg-slate-50 transition-all active:scale-95 flex items-center justify-center gap-2">
+                <MessageCircle size={20} className="text-blue-600" /> WhatsApp Now
+              </a>
+            </div>
+            <p className="text-sm text-slate-500 font-medium">
+              Nationwide / WhatsApp Dispatch Line:{' '}
+              <a href="tel:+16089250728" className="font-bold text-slate-800 hover:text-blue-600">(608) 925-0728</a>
+              {' '}· {site.area}
+            </p>
+          </motion.div>
+
+          <motion.div initial={{ opacity: 0, scale: 0.92 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 0.9, ease: 'easeOut' }}
+            className="relative">
+            <div className="relative z-10 rounded-3xl overflow-hidden shadow-2xl border-8 border-white">
+              <img src={page.heroImg} alt={page.heroAlt} width={1118} height={896} fetchPriority="high"
+                className="w-full aspect-[5/4] object-cover hover:scale-105 transition-transform duration-700" />
+            </div>
+            <div className="absolute -bottom-5 left-5 z-20 bg-white rounded-2xl shadow-2xl shadow-blue-900/15 border border-slate-100 px-5 py-3.5 flex items-center gap-3">
+              <span className="text-2xl font-extrabold text-blue-600">{isHome ? '$199' : (page as any).price ? `$${(page as any).price}` : '$199'}</span>
+              <span className="text-sm font-bold text-slate-800 leading-tight">Starting Price<br /><span className="text-slate-500 font-semibold">Pay After Job Done</span></span>
+            </div>
+            <div className="absolute -top-10 -right-10 w-40 h-40 bg-blue-200 rounded-full blur-3xl opacity-50 -z-10 animate-pulse" />
+            <div className="absolute -bottom-10 -left-10 w-60 h-60 bg-sky-200 rounded-full blur-3xl opacity-50 -z-10 animate-pulse" />
+          </motion.div>
+        </div>
+      </section>
+
+      {/* ── Answer / intro (SEO copy below the fold) ───────────────────── */}
+      <section className="py-14 lg:py-20 bg-white">
+        <div className="container mx-auto px-4">
+          <div className="max-w-3xl">
+            <Eyebrow>{isHome ? 'Air Duct Cleaning Houston' : 'Overview'}</Eyebrow>
+            <p className="mt-4 text-lg lg:text-xl text-slate-600 leading-relaxed">{page.answer}</p>
+            <p className="mt-4 font-semibold text-slate-800">{site.usp}</p>
           </div>
-          <img src={page.heroImg} alt={page.heroAlt} width={1118} height={896} fetchPriority="high" className="aspect-[5/4] w-full rounded-3xl border-4 border-[#EBF3FA] object-cover shadow-sm" />
+          <div className="mt-10 grid gap-4 sm:grid-cols-3">
+            {['Pay After Job Done', 'Transparent Written Scope', 'Fast WhatsApp Booking'].map((t) => (
+              <div key={t} className="flex items-center gap-3 rounded-3xl bg-[#F4F8FE] border border-blue-100/60 p-5 font-bold text-slate-800 shadow-sm">
+                <CheckCircle2 className="shrink-0 text-blue-500" /> {t}
+              </div>
+            ))}
+          </div>
         </div>
       </section>
 
-      <section className="container mx-auto mt-10 px-4">
-        <div className="grid gap-3 rounded-3xl bg-[#EBF3FA] p-5 sm:grid-cols-3">
-          {['Pay After Job Done','Transparent Written Scope','Fast WhatsApp Booking'].map((t) => (
-            <div key={t} className="flex items-center gap-3 rounded-2xl bg-white p-4 font-bold text-[#0B2545]"><CheckCircle2 className="shrink-0 text-[#2196F3]" /> {t}</div>
-          ))}
-        </div>
-      </section>
-
-      <section className="container mx-auto mt-12 grid gap-10 px-4 lg:grid-cols-[1fr_420px]">
-        <div className="space-y-10">
-          {page.sections.map((s: any) => (
-            <article key={s.h2}>
-              <h2 className="text-3xl font-extrabold text-[#0B2545]">{s.h2}</h2>
-              <p className="mt-3 text-lg leading-relaxed text-slate-700">{s.body}</p>
-              {s.img && <img src={s.img} alt={s.alt} width={900} height={720} loading="lazy" className="mt-5 aspect-[5/4] w-full rounded-3xl border-4 border-[#EBF3FA] object-cover" />}
-            </article>
-          ))}
-          <article>
-            <h2 className="text-3xl font-extrabold text-[#0B2545]">Frequently Asked Questions</h2>
-            <div className="mt-5 space-y-3">
-              {page.faqs.map((f: any) => (
-                <details key={f.q} className="rounded-2xl border border-slate-200 bg-white p-5">
-                  <summary className="cursor-pointer font-bold text-[#0B2545]">{f.q}</summary>
-                  <p className="mt-2 leading-relaxed text-slate-700">{f.a}</p>
-                </details>
+      {/* ── Service cards (homepage, original layout) ──────────────────── */}
+      {isHome && (
+        <section className="py-14 lg:py-24 bg-[#F4F8FE]">
+          <div className="container mx-auto px-4">
+            <div className="text-center max-w-3xl mx-auto mb-12 lg:mb-16">
+              <Eyebrow>Our Expertise</Eyebrow>
+              <h2 className="text-4xl md:text-5xl font-bold text-slate-900 tracking-tight mt-4">Our Complete Solutions</h2>
+              <p className="text-xl text-slate-600 mt-6 leading-relaxed">
+                Professional duct and dryer vent cleaning for homes and businesses — written quote first, pay after the job is done.
+              </p>
+            </div>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+              {serviceCards.map((s, i) => (
+                <motion.div key={s.title} initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}
+                  transition={{ delay: i * 0.15 }}
+                  className="group relative bg-white rounded-[32px] overflow-hidden border border-slate-100 shadow-sm hover:shadow-2xl transition-all duration-500 flex flex-col">
+                  {i === 0 && (
+                    <div className="absolute top-4 right-4 z-20 bg-blue-600 text-white px-4 py-1 rounded-full text-xs font-bold uppercase tracking-widest shadow-lg">Best Seller</div>
+                  )}
+                  <div className="h-56 relative overflow-hidden">
+                    <img src={s.image} alt={s.alt} width={900} height={720} loading="lazy"
+                      className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" />
+                  </div>
+                  <div className="p-8 flex flex-col gap-5 grow">
+                    <div className="flex items-center justify-between">
+                      <div className="p-3 rounded-2xl bg-blue-50 text-blue-600"><s.icon size={24} /></div>
+                      <span className="text-blue-600 font-bold text-lg">{s.price}</span>
+                    </div>
+                    <div>
+                      <h3 className="text-2xl font-bold text-slate-900">{s.title}</h3>
+                      <p className="text-slate-600 leading-relaxed mt-2">{s.desc}</p>
+                    </div>
+                    <ul className="flex flex-col gap-2">
+                      {s.benefits.map((b) => (
+                        <li key={b} className="flex items-center gap-2 text-sm font-medium text-slate-700">
+                          <CheckCircle className="text-blue-500 shrink-0" size={16} />{b}
+                        </li>
+                      ))}
+                    </ul>
+                    <Link to={s.path}
+                      className="mt-auto bg-slate-900 text-white px-6 py-3.5 rounded-full text-center font-bold hover:bg-blue-600 transition-all flex items-center justify-center gap-2">
+                      Book Now <ArrowRight size={18} />
+                    </Link>
+                  </div>
+                </motion.div>
               ))}
             </div>
-          </article>
-          <nav aria-label="Related pages" className="rounded-3xl bg-[#EBF3FA] p-6">
-            <h2 className="text-xl font-extrabold text-[#0B2545]">Explore Apex Services</h2>
-            <ul className="mt-3 space-y-2 font-semibold text-[#0052CC]">
-              <li><Link to="/air-duct-cleaning-houston/">Air duct cleaning in Houston</Link></li>
-              <li><Link to="/dryer-vent-cleaning-houston/">Dryer vent cleaning in Houston</Link></li>
-              <li><Link to="/air-duct-cleaning-cost-houston/">Air duct cleaning cost in Houston</Link></li>
-              <li><Link to="/commercial-air-duct-cleaning/">Commercial air duct cleaning</Link></li>
-              <li><Link to="/about/">About Apex Duct Cleaning</Link></li>
-              <li><Link to="/contact/">Contact Apex Duct Cleaning</Link></li>
-            </ul>
-          </nav>
+          </div>
+        </section>
+      )}
+
+      {/* ── Content sections + quote form ──────────────────────────────── */}
+      <section className={`py-14 lg:py-24 ${isHome ? 'bg-white' : 'bg-[#F4F8FE]'}`}>
+        <div className="container mx-auto px-4 grid gap-12 lg:grid-cols-[1fr_420px]">
+          <div className="space-y-8 min-w-0">
+            {page.sections.map((s: any, i: number) => (
+              <motion.article key={s.h2} initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}
+                className="bg-white rounded-[32px] border border-slate-100 shadow-sm hover:shadow-xl transition-shadow duration-500 p-7 sm:p-10">
+                <Eyebrow>{`Step ${String(i + 1).padStart(2, '0')}`}</Eyebrow>
+                <h2 className="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight mt-3">{s.h2}</h2>
+                <p className="mt-4 text-lg text-slate-600 leading-relaxed">{s.body}</p>
+                {s.img && (
+                  <div className="mt-6 rounded-3xl overflow-hidden shadow-lg border-4 border-white">
+                    <img src={s.img} alt={s.alt} width={900} height={720} loading="lazy" className="w-full aspect-[5/3] object-cover" />
+                  </div>
+                )}
+              </motion.article>
+            ))}
+
+            {/* FAQ accordion */}
+            <article className="bg-white rounded-[32px] border border-slate-100 shadow-sm p-7 sm:p-10">
+              <Eyebrow>Questions</Eyebrow>
+              <h2 className="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight mt-3">Frequently Asked Questions</h2>
+              <div className="mt-6 space-y-3">
+                {page.faqs.map((f: any) => (
+                  <details key={f.q} className="group rounded-3xl border border-slate-100 bg-[#F4F8FE] px-6 py-5 open:bg-white open:shadow-md transition-all">
+                    <summary className="cursor-pointer font-bold text-slate-900 flex items-center justify-between gap-4 list-none [&::-webkit-details-marker]:hidden">
+                      {f.q}<ChevronDown size={18} className="shrink-0 text-blue-600 transition-transform group-open:rotate-180" />
+                    </summary>
+                    <p className="mt-3 text-slate-600 leading-relaxed">{f.a}</p>
+                  </details>
+                ))}
+              </div>
+            </article>
+
+            <nav aria-label="Related pages" className="rounded-[32px] bg-[#F4F8FE] border border-blue-100/60 p-7 sm:p-10">
+              <h2 className="text-xl font-bold text-slate-900">Explore Apex Services</h2>
+              <ul className="mt-4 grid sm:grid-cols-2 gap-x-6 gap-y-3 font-semibold text-blue-700">
+                <li><Link className="hover:underline" to="/air-duct-cleaning-houston/">Air duct cleaning in Houston</Link></li>
+                <li><Link className="hover:underline" to="/dryer-vent-cleaning-houston/">Dryer vent cleaning in Houston</Link></li>
+                <li><Link className="hover:underline" to="/air-duct-cleaning-cost-houston/">Air duct cleaning cost in Houston</Link></li>
+                <li><Link className="hover:underline" to="/commercial-air-duct-cleaning/">Commercial air duct cleaning</Link></li>
+                <li><Link className="hover:underline" to="/about/">About Apex Duct Cleaning</Link></li>
+                <li><Link className="hover:underline" to="/contact/">Contact Apex Duct Cleaning</Link></li>
+              </ul>
+            </nav>
+          </div>
+
+          <aside className="lg:sticky lg:top-28 lg:self-start space-y-5">
+            <QuoteForm page={page.route} defaultService={(page as any).service || 'Air Duct Cleaning'} />
+            <p className="rounded-3xl border border-slate-100 bg-white shadow-sm p-6 text-sm leading-relaxed text-slate-600">{site.nadca}</p>
+          </aside>
         </div>
-        <aside className="lg:sticky lg:top-28 lg:self-start">
-          <QuoteForm page={page.route} defaultService={(page as any).service || 'Air Duct Cleaning'} />
-          <p className="mt-4 rounded-2xl border border-slate-200 p-4 text-sm leading-relaxed text-slate-700">{site.nadca}</p>
-        </aside>
+      </section>
+
+      {/* ── Process ────────────────────────────────────────────────────── */}
+      <section className="py-14 lg:py-24 bg-white">
+        <div className="container mx-auto px-4">
+          <div className="text-center max-w-3xl mx-auto mb-12">
+            <Eyebrow>Our Process</Eyebrow>
+            <h2 className="text-4xl md:text-5xl font-bold text-slate-900 tracking-tight mt-4">Simple, Honest, Pay-After</h2>
+          </div>
+          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            {process.map((p, i) => (
+              <motion.div key={p.title} initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}
+                transition={{ delay: i * 0.12 }}
+                className="rounded-[32px] bg-[#F4F8FE] border border-blue-100/60 p-7 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300">
+                <span className="inline-flex w-11 h-11 items-center justify-center rounded-full bg-blue-600 text-white font-extrabold">{i + 1}</span>
+                <h3 className="mt-5 text-xl font-bold text-slate-900">{p.title}</h3>
+                <p className="mt-2 text-slate-600 leading-relaxed">{p.desc}</p>
+              </motion.div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ── Why choose us ──────────────────────────────────────────────── */}
+      <section className="py-14 lg:py-24 bg-[#F4F8FE]">
+        <div className="container mx-auto px-4">
+          <div className="text-center max-w-3xl mx-auto mb-12">
+            <Eyebrow>Why Choose Us</Eyebrow>
+            <h2 className="text-4xl md:text-5xl font-bold text-slate-900 tracking-tight mt-4">Built on Trust, Not Coupons</h2>
+          </div>
+          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            {whyUs.map((w, i) => (
+              <motion.div key={w.title} initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}
+                transition={{ delay: i * 0.12 }}
+                className="rounded-[32px] bg-white border border-slate-100 p-7 shadow-sm hover:shadow-2xl transition-all duration-300">
+                <div className="p-3.5 rounded-2xl bg-blue-50 text-blue-600 w-fit"><w.icon size={26} /></div>
+                <h3 className="mt-5 text-xl font-bold text-slate-900">{w.title}</h3>
+                <p className="mt-2 text-slate-600 leading-relaxed">{w.desc}</p>
+              </motion.div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ── Coverage (navy accent panel) ───────────────────────────────── */}
+      <section className="py-14 lg:py-24 bg-white">
+        <div className="container mx-auto px-4">
+          <div className="rounded-[40px] bg-[#0B2545] px-7 py-12 sm:p-14 text-center shadow-2xl relative overflow-hidden">
+            <div className="absolute -top-16 -right-16 w-64 h-64 bg-blue-600/30 rounded-full blur-3xl" />
+            <div className="relative">
+              <span className="text-sky-300 font-bold tracking-widest uppercase text-sm">Service Area</span>
+              <h2 className="text-3xl md:text-5xl font-bold text-white tracking-tight mt-4">Serving Houston, TX &amp;<br className="hidden sm:block" /> Nationwide USA Partner Cities</h2>
+              <div className="mt-8 flex flex-wrap justify-center gap-2.5 max-w-3xl mx-auto">
+                {cities.map((c) => (
+                  <span key={c} className="px-4 py-2 rounded-full bg-white/10 border border-white/15 text-white text-sm font-semibold">{c}</span>
+                ))}
+              </div>
+              <a href={WA} target="_blank" rel="noopener noreferrer"
+                className="mt-10 inline-flex items-center gap-2 bg-blue-600 text-white px-8 py-4 rounded-full text-lg font-bold hover:bg-blue-500 transition-all hover:shadow-xl active:scale-95">
+                <MessageCircle size={20} /> WhatsApp: (608) 925-0728
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ── CTA band ───────────────────────────────────────────────────── */}
+      <section className="pb-16 lg:pb-24 bg-white">
+        <div className="container mx-auto px-4 text-center">
+          <h2 className="text-3xl md:text-5xl font-bold text-slate-900 tracking-tight">Ready to Breathe Cleaner?</h2>
+          <p className="text-xl text-slate-600 mt-5 max-w-2xl mx-auto leading-relaxed">
+            Get your transparent written quote first. Pay only after the job is done — no upfront payment.
+          </p>
+          <div className="mt-9 flex flex-col sm:flex-row justify-center gap-3.5">
+            <a href="#quote" className="bg-blue-600 text-white px-8 py-4 rounded-full text-lg font-bold hover:bg-blue-700 transition-all hover:shadow-xl active:scale-95 inline-flex items-center justify-center gap-2">
+              Get My Free Quote <ArrowRight size={20} />
+            </a>
+            <Link to="/air-duct-cleaning-cost-houston/"
+              className="bg-white text-slate-900 border border-slate-200 px-8 py-4 rounded-full text-lg font-bold hover:bg-slate-50 transition-all active:scale-95">
+              View Pricing
+            </Link>
+          </div>
+        </div>
       </section>
     </div>
   );
