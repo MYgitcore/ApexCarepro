@@ -20,6 +20,21 @@
   to = "/air-duct-cleaning-houston/"
   status = 301
 
+[[redirects]]
+  from = "/services/*"
+  to = "/air-duct-cleaning-houston/"
+  status = 301
+
+[[redirects]]
+  from = "/blog"
+  to = "/"
+  status = 301
+
+[[redirects]]
+  from = "/blog/*"
+  to = "/"
+  status = 301
+
 [build.environment]
   NODE_VERSION = "20"
 

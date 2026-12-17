@@ -1,3 +1,6 @@
 /admin-ddk  /index.html  200
 /admin-ddk/*  /index.html  200
 /services  /air-duct-cleaning-houston/  301
+/services/*  /air-duct-cleaning-houston/  301
+/blog  /  301
+/blog/*  /  301
