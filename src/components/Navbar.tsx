@@ -17,6 +17,7 @@ const services = [
 export default function Navbar() {
   const [open, setOpen] = useState(false);
   const [drop, setDrop] = useState(false);
+  const [mobileServices, setMobileServices] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const location = useLocation();
 
@@ -26,7 +27,7 @@ export default function Navbar() {
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
-  useEffect(() => { setOpen(false); setDrop(false); }, [location]);
+  useEffect(() => { setOpen(false); setDrop(false); setMobileServices(false); }, [location]);
 
   const norm = (path: string) => (path.endsWith('/') ? path : `${path}/`);
   const isActive = (path: string) => norm(location.pathname) === norm(path);
@@ -89,21 +90,37 @@ export default function Navbar() {
           <div
             className="xl:hidden bg-white/95 backdrop-blur-md border-t border-slate-100 overflow-hidden shadow-lg">
             <div className="container mx-auto px-4 py-6 flex flex-col gap-2">
-              <Link to="/" className="text-lg font-medium py-2 text-slate-700">Home</Link>
-              {services.map((s) => {
-                const active = isActive(s.path);
-                return (
-                  <Link key={s.path} to={s.path} aria-current={active ? 'page' : undefined}
-                    className={cn('flex items-center justify-between gap-3 rounded-2xl py-3 pl-4 pr-3 text-base transition-colors',
-                      active ? 'bg-blue-50 text-blue-600 font-semibold' : 'font-medium text-slate-600')}>
-                    <span className="flex items-center gap-2.5">
-                      <span aria-hidden="true" className={cn('h-2 w-2 shrink-0 rounded-full', active ? 'bg-blue-600' : 'bg-transparent')} />
-                      {s.name}
-                    </span>
-                    {active && <Check size={16} aria-hidden="true" className="shrink-0 text-blue-600" />}
-                  </Link>
-                );
-              })}
+              <Link to="/" onClick={() => setOpen(false)} className="text-lg font-medium py-2 text-slate-700">Home</Link>
+              <button type="button" onClick={() => setMobileServices(!mobileServices)}
+                aria-expanded={mobileServices} aria-controls="mobile-services-menu"
+                className={cn('flex w-full items-center justify-between py-2 text-left text-lg font-medium transition-colors',
+                  serviceActive ? 'text-blue-600 font-semibold' : 'text-slate-700')}>
+                Services
+                <ChevronDown size={20} aria-hidden="true" className={cn('transition-transform duration-300 motion-reduce:transition-none', mobileServices && 'rotate-180')} />
+              </button>
+              <div id="mobile-services-menu"
+                className={cn('grid transition-[grid-template-rows] duration-300 ease-in-out motion-reduce:transition-none',
+                  mobileServices ? 'grid-rows-[1fr]' : 'grid-rows-[0fr]')}>
+                <div className="min-h-0 overflow-hidden">
+                  <div className="flex flex-col gap-1 pb-1">
+                    {services.map((s) => {
+                      const active = isActive(s.path);
+                      return (
+                        <Link key={s.path} to={s.path} onClick={() => { setOpen(false); setMobileServices(false); }}
+                          aria-current={active ? 'page' : undefined} tabIndex={mobileServices ? 0 : -1}
+                          className={cn('flex items-center justify-between gap-3 rounded-2xl py-3 pl-4 pr-3 text-base transition-colors',
+                            active ? 'bg-blue-50 text-blue-600 font-semibold' : 'font-medium text-slate-600')}>
+                          <span className="flex items-center gap-2.5">
+                            <span aria-hidden="true" className={cn('h-2 w-2 shrink-0 rounded-full', active ? 'bg-blue-600' : 'bg-transparent')} />
+                            {s.name}
+                          </span>
+                          {active && <Check size={16} aria-hidden="true" className="shrink-0 text-blue-600" />}
+                        </Link>
+                      );
+                    })}
+                  </div>
+                </div>
+              </div>
               <Link to="/air-duct-cleaning-cost-houston/" className="text-lg font-medium py-2 text-slate-700">Pricing</Link>
               <Link to="/about/" className="text-lg font-medium py-2 text-slate-700">About</Link>
               <Link to="/contact/" className="text-lg font-medium py-2 text-slate-700">Contact</Link>
