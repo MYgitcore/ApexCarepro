@@ -89,8 +89,11 @@
     {
      "h2": "Real Job Proof",
      "body": "Real Apex job photos: branded service truck, ceiling vent cleaning, vacuum equipment, rotary brush duct cleaning and air handler service. No stock photos and no AI certificates.",
-     "img": "/images/air-duct-after-cleaning.webp",
-     "alt": "Clean air duct interior after professional duct cleaning"
+     "img": "/images/before-after-air-duct.webp",
+     "alt": "Before and after air duct cleaning, thick dust buildup above and clean duct interior below, Apex Duct Cleaning",
+     "imgW": 982,
+     "imgH": 957,
+     "imgContain": true
     },
     {
      "h2": "Pricing Honesty",

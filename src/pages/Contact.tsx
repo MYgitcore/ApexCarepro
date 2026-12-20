@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useRef, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { Phone, Mail, MapPin, Send, CheckCircle, CheckCircle2, Lock, Star, ShieldCheck, Facebook, Twitter, Instagram, Linkedin, Loader2, MessageCircle } from 'lucide-react';
 import emailjs from '@emailjs/browser';
@@ -18,14 +18,25 @@ export default function Contact() {
     email: '',
     phone: '',
     service: serviceParam || '',
+    street: '',
+    zip: '',
     message: '',
   });
+  const [honeypot, setHoneypot] = useState('');
+  const [humanCheck, setHumanCheck] = useState('');
+  const [humanError, setHumanError] = useState('');
+  const [math] = useState(() => ({ a: 2 + Math.floor(Math.random() * 7), b: 2 + Math.floor(Math.random() * 7) }));
+  const startedAt = useRef(Date.now());
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSuccess, setIsSuccess] = useState(false);
 
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    if (honeypot) { setIsSuccess(true); return; }
+    if (Date.now() - startedAt.current < 3000) { setHumanError('Please take a moment to review your details, then submit again.'); return; }
+    if (Number(humanCheck) !== math.a + math.b) { setHumanError(`Human Check: please answer ${math.a} + ${math.b} correctly.`); return; }
+    setHumanError('');
     setIsSubmitting(true);
 
     try {
@@ -60,7 +71,7 @@ export default function Contact() {
       }
 
       setIsSuccess(true);
-      setFormData({ name: '', email: '', phone: '', service: '', message: '' });
+      setFormData({ name: '', email: '', phone: '', service: '', street: '', zip: '', message: '' });
     } catch (error: any) {
       console.error('EmailJS submission error:', error);
       alert('Failed to send message: ' + (error?.text || error?.message || 'Please check your EmailJS keys and console logs.'));
@@ -125,7 +136,7 @@ export default function Contact() {
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-12">
           {/* Contact Form */}
           <div
-            className="lg:col-span-2 bg-white p-8 md:p-12 rounded-[40px] shadow-2xl border border-slate-100"
+            id="quote-form" className="lg:col-span-2 scroll-mt-32 bg-white p-8 md:p-12 rounded-[40px] shadow-2xl border border-slate-100"
           >
             {isSuccess ? (
               <div className="h-full flex flex-col items-center justify-center text-center gap-6 py-12">
@@ -210,11 +221,28 @@ export default function Contact() {
                   </div>
                 </div>
 
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                  <div className="flex flex-col gap-2">
+                    <label className="text-sm font-bold text-slate-700 uppercase tracking-widest" htmlFor="street">Street Address</label>
+                    <input id="street" name="street_address" autoComplete="street-address" type="text" value={formData.street}
+                      onChange={(e) => setFormData({ ...formData, street: e.target.value })}
+                      className="p-4 rounded-2xl bg-slate-50 border border-slate-200 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:bg-white transition-all"
+                      placeholder="Street address" />
+                  </div>
+                  <div className="flex flex-col gap-2">
+                    <label className="text-sm font-bold text-slate-700 uppercase tracking-widest" htmlFor="zip">ZIP Code</label>
+                    <input id="zip" name="zip_code" autoComplete="postal-code" inputMode="numeric" maxLength={5} type="text" value={formData.zip}
+                      onChange={(e) => setFormData({ ...formData, zip: e.target.value.replace(/\D/g, '') })}
+                      className="p-4 rounded-2xl bg-slate-50 border border-slate-200 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:bg-white transition-all"
+                      placeholder="77001" />
+                  </div>
+                </div>
+
                 <div className="flex flex-col gap-2">
                   <label className="text-sm font-bold text-slate-700 uppercase tracking-widest" htmlFor="message">Your Message</label>
                   <textarea
                     id="message"
-                    name="message"
+                    name="message_text"
                     required
                     rows={5}
                     value={formData.message}
@@ -222,6 +250,19 @@ export default function Contact() {
                     className="p-4 rounded-2xl bg-slate-50 border border-slate-200 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:bg-white transition-all resize-none"
                     placeholder="Tell us about your needs..."
                   />
+                </div>
+
+                <input type="hidden" name="message" value={`${formData.message} Street Address: ${formData.street}. ZIP: ${formData.zip}.`} />
+                <div aria-hidden="true" className="absolute -left-[9999px] top-auto h-px w-px overflow-hidden">
+                  <label>Leave this field empty<input tabIndex={-1} autoComplete="off" value={honeypot} onChange={(e) => setHoneypot(e.target.value)} /></label>
+                </div>
+                <div className="flex flex-col gap-2">
+                  <label className="text-sm font-bold text-slate-700 uppercase tracking-widest" htmlFor="human-check">Human Check: {math.a} + {math.b} = ?</label>
+                  <input id="human-check" inputMode="numeric" required type="text" value={humanCheck}
+                    onChange={(e) => setHumanCheck(e.target.value.replace(/[^0-9]/g, ''))}
+                    className="p-4 rounded-2xl bg-slate-50 border border-slate-200 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:bg-white transition-all"
+                    placeholder="Your answer" />
+                  {humanError && <p className="text-sm font-semibold text-red-700" aria-live="polite">{humanError}</p>}
                 </div>
 
                 <button

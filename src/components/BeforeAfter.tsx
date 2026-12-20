@@ -39,9 +39,9 @@ function Compare({ title, caption, before, after, beforeAlt, afterAlt, width, he
         onPointerCancel={() => { dragging.current = false; }}
       >
         <img src={after} srcSet={afterSrcSet} sizes={sizes} alt={afterAlt} width={width} height={height} loading="lazy" draggable={false}
-          className="absolute inset-0 h-full w-full object-cover" />
+          className="absolute inset-0 h-full w-full object-cover object-center" />
         <img src={before} srcSet={beforeSrcSet} sizes={sizes} alt={beforeAlt} width={width} height={height} loading="lazy" draggable={false}
-          className="absolute inset-0 h-full w-full object-cover"
+          className="absolute inset-0 h-full w-full object-cover object-center"
           style={{ clipPath: `inset(0 ${100 - pos}% 0 0)` }} />
         <span className="absolute left-4 top-4 rounded-full bg-[#0B2545]/85 px-3 py-1 text-xs font-bold uppercase tracking-widest text-white">Before</span>
         <span className="absolute right-4 top-4 rounded-full bg-blue-600/90 px-3 py-1 text-xs font-bold uppercase tracking-widest text-white">After</span>
@@ -110,7 +110,7 @@ export default function BeforeAfter() {
             after="/images/dryer-vent-after-cleaning.webp"
             beforeAlt="Dryer vent completely clogged with lint before cleaning"
             afterAlt="Dryer vent clear and clean after lint removal"
-            width={590} height={524}
+            width={590} height={393}
           />
         </div>
       </div>

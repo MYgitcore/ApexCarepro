@@ -72,7 +72,7 @@ export default function Navbar() {
           <Link to="/air-duct-cleaning-cost-houston/" className={linkCls('/air-duct-cleaning-cost-houston/')}>Pricing</Link>
           <Link to="/about/" className={linkCls('/about/')}>About</Link>
           <Link to="/contact/" className={linkCls('/contact/')}>Contact</Link>
-          <a href="#quote" className="bg-blue-600 text-white px-5 py-2.5 rounded-full text-sm font-semibold whitespace-nowrap hover:bg-blue-700 transition-all hover:shadow-lg active:scale-95">Free Quote</a>
+          <Link to="/contact/#quote-form" className="bg-blue-600 text-white px-5 py-2.5 rounded-full text-sm font-semibold whitespace-nowrap hover:bg-blue-700 transition-all hover:shadow-lg active:scale-95">Free Estimate</Link>
           <div className="flex items-center gap-2 border-l border-slate-200 pl-6">
             <MessageCircle className="text-blue-500 shrink-0" size={20} />
             <a href="https://wa.me/16089250728?text=Hello%2C%20I%27m%20interested%20in%20your%20duct%20cleaning%20services"
@@ -107,8 +107,8 @@ export default function Navbar() {
               <Link to="/air-duct-cleaning-cost-houston/" className="text-lg font-medium py-2 text-slate-700">Pricing</Link>
               <Link to="/about/" className="text-lg font-medium py-2 text-slate-700">About</Link>
               <Link to="/contact/" className="text-lg font-medium py-2 text-slate-700">Contact</Link>
-              <a href="#quote" onClick={() => setOpen(false)}
-                className="mt-2 bg-blue-600 text-white px-5 py-3.5 rounded-full text-center font-semibold hover:bg-blue-700 transition-all">Free Quote</a>
+              <Link to="/contact/#quote-form" onClick={() => setOpen(false)}
+                className="mt-2 bg-blue-600 text-white px-5 py-3.5 rounded-full text-center font-semibold hover:bg-blue-700 transition-all">Free Estimate</Link>
               <div className="flex items-center justify-center gap-2 mt-4 pb-2">
                 <MessageCircle className="text-blue-500 shrink-0" size={20} />
                 <a href="https://wa.me/16089250728?text=Hello%2C%20I%27m%20interested%20in%20your%20duct%20cleaning%20services"

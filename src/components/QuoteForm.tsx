@@ -12,18 +12,27 @@ export default function QuoteForm({ defaultService = 'Air Duct Cleaning', page =
   const [vents, setVents] = useState('11–20');
   const [phone, setPhone] = useState('');
   const [name, setName] = useState('');
+  const [street, setStreet] = useState('');
+  const [email, setEmail] = useState('');
+  const [honeypot, setHoneypot] = useState('');
+  const [humanCheck, setHumanCheck] = useState('');
+  const [math] = useState(() => ({ a: 2 + Math.floor(Math.random() * 7), b: 2 + Math.floor(Math.random() * 7) }));
+  const startedAt = useRef(Date.now());
   const [consent, setConsent] = useState(false);
   const [status, setStatus] = useState('');
   const [submitting, setSubmitting] = useState(false);
   const formRef = useRef<HTMLFormElement>(null);
 
-  const message = `60-Second Quote: ZIP: ${zip}. Service: ${service}. Home/vents: ${size}, vents ${vents}. Phone/WhatsApp: ${phone}. Page: ${page}`;
+  const message = `60-Second Quote: Street Address: ${street}. ZIP: ${zip}. Service: ${service}. Home/vents: ${size}, vents ${vents}. Phone/WhatsApp: ${phone}. Email: ${email}. Page: ${page}`;
   const waLink = `https://wa.me/16089250728?text=${encodeURIComponent(`Hi Apex Duct Cleaning, I need a quote. ZIP: ${zip}. Service: ${service}. Home/vents: ${size}. My number: ${phone}. Page: ${page}`)}`;
 
   async function submit(e: React.FormEvent) {
     e.preventDefault();
     if (!/^\d{5}$/.test(zip)) { setStatus('Please enter a valid 5-digit ZIP code.'); setStep(1); return; }
     if (phone.replace(/\D/g, '').length < 10) { setStatus('Please enter a valid phone / WhatsApp number.'); return; }
+    if (honeypot) { setStatus('Almost done, tap Send in WhatsApp and we will reply with your written-quote next step. No upfront payment.'); return; }
+    if (Date.now() - startedAt.current < 3000) { setStatus('Please take a moment to review your details, then submit again.'); return; }
+    if (Number(humanCheck) !== math.a + math.b) { setStatus(`Human Check: please answer ${math.a} + ${math.b} correctly.`); return; }
     setSubmitting(true); setStatus('');
     try {
       const serviceId = import.meta.env.VITE_EMAILJS_SERVICE_ID;
@@ -56,7 +65,7 @@ export default function QuoteForm({ defaultService = 'Air Duct Cleaning', page =
       <form ref={formRef} onSubmit={submit} className="mt-5 space-y-4">
         {/* Hidden fields reuse the exact existing EmailJS payload format (name/email/phone/service/message) */}
         <input type="hidden" name="name" value={name || 'Website Quote Lead'} />
-        <input type="hidden" name="email" value="" />
+        <input type="hidden" name="email" value={email} />
         <input type="hidden" name="phone" value={phone} />
         <input type="hidden" name="service" value={service} />
         <input type="hidden" name="message" value={message} />
@@ -79,6 +88,15 @@ export default function QuoteForm({ defaultService = 'Air Duct Cleaning', page =
           <input id="qname" value={name} onChange={(e) => setName(e.target.value)} className={input} placeholder="Your name" /></div>
           <div><label htmlFor="qphone" className="mb-2 block font-semibold text-[#0B2545]">Phone / WhatsApp Number</label>
           <input id="qphone" type="tel" value={phone} onChange={(e) => setPhone(e.target.value)} className={input} placeholder="(555) 555-5555" /></div>
+          <div><label htmlFor="qstreet" className="mb-2 block font-semibold text-[#0B2545]">Street Address</label>
+          <input id="qstreet" autoComplete="street-address" value={street} onChange={(e) => setStreet(e.target.value)} className={input} placeholder="Street address" /></div>
+          <div><label htmlFor="qemail" className="mb-2 block font-semibold text-[#0B2545]">Email (optional)</label>
+          <input id="qemail" type="email" autoComplete="email" value={email} onChange={(e) => setEmail(e.target.value)} className={input} placeholder="you@example.com" /></div>
+          <div aria-hidden="true" className="absolute -left-[9999px] top-auto h-px w-px overflow-hidden">
+            <label>Leave this field empty<input tabIndex={-1} autoComplete="off" value={honeypot} onChange={(e) => setHoneypot(e.target.value)} /></label>
+          </div>
+          <div><label htmlFor="qhuman" className="mb-2 block font-semibold text-[#0B2545]">Human Check: {math.a} + {math.b} = ?</label>
+          <input id="qhuman" inputMode="numeric" required value={humanCheck} onChange={(e) => setHumanCheck(e.target.value.replace(/[^0-9]/g, ''))} className={input} placeholder="Your answer" /></div>
           <label className="flex items-start gap-2 text-sm text-slate-700"><input type="checkbox" checked={consent} onChange={(e) => setConsent(e.target.checked)} className="mt-1" /> Text/WhatsApp me about my quote</label>
           <div className="flex gap-2"><button type="button" className="rounded-xl border border-slate-300 bg-white px-5 py-3.5 font-bold" onClick={() => setStep(2)}>Back</button>
           <button type="submit" disabled={submitting} className={btn}>{submitting ? 'Sending…' : 'Get My Quote'}</button></div>

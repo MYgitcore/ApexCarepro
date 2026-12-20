@@ -249,12 +249,31 @@ export default function MoneyPage({ route }: { route: string }) {
                 )}
                 {s.img && (
                   <div className={`mt-6 rounded-3xl overflow-hidden shadow-lg border-4 border-white ${s.imgSmall ? 'max-w-[304px]' : ''}`}>
-                    <img src={s.img} srcSet={srcSetFor(s.img, s.imgW || 1184)} sizes={s.imgSmall ? '304px' : '(max-width:1024px) 100vw, 760px'} alt={s.alt} width={s.imgW || 1184} height={s.imgH || 864} loading="lazy" className={s.imgSmall ? 'w-full h-auto object-cover' : 'w-full aspect-[5/3] object-cover'} />
+                    <img src={s.img} srcSet={srcSetFor(s.img, s.imgW || 1184)} sizes={s.imgSmall ? '304px' : '(max-width:1024px) 100vw, 760px'} alt={s.alt} width={s.imgW || 1184} height={s.imgH || 864} loading="lazy" className={(s.imgSmall || s.imgContain) ? 'w-full h-auto object-cover object-center' : 'w-full aspect-[5/3] object-cover object-center'} />
                   </div>
                 )}
               </article>
             ))}
 
+            {route === '/about/' && (
+              <article className="bg-white rounded-[32px] border border-slate-100 shadow-sm p-7 sm:p-10">
+                <Eyebrow>Our Team</Eyebrow>
+                <h2 className="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight mt-3">Experience You Can Trust</h2>
+                <div className="mt-6 grid gap-4 sm:grid-cols-3">
+                  {[
+                    { icon: Shield, title: '11+ Years of Technician Experience', desc: 'Vetted, certified USA partner technicians with 11+ years of hands-on HVAC and air duct cleaning experience.' },
+                    { icon: CheckCircle, title: '1,400+ Happy Clients Served', desc: 'Homeowners and businesses served with written scope first and payment after the job is done.' },
+                    { icon: MapPin, title: 'Nationwide USA Service Coverage', desc: 'Houston, TX anchor plus partner coverage across the United States. WhatsApp your ZIP to check availability.' },
+                  ].map((h) => (
+                    <div key={h.title} className="rounded-3xl border border-blue-100/70 bg-[#F4F8FE] p-6">
+                      <span className="flex h-12 w-12 items-center justify-center rounded-full bg-blue-100 text-blue-600"><h.icon size={24} aria-hidden="true" /></span>
+                      <h3 className="mt-4 text-lg font-bold text-slate-900">{h.title}</h3>
+                      <p className="mt-2 text-sm leading-relaxed text-slate-600">{h.desc}</p>
+                    </div>
+                  ))}
+                </div>
+              </article>
+            )}
           </div>
 
           <aside className="space-y-5 self-start lg:sticky lg:top-24">

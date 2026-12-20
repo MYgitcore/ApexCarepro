@@ -20,7 +20,7 @@ export const allServices = [
   },
   {
     id: 'dryer-vent-cleaning', title: 'Dryer Vent Cleaning', price: 'From $129', path: '/dryer-vent-cleaning-houston/', icon: Sparkles,
-    image: '/images/dryer-vent-before-cleaning.webp', width: 590, height: 524,
+    image: '/images/dryer-vent-before-cleaning.webp', width: 590, height: 393,
     alt: 'Dryer vent clogged with lint before professional cleaning',
     desc: 'High-pressure lint removal through the full vent run to help your dryer run safer and dry faster.',
     benefits: ['Fire-Risk Reduction', 'Faster Drying', 'Lower Energy Bills', 'Pay After Job Done'],
