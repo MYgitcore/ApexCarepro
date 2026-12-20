@@ -1,10 +1,11 @@
 import { Link } from 'react-router-dom';
 import {
   Shield, CheckCircle, CheckCircle2, ArrowRight, Wind, Sparkles,
-  Building2, Camera, ClipboardCheck, BadgeDollarSign, MessageCircle, ChevronDown,
+  Building2, Camera, ClipboardCheck, BadgeDollarSign, MessageCircle, ChevronDown, MapPin,
 } from 'lucide-react';
 import data from '../content/pages.json';
 import QuoteForm from './QuoteForm';
+import BeforeAfter from './BeforeAfter';
 
 type Page = (typeof data.pages)[number] & { heroSub?: string };
 
@@ -29,7 +30,7 @@ const serviceCards = [
     title: 'Commercial Cleaning', price: 'Site Quote', path: '/commercial-air-duct-cleaning/', icon: Building2,
     image: '/images/apex-branded-truck-houston.webp',
     alt: 'Apex Duct Cleaning branded service truck in Houston, Texas',
-    desc: 'Apartments, hotels, clinics and laundromats — scoped in writing, per site.',
+    desc: 'Apartments, hotels, clinics and laundromats, scoped in writing, per site.',
     benefits: ['Written Scope', 'Flexible Scheduling', 'Pay After Completion'],
   },
 ];
@@ -43,8 +44,8 @@ const process = [
 
 const whyUs = [
   { icon: BadgeDollarSign, title: 'Pay After Job Done', desc: 'No upfront payment. Transparent written scope before work begins.' },
-  { icon: Camera, title: 'Real Job Photos', desc: 'Real Apex trucks, technicians and equipment — no stock-photo promises.' },
-  { icon: ClipboardCheck, title: 'Written Scope', desc: 'What is included, what is not, and the price — confirmed in writing.' },
+  { icon: Camera, title: 'Real Job Photos', desc: 'Real Apex trucks, technicians and equipment, no stock-photo promises.' },
+  { icon: ClipboardCheck, title: 'Written Scope', desc: 'What is included, what is not, and the price, confirmed in writing.' },
   { icon: Shield, title: 'Industry Standards', desc: 'Services performed to NADCA (ACR) industry standards by vetted, certified technicians.' },
 ];
 
@@ -60,7 +61,7 @@ export default function MoneyPage({ route }: { route: string }) {
   const isHome = route === '/';
 
   return (
-    <div className="overflow-hidden pb-24 lg:pb-0">
+    <div className="overflow-x-clip pb-24 lg:pb-0">
       {/* ── Hero (original main design system) ─────────────────────────── */}
       <section className="relative flex items-center pt-28 pb-14 lg:pt-36 lg:pb-24 bg-gradient-to-br from-blue-50 via-white to-[#EBF3FA]">
         <div className="container mx-auto px-4 grid grid-cols-1 lg:grid-cols-[55%_45%] gap-10 lg:gap-12 items-center">
@@ -111,20 +112,38 @@ export default function MoneyPage({ route }: { route: string }) {
         </div>
       </section>
 
-      {/* ── Answer / intro (SEO copy below the fold) ───────────────────── */}
-      <section className="py-14 lg:py-20 bg-white">
+      {/* Overview band: intro left, verified trust card right */}
+      <section className="bg-white py-14 lg:py-20">
         <div className="container mx-auto px-4">
-          <div className="max-w-3xl">
-            <Eyebrow>{isHome ? 'Air Duct Cleaning Houston' : 'Overview'}</Eyebrow>
-            <p className="mt-4 text-lg lg:text-xl text-slate-600 leading-relaxed">{page.answer}</p>
-            <p className="mt-4 font-semibold text-slate-800">{site.usp}</p>
-          </div>
-          <div className="mt-10 grid gap-4 sm:grid-cols-3">
-            {['Pay After Job Done', 'Transparent Written Scope', 'Fast WhatsApp Booking'].map((t) => (
-              <div key={t} className="flex items-center gap-3 rounded-3xl bg-[#F4F8FE] border border-blue-100/60 p-5 font-bold text-slate-800 shadow-sm">
-                <CheckCircle2 className="shrink-0 text-blue-500" /> {t}
+          <div className="grid items-center gap-10 lg:grid-cols-12">
+            <div className="lg:col-span-7">
+              <Eyebrow>{isHome ? 'Air Duct Cleaning Houston' : 'Overview'}</Eyebrow>
+              <p className="mt-4 text-lg leading-relaxed text-slate-600 lg:text-xl">{page.answer}</p>
+              <p className="mt-4 font-semibold text-slate-800">{site.usp}</p>
+            </div>
+            <div className="lg:col-span-5">
+              <div className="rounded-[32px] border border-blue-100/70 bg-gradient-to-br from-[#F4F8FE] to-white p-7 shadow-xl shadow-blue-900/5 transition-transform duration-300 hover:-translate-y-1 sm:p-8">
+                <p className="text-sm font-bold uppercase tracking-widest text-blue-600">Why Homeowners Book Apex</p>
+                <ul className="mt-6 space-y-5">
+                  {[
+                    { icon: BadgeDollarSign, title: '$199 Starting', desc: 'Basic small-zone air duct cleaning, typical full cleaning quoted in writing.' },
+                    { icon: Shield, title: 'Pay After Job Done', desc: 'No upfront payment. You pay when the scoped work is complete.' },
+                    { icon: ClipboardCheck, title: 'Written Scope First', desc: 'Price, inclusions and exclusions confirmed before work starts.' },
+                    { icon: MapPin, title: 'Houston & Nationwide Partner Coverage', desc: 'Houston first, with partner cities across the USA.' },
+                  ].map((t) => (
+                    <li key={t.title} className="flex gap-4">
+                      <span className="flex h-11 w-11 shrink-0 animate-pulse items-center justify-center rounded-2xl bg-blue-600 text-white [animation-duration:2.6s]">
+                        <t.icon size={22} />
+                      </span>
+                      <span>
+                        <span className="block font-bold text-slate-900">{t.title}</span>
+                        <span className="mt-0.5 block text-sm leading-relaxed text-slate-600">{t.desc}</span>
+                      </span>
+                    </li>
+                  ))}
+                </ul>
               </div>
-            ))}
+            </div>
           </div>
         </div>
       </section>
@@ -137,7 +156,7 @@ export default function MoneyPage({ route }: { route: string }) {
               <Eyebrow>Our Expertise</Eyebrow>
               <h2 className="text-4xl md:text-5xl font-bold text-slate-900 tracking-tight mt-4">Our Complete Solutions</h2>
               <p className="text-xl text-slate-600 mt-6 leading-relaxed">
-                Professional duct and dryer vent cleaning for homes and businesses — written quote first, pay after the job is done.
+                Professional duct and dryer vent cleaning for homes and businesses, written quote first, pay after the job is done.
               </p>
             </div>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
@@ -179,7 +198,9 @@ export default function MoneyPage({ route }: { route: string }) {
         </section>
       )}
 
-      {/* ── Content sections + quote form ──────────────────────────────── */}
+      {isHome && <BeforeAfter />}
+
+      {/* Content sections + quote form ──────────────────────────────── */}
       <section className={`py-14 lg:py-24 ${isHome ? 'bg-white' : 'bg-[#F4F8FE]'}`}>
         <div className="container mx-auto px-4 grid gap-12 lg:grid-cols-[1fr_420px]">
           <div className="space-y-8 min-w-0">
@@ -188,45 +209,41 @@ export default function MoneyPage({ route }: { route: string }) {
                 className="bg-white rounded-[32px] border border-slate-100 shadow-sm hover:shadow-xl transition-shadow duration-500 p-7 sm:p-10">
                 <Eyebrow>{`Step ${String(i + 1).padStart(2, '0')}`}</Eyebrow>
                 <h2 className="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight mt-3">{s.h2}</h2>
-                <p className="mt-4 text-lg text-slate-600 leading-relaxed">{s.body}</p>
+                {route === '/air-duct-cleaning-cost-houston/' && i === 0 ? (
+                  <div className="mt-6 grid gap-4 sm:grid-cols-2">
+                    {[
+                      { t: 'Air Duct Cleaning', p: '$199', u: 'basic small-zone starting', d: 'Typical Houston 1-system full cleaning $399 to $699.' },
+                      { t: 'Dryer Vent Cleaning', p: '$129', u: 'ground-floor starting', d: 'Upper-floor or roof runs quoted after inspection.' },
+                      { t: 'Coil Cleaning & Maintenance', p: '$199', u: 'starting', d: 'Scoped in writing before work starts.' },
+                      { t: 'Indoor Air Quality Testing', p: '$249', u: 'starting', d: 'Clear written findings before you decide.' },
+                    ].map((c) => (
+                      <div key={c.t} className="rounded-3xl border border-blue-100/70 bg-[#F4F8FE] p-6 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-lg">
+                        <span className="inline-block rounded-full bg-blue-600 px-3 py-1 text-xs font-bold uppercase tracking-widest text-white">Written Quote Before Work</span>
+                        <h3 className="mt-4 text-lg font-bold text-slate-900">{c.t}</h3>
+                        <p className="mt-2"><span className="text-4xl font-extrabold text-blue-600">{c.p}</span> <span className="text-sm font-semibold text-slate-500">{c.u}</span></p>
+                        <p className="mt-2 leading-relaxed text-slate-600">{c.d}</p>
+                        <ul className="mt-4 space-y-2 text-sm font-semibold text-slate-700">
+                          <li className="flex items-center gap-2"><CheckCircle className="shrink-0 text-blue-500" size={16} />Written scope and price first</li>
+                          <li className="flex items-center gap-2"><CheckCircle className="shrink-0 text-blue-500" size={16} />Pay After Job Done</li>
+                        </ul>
+                      </div>
+                    ))}
+                    <p className="text-sm leading-relaxed text-slate-500 sm:col-span-2">HVAC restoration, sanitizing, vent repair, pest removal and guards: Written Quote After Inspection.</p>
+                  </div>
+                ) : (
+                  <p className="mt-4 text-lg text-slate-600 leading-relaxed">{s.body}</p>
+                )}
                 {s.img && (
                   <div className="mt-6 rounded-3xl overflow-hidden shadow-lg border-4 border-white">
-                    <img src={s.img} alt={s.alt} width={900} height={720} loading="lazy" className="w-full aspect-[5/3] object-cover" />
+                    <img src={s.img} srcSet={`${s.img.replace('.webp', '-640.webp')} 640w, ${s.img} 1184w`} sizes="(max-width:1024px) 100vw, 760px" alt={s.alt} width={1184} height={864} loading="lazy" className="w-full aspect-[5/3] object-cover" />
                   </div>
                 )}
               </article>
             ))}
 
-            {/* FAQ accordion */}
-            <article className="bg-white rounded-[32px] border border-slate-100 shadow-sm p-7 sm:p-10">
-              <Eyebrow>Questions</Eyebrow>
-              <h2 className="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight mt-3">Frequently Asked Questions</h2>
-              <div className="mt-6 space-y-3">
-                {page.faqs.map((f: any) => (
-                  <details key={f.q} className="group rounded-3xl border border-slate-100 bg-[#F4F8FE] px-6 py-5 open:bg-white open:shadow-md transition-all">
-                    <summary className="cursor-pointer font-bold text-slate-900 flex items-center justify-between gap-4 list-none [&::-webkit-details-marker]:hidden">
-                      {f.q}<ChevronDown size={18} className="shrink-0 text-blue-600 transition-transform group-open:rotate-180" />
-                    </summary>
-                    <p className="mt-3 text-slate-600 leading-relaxed">{f.a}</p>
-                  </details>
-                ))}
-              </div>
-            </article>
-
-            <nav aria-label="Related pages" className="rounded-[32px] bg-[#F4F8FE] border border-blue-100/60 p-7 sm:p-10">
-              <h2 className="text-xl font-bold text-slate-900">Explore Apex Services</h2>
-              <ul className="mt-4 grid sm:grid-cols-2 gap-x-6 gap-y-3 font-semibold text-blue-700">
-                <li><Link className="hover:underline" to="/air-duct-cleaning-houston/">Air duct cleaning in Houston</Link></li>
-                <li><Link className="hover:underline" to="/dryer-vent-cleaning-houston/">Dryer vent cleaning in Houston</Link></li>
-                <li><Link className="hover:underline" to="/air-duct-cleaning-cost-houston/">Air duct cleaning cost in Houston</Link></li>
-                <li><Link className="hover:underline" to="/commercial-air-duct-cleaning/">Commercial air duct cleaning</Link></li>
-                <li><Link className="hover:underline" to="/about/">About Apex Duct Cleaning</Link></li>
-                <li><Link className="hover:underline" to="/contact/">Contact Apex Duct Cleaning</Link></li>
-              </ul>
-            </nav>
           </div>
 
-          <aside className="lg:sticky lg:top-28 lg:self-start space-y-5">
+          <aside className="space-y-5 self-start lg:sticky lg:top-24">
             <QuoteForm page={page.route} defaultService={(page as any).service || 'Air Duct Cleaning'} />
             <p className="rounded-3xl border border-slate-100 bg-white shadow-sm p-6 text-sm leading-relaxed text-slate-600">{site.nadca}</p>
           </aside>
@@ -234,13 +251,60 @@ export default function MoneyPage({ route }: { route: string }) {
       </section>
 
 
+
+      <section className="bg-white py-14 lg:py-20">
+        <div className="container mx-auto px-4">
+          <div className="mx-auto max-w-3xl">
+            <div className="text-center">
+              <Eyebrow>Questions</Eyebrow>
+              <h2 className="mt-3 text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">Frequently Asked Questions</h2>
+            </div>
+            <div className="mt-8 space-y-3">
+              {page.faqs.map((f: any) => (
+                <details key={f.q} className="group rounded-3xl border border-slate-100 bg-[#F4F8FE] px-6 py-5 transition-all open:bg-white open:shadow-md">
+                  <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-bold text-slate-900 [&::-webkit-details-marker]:hidden">
+                    {f.q}<ChevronDown size={18} className="shrink-0 text-blue-600 transition-transform group-open:rotate-180" />
+                  </summary>
+                  <p className="mt-3 leading-relaxed text-slate-600">{f.a}</p>
+                </details>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="bg-[#F4F8FE] py-14 lg:py-20">
+        <div className="container mx-auto px-4">
+          <nav aria-label="Related pages" className="mx-auto max-w-6xl text-center">
+            <Eyebrow>Keep Exploring</Eyebrow>
+            <h2 className="mt-3 text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">Explore Apex Services</h2>
+            <ul className="mx-auto mt-10 grid max-w-4xl gap-4 text-left font-semibold text-blue-700 sm:grid-cols-2 lg:grid-cols-3">
+              {[
+                { to: '/services/', label: 'All Apex services' },
+                { to: '/air-duct-cleaning-houston/', label: 'Air duct cleaning in Houston' },
+                { to: '/dryer-vent-cleaning-houston/', label: 'Dryer vent cleaning in Houston' },
+                { to: '/air-duct-cleaning-cost-houston/', label: 'Air duct cleaning cost in Houston' },
+                { to: '/commercial-air-duct-cleaning/', label: 'Commercial air duct cleaning' },
+                { to: '/contact/', label: 'Contact Apex Duct Cleaning' },
+              ].map((l) => (
+                <li key={l.to}>
+                  <Link className="flex items-center justify-between gap-3 rounded-3xl border border-blue-100/70 bg-white px-6 py-5 shadow-sm transition-all hover:-translate-y-0.5 hover:shadow-lg" to={l.to}>
+                    {l.label}<ArrowRight size={18} className="shrink-0" />
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        </div>
+      </section>
+
       {/* Pricing tiers + inclusions (visual cards, no text table) */}
       <section className="py-14 lg:py-24 bg-white">
         <div className="container mx-auto px-4">
           <div className="text-center max-w-3xl mx-auto mb-12">
             <Eyebrow>Transparent Pricing</Eyebrow>
             <h2 className="text-4xl md:text-5xl font-bold text-slate-900 tracking-tight mt-4">Written Quote First. Pay After.</h2>
-            <p className="text-xl text-slate-600 mt-6 leading-relaxed">Approved starting anchors below. Your exact price is confirmed in a written scope before work starts — no surprise charges.</p>
+            <p className="text-xl text-slate-600 mt-6 leading-relaxed">Approved starting anchors below. Your exact price is confirmed in a written scope before work starts, no surprise charges.</p>
           </div>
           <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
             {[
@@ -264,7 +328,7 @@ export default function MoneyPage({ route }: { route: string }) {
             </div>
             <div className="rounded-[32px] bg-white border border-slate-100 shadow-sm p-8">
               <h3 className="text-2xl font-bold text-slate-900">Quoted Separately</h3>
-              <ul className="mt-5 space-y-3 text-slate-600">{['Additional systems, zones or hard-to-reach runs','Antimicrobial sanitizing and coil work','Dryer vent repair, guards or bird-nest removal','Anything outside the written scope — approved by you first'].map(x=><li key={x} className="flex gap-2"><CheckCircle2 className="text-blue-500 shrink-0"/>{x}</li>)}</ul>
+              <ul className="mt-5 space-y-3 text-slate-600">{['Additional systems, zones or hard-to-reach runs','Antimicrobial sanitizing and coil work','Dryer vent repair, guards or bird-nest removal','Anything outside the written scope, approved by you first'].map(x=><li key={x} className="flex gap-2"><CheckCircle2 className="text-blue-500 shrink-0"/>{x}</li>)}</ul>
             </div>
           </div>
           <p className="mt-8 text-center text-sm text-slate-500">Cleaning approach follows NADCA ACR industry guidance for source removal; EPA guidance notes duct cleaning is most useful when ducts are visibly contaminated or airflow is restricted. We confirm need and scope in writing first.</p>
@@ -337,7 +401,7 @@ export default function MoneyPage({ route }: { route: string }) {
         <div className="container mx-auto px-4 text-center">
           <h2 className="text-3xl md:text-5xl font-bold text-slate-900 tracking-tight">Ready to Breathe Cleaner?</h2>
           <p className="text-xl text-slate-600 mt-5 max-w-2xl mx-auto leading-relaxed">
-            Get your transparent written quote first. Pay only after the job is done — no upfront payment.
+            Get your transparent written quote first. Pay only after the job is done, no upfront payment.
           </p>
           <div className="mt-9 flex flex-col sm:flex-row justify-center gap-3.5">
             <a href="#quote" className="bg-blue-600 text-white px-8 py-4 rounded-full text-lg font-bold hover:bg-blue-700 transition-all hover:shadow-xl active:scale-95 inline-flex items-center justify-center gap-2">

@@ -17,7 +17,7 @@ export default function QuoteForm({ defaultService = 'Air Duct Cleaning', page =
   const [submitting, setSubmitting] = useState(false);
   const formRef = useRef<HTMLFormElement>(null);
 
-  const message = `60-Second Quote — ZIP: ${zip}. Service: ${service}. Home/vents: ${size}, vents ${vents}. Phone/WhatsApp: ${phone}. Page: ${page}`;
+  const message = `60-Second Quote: ZIP: ${zip}. Service: ${service}. Home/vents: ${size}, vents ${vents}. Phone/WhatsApp: ${phone}. Page: ${page}`;
   const waLink = `https://wa.me/16089250728?text=${encodeURIComponent(`Hi Apex Duct Cleaning, I need a quote. ZIP: ${zip}. Service: ${service}. Home/vents: ${size}. My number: ${phone}. Page: ${page}`)}`;
 
   async function submit(e: React.FormEvent) {
@@ -32,9 +32,9 @@ export default function QuoteForm({ defaultService = 'Air Duct Cleaning', page =
       if (serviceId && templateId && publicKey && formRef.current) {
         await emailjs.sendForm(serviceId, templateId, formRef.current, publicKey);
       }
-      setStatus('Almost done — tap Send in WhatsApp and we will reply with your written-quote next step. No upfront payment.');
+      setStatus('Almost done, tap Send in WhatsApp and we will reply with your written-quote next step. No upfront payment.');
     } catch {
-      setStatus('Almost done — tap Send in WhatsApp and we will reply with your written-quote next step. No upfront payment.');
+      setStatus('Almost done, tap Send in WhatsApp and we will reply with your written-quote next step. No upfront payment.');
     } finally { setSubmitting(false); }
   }
 
@@ -45,7 +45,7 @@ export default function QuoteForm({ defaultService = 'Air Duct Cleaning', page =
   return (
     <div id="quote" className="rounded-[32px] border border-slate-100 bg-white p-6 sm:p-8 shadow-2xl shadow-blue-900/10">
       <h2 className="text-2xl font-bold text-slate-900 tracking-tight">Get My 60-Second Quote</h2>
-      <p className="mt-1 text-sm text-slate-700">Pay After Job Done — No Upfront Payment. Step {step} of 3</p>
+      <p className="mt-1 text-sm text-slate-700">Pay After Job Done, No Upfront Payment. Step {step} of 3</p>
       <div className="mt-3 h-2 rounded-full bg-white"><div className="h-2 rounded-full bg-[#0052CC] transition-all" style={{ width: `${step * 33.33}%` }} /></div>
       <form ref={formRef} onSubmit={submit} className="mt-5 space-y-4">
         {/* Hidden fields reuse the exact existing EmailJS payload format (name/email/phone/service/message) */}

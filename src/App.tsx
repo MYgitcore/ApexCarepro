@@ -5,6 +5,7 @@ import Navbar from './components/Navbar';
 import Footer from './components/Footer';
 import StickyMobileBar from './components/StickyMobileBar';
 import MoneyPage from './components/MoneyPage';
+import ServicesPage from './components/ServicesPage';
 import ScrollToTop from './components/ScrollToTop';
 import ScrollToTopButton from './components/ScrollToTopButton';
 import CookieConsent from './components/CookieConsent';
@@ -42,7 +43,8 @@ function AppContent() {
             <Route path="/air-duct-cleaning-cost-houston/" element={<MoneyPage route="/air-duct-cleaning-cost-houston/" />} />
             <Route path="/commercial-air-duct-cleaning" element={<MoneyPage route="/commercial-air-duct-cleaning/" />} />
             <Route path="/commercial-air-duct-cleaning/" element={<MoneyPage route="/commercial-air-duct-cleaning/" />} />
-            <Route path="/services" element={<Services />} />
+            <Route path="/services" element={<ServicesPage />} />
+            <Route path="/services/" element={<ServicesPage />} />
             <Route path="/services/:id" element={<ServiceDetail />} />
             <Route path="/blog" element={<Blog />} />
             <Route path="/blog/:slug" element={<BlogPostDetail />} />

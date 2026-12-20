@@ -3,7 +3,7 @@
   publish = "dist"
   functions = "netlify/functions"
 
-# Admin SPA fallback only — public routes are prerendered static HTML,
+# Admin SPA fallback only, public routes are prerendered static HTML,
 # unknown public URLs return a real 404 (404.html).
 [[redirects]]
   from = "/admin-ddk"
@@ -14,16 +14,6 @@
   from = "/admin-ddk/*"
   to = "/index.html"
   status = 200
-
-[[redirects]]
-  from = "/services"
-  to = "/air-duct-cleaning-houston/"
-  status = 301
-
-[[redirects]]
-  from = "/services/*"
-  to = "/air-duct-cleaning-houston/"
-  status = 301
 
 [[redirects]]
   from = "/blog"

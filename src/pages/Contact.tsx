@@ -319,7 +319,7 @@ export default function Contact() {
           </div>
         </div>
 
-        {/* Why Choose Us — below the contact form */}
+        {/* Why Choose Us, below the contact form */}
         <section aria-labelledby="why-choose-us" className="mt-20 md:mt-24 pt-16 md:pt-20 border-t border-slate-200 pb-4">
           <div
             className="text-center max-w-3xl mx-auto mb-12 md:mb-14"

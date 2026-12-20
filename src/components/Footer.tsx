@@ -9,7 +9,7 @@ export default function Footer() {
         <div>
           <Logo />
           <p className="mt-4 font-semibold text-[#0B2545]">Breathe Cleaner. Live Better.</p>
-          <p className="mt-2 leading-relaxed">Professional air duct and dryer vent cleaning. Pay After Job Done — No Upfront Payment, Transparent Written Scope &amp; Fast WhatsApp Booking.</p>
+          <p className="mt-2 leading-relaxed">Professional air duct and dryer vent cleaning. Pay After Job Done, No Upfront Payment, Transparent Written Scope &amp; Fast WhatsApp Booking.</p>
           <a href="https://facebook.com/apexductcleaningusa" target="_blank" rel="noopener noreferrer" aria-label="Apex Duct Cleaning on Facebook" className="mt-4 inline-flex rounded-full bg-white p-2.5 text-[#0052CC]"><Facebook size={18} /></a>
         </div>
         <div>
@@ -36,7 +36,7 @@ export default function Footer() {
             <li className="flex gap-3"><MapPin className="shrink-0 text-[#0052CC]" size={20} /><span>Serving Houston, TX &amp; Nationwide USA Partner Cities</span></li>
             <li className="flex gap-3"><MessageCircle className="shrink-0 text-[#0052CC]" size={20} /><span>Nationwide / WhatsApp Dispatch Line<br /><a className="font-bold text-[#0052CC]" href="https://wa.me/16089250728" target="_blank" rel="noopener noreferrer">(608) 925-0728</a></span></li>
             <li className="flex gap-3"><Mail className="shrink-0 text-[#0052CC]" size={20} /><a href="mailto:info@apexductcleaning.com">info@apexductcleaning.com</a></li>
-            <li className="font-semibold text-[#0B2545]">Flexible Same-Week Scheduling — Message Anytime on WhatsApp</li>
+            <li className="font-semibold text-[#0B2545]">Flexible Same-Week Scheduling. Message Anytime on WhatsApp</li>
           </ul>
         </div>
       </div>

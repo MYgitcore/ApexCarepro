@@ -5,9 +5,13 @@ import { cn } from '../lib/utils';
 import Logo from './Logo';
 
 const services = [
+  { name: 'All Services', path: '/services/' },
   { name: 'Air Duct Cleaning', path: '/air-duct-cleaning-houston/' },
   { name: 'Dryer Vent Cleaning', path: '/dryer-vent-cleaning-houston/' },
-  { name: 'Commercial', path: '/commercial-air-duct-cleaning/' },
+  { name: 'HVAC Restoration', path: '/services/#hvac-restoration' },
+  { name: 'Coil Cleaning & Maintenance', path: '/services/#coil-cleaning' },
+  { name: 'Indoor Air Quality Testing', path: '/services/#iaq-testing' },
+  { name: 'Commercial Air Duct Cleaning', path: '/commercial-air-duct-cleaning/' },
 ];
 
 export default function Navbar() {
@@ -43,7 +47,7 @@ export default function Navbar() {
             </button>
             {drop && (
               <div className="absolute left-1/2 top-full -translate-x-1/2 pt-3">
-                <div className="w-64 rounded-3xl border border-slate-100 bg-white p-2 shadow-2xl shadow-blue-900/10">
+                <div className="w-72 rounded-3xl border border-slate-100 bg-white p-2 shadow-2xl shadow-blue-900/10">
                   {services.map((s) => (
                     <Link key={s.path} to={s.path}
                       className="block rounded-2xl px-4 py-3 text-sm font-semibold text-slate-700 transition-colors hover:bg-blue-50 hover:text-blue-700">
