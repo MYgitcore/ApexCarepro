@@ -70,7 +70,7 @@ export default function MoneyPage({ route }: { route: string }) {
   const page = data.pages.find((p) => p.route === route) as Page;
   const site = data.site;
   const isHome = route === '/';
-  const no640 = ['/images/technician-outdoor-ac-units.webp', '/images/hvac-furnace-air-handler-service.webp'];
+  const no640 = ['/images/technician-outdoor-ac-units.webp', '/images/hvac-furnace-air-handler-service.webp', '/images/duct-brush-cleaning-closeup.webp'];
   const srcSetFor = (img: string, w: number) => no640.includes(img) ? undefined : `${img.replace('.webp', '-640.webp')} 640w, ${img} ${w}w`;
 
   return (
@@ -248,8 +248,8 @@ export default function MoneyPage({ route }: { route: string }) {
                   <p className="mt-4 text-lg text-slate-600 leading-relaxed">{s.body}</p>
                 )}
                 {s.img && (
-                  <div className="mt-6 rounded-3xl overflow-hidden shadow-lg border-4 border-white">
-                    <img src={s.img} srcSet={srcSetFor(s.img, s.imgW || 1184)} sizes="(max-width:1024px) 100vw, 760px" alt={s.alt} width={s.imgW || 1184} height={s.imgH || 864} loading="lazy" className="w-full aspect-[5/3] object-cover" />
+                  <div className={`mt-6 rounded-3xl overflow-hidden shadow-lg border-4 border-white ${s.imgSmall ? 'max-w-[304px]' : ''}`}>
+                    <img src={s.img} srcSet={srcSetFor(s.img, s.imgW || 1184)} sizes={s.imgSmall ? '304px' : '(max-width:1024px) 100vw, 760px'} alt={s.alt} width={s.imgW || 1184} height={s.imgH || 864} loading="lazy" className={s.imgSmall ? 'w-full h-auto object-cover' : 'w-full aspect-[5/3] object-cover'} />
                   </div>
                 )}
               </article>

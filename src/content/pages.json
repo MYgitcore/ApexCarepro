@@ -445,22 +445,27 @@
    "h1": "HVAC Restoration in Houston, TX",
    "badge": "Free Written Quote • Pay After Job Done",
    "heroSub": "Air handler, blower and duct system restoration, inspected first and scoped in writing. Pay only after the job is done.",
-   "heroImg": "/images/apex-technician-duct-camera-inspection.webp",
-   "heroAlt": "Apex technician inspecting ductwork with a camera during an HVAC restoration assessment in Houston",
+   "heroImg": "/images/attic-air-handler-duct-restoration.webp",
+   "heroAlt": "Attic air handler and insulated ductwork during HVAC restoration in Houston",
    "answer": "HVAC restoration in Houston is priced by Written Quote After Inspection because the right scope depends on the condition of your air handler, blower, coils and ductwork. Apex inspects first, documents what needs cleaning or restoration, confirms a transparent written scope and price, and you pay only after the job is done.",
    "service": "HVAC Restoration",
    "sections": [
     {
      "h2": "What HVAC Restoration Can Include",
      "body": "Depending on inspection findings, a restoration scope can include deep cleaning of the air handler cabinet and blower assembly, coil cleaning, duct cleaning, register cleaning and sanitizing where appropriate. Every item is listed in your written scope before work starts, so you know exactly what is included.",
-     "img": "/images/hvac-furnace-air-handler-service.webp",
-     "alt": "Technician servicing an HVAC furnace and air handler unit",
-     "imgW": 563,
-     "imgH": 452
+     "img": "/images/hvac-boiler-copper-pipes.webp",
+     "alt": "Boiler unit and copper pipework in a clean mechanical room",
+     "imgW": 1152,
+     "imgH": 864
     },
     {
      "h2": "Inspection First, Written Quote Before Work",
-     "body": "We start with a visual and camera inspection of accessible ductwork and equipment, with condition photos where practical. You then receive a written scope separating essential restoration work from optional items. Nothing extra is done without your approval, and there is no upfront payment."
+     "body": "We start with a visual and camera inspection of accessible ductwork and equipment, with condition photos where practical. You then receive a written scope separating essential restoration work from optional items. Nothing extra is done without your approval, and there is no upfront payment.",
+     "img": "/images/duct-brush-cleaning-closeup.webp",
+     "alt": "Rotary brush cleaning dust buildup inside a metal air duct",
+     "imgW": 304,
+     "imgH": 166,
+     "imgSmall": true
     },
     {
      "h2": "What Is Quoted Separately",
@@ -495,7 +500,7 @@
      "a": "No. Pay After Job Done, with no upfront payment and a transparent written scope confirmed first."
     }
    ],
-   "heroW": 1248,
+   "heroW": 1247,
    "heroH": 832
   },
   {

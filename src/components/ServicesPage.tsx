@@ -27,8 +27,8 @@ export const allServices = [
   },
   {
     id: 'hvac-restoration', title: 'HVAC Restoration', price: 'Written Quote After Inspection', path: '/hvac-restoration-houston/', icon: Wrench,
-    image: '/images/apex-technician-duct-camera-inspection.webp', width: 1248, height: 832,
-    alt: 'Technician inspecting ductwork with a camera during HVAC restoration assessment',
+    image: '/images/attic-air-handler-duct-restoration.webp', width: 1247, height: 832,
+    alt: 'Attic air handler and insulated ductwork during HVAC restoration',
     desc: 'Air handler, blower and duct system restoration scoped after inspection, with every step confirmed in writing.',
     benefits: ['System Performance', 'Written Scope First', 'Cost Control', 'Pay After Job Done'],
   },
