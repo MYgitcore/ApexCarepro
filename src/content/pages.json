@@ -510,15 +510,19 @@
    "h1": "Coil Cleaning & Maintenance in Houston, TX",
    "badge": "$199 Starting • Pay After Job Done",
    "heroSub": "Evaporator and condenser coil cleaning for better cooling, starting at $199. Written quote first, pay after the job is done.",
-   "heroImg": "/images/technician-outdoor-ac-units.webp",
-   "heroAlt": "Apex technician servicing outdoor air conditioning units for condenser coil cleaning in Houston",
+   "heroImg": "/images/coil-spray-wash-cleaning.webp",
+   "heroAlt": "Technician spray washing a dirty condenser coil during coil cleaning and maintenance",
    "answer": "Coil cleaning and maintenance in Houston starts at $199. Clean evaporator and condenser coils help your system move heat properly, which supports better cooling and efficiency. Apex confirms the exact scope and price in a written quote before work starts, and you pay only after the job is done.",
    "service": "Coil Cleaning",
    "price": "199",
    "sections": [
     {
      "h2": "What Coil Cleaning Includes",
-     "body": "Your written scope can include cleaning of the outdoor condenser coil, accessible evaporator coil cleaning, clearing debris around the outdoor unit, and a visual check of the coil condition before and after. The exact coils and access included are confirmed in writing before work starts."
+     "body": "Your written scope can include cleaning of the outdoor condenser coil, accessible evaporator coil cleaning, clearing debris around the outdoor unit, and a visual check of the coil condition before and after. The exact coils and access included are confirmed in writing before work starts.",
+     "img": "/images/apex-blower-wheel-cleaning.webp",
+     "alt": "Apex technician brush cleaning a blower wheel during HVAC maintenance",
+     "imgW": 1319,
+     "imgH": 736
     },
     {
      "h2": "Why Dirty Coils Hurt Cooling in Houston",
@@ -528,7 +532,11 @@
     },
     {
      "h2": "Our Coil Cleaning Process",
-     "body": "Inspect the coils and access, confirm a written quote, clean the scoped coils with appropriate methods for the coil condition, rinse and check airflow, then walk through the result with you. Payment is due only after the job is done."
+     "body": "Inspect the coils and access, confirm a written quote, clean the scoped coils with appropriate methods for the coil condition, rinse and check airflow, then walk through the result with you. Payment is due only after the job is done.",
+     "img": "/images/blower-wheel-brush-cleaning.webp",
+     "alt": "Blower wheel being brush cleaned with vacuum extraction during system maintenance",
+     "imgW": 790,
+     "imgH": 558
     },
     {
      "h2": "What Is Quoted Separately",
@@ -557,8 +565,8 @@
      "a": "No. Pay After Job Done, with no upfront payment and a transparent written scope confirmed first."
     }
    ],
-   "heroW": 554,
-   "heroH": 443
+   "heroW": 1280,
+   "heroH": 768
   },
   {
    "route": "/indoor-air-quality-testing-houston/",
@@ -567,8 +575,8 @@
    "h1": "Indoor Air Quality Testing in Houston, TX",
    "badge": "$249 Starting • Pay After Job Done",
    "heroSub": "Allergen, dust, humidity and VOC assessment with clear written findings, starting at $249. Pay after the job is done.",
-   "heroImg": "/images/air-duct-after-cleaning.webp",
-   "heroAlt": "Clean air duct interior supporting healthy indoor air quality in a Houston home",
+   "heroImg": "/images/iaq-technician-vent-testing.webp",
+   "heroAlt": "Apex technician testing air at a ceiling vent during indoor air quality testing",
    "answer": "Indoor air quality testing in Houston starts at $249. Apex assesses the concerns that matter in Houston homes, including dust and allergen indicators, humidity and VOC indicators, then gives you clear written findings so you can decide next steps with real information. You approve a written quote first and pay after the job is done.",
    "service": "IAQ Testing",
    "price": "249",
@@ -585,7 +593,11 @@
     },
     {
      "h2": "When Testing Helps Houston Homes",
-     "body": "Testing is useful when dust returns quickly, rooms feel stuffy or humid, odors persist, allergies flare indoors, or you have moved into a home with unknown maintenance history. Houston humidity makes moisture and ventilation checks especially relevant."
+     "body": "Testing is useful when dust returns quickly, rooms feel stuffy or humid, odors persist, allergies flare indoors, or you have moved into a home with unknown maintenance history. Houston humidity makes moisture and ventilation checks especially relevant.",
+     "img": "/images/thermal-camera-iaq-check.webp",
+     "alt": "Thermal camera checking temperature and moisture patterns during an indoor air quality assessment",
+     "imgW": 1200,
+     "imgH": 800
     },
     {
      "h2": "Limits of Testing, Stated Plainly",
@@ -614,8 +626,8 @@
      "a": "No. Findings come first. Any cleaning or follow-up service is quoted separately in writing and only done with your approval."
     }
    ],
-   "heroW": 1184,
-   "heroH": 864
+   "heroW": 1247,
+   "heroH": 832
   },
   {
    "route": "/contact/",
