@@ -10,9 +10,13 @@ type Props = {
   afterAlt: string;
   width: number;
   height: number;
+  beforeSrcSet?: string;
+  afterSrcSet?: string;
+  sizes?: string;
+  wide?: boolean;
 };
 
-function Compare({ title, caption, before, after, beforeAlt, afterAlt, width, height }: Props) {
+function Compare({ title, caption, before, after, beforeAlt, afterAlt, width, height, beforeSrcSet, afterSrcSet, sizes, wide }: Props) {
   const [pos, setPos] = useState(50);
   const ref = useRef<HTMLDivElement>(null);
   const dragging = useRef(false);
@@ -28,15 +32,15 @@ function Compare({ title, caption, before, after, beforeAlt, afterAlt, width, he
     <figure className="min-w-0">
       <div
         ref={ref}
-        className="relative aspect-[4/3] touch-none select-none overflow-hidden rounded-[28px] border-4 border-white shadow-2xl shadow-blue-900/15"
+        className={`relative touch-none select-none overflow-hidden rounded-[28px] border-4 border-white shadow-2xl shadow-blue-900/15 ${wide ? 'aspect-[16/10] sm:aspect-[21/9]' : 'aspect-[4/3]'}`}
         onPointerDown={(e) => { dragging.current = true; (e.target as HTMLElement).setPointerCapture?.(e.pointerId); update(e.clientX); }}
         onPointerMove={(e) => { if (dragging.current) update(e.clientX); }}
         onPointerUp={() => { dragging.current = false; }}
         onPointerCancel={() => { dragging.current = false; }}
       >
-        <img src={after} alt={afterAlt} width={width} height={height} loading="lazy" draggable={false}
+        <img src={after} srcSet={afterSrcSet} sizes={sizes} alt={afterAlt} width={width} height={height} loading="lazy" draggable={false}
           className="absolute inset-0 h-full w-full object-cover" />
-        <img src={before} alt={beforeAlt} width={width} height={height} loading="lazy" draggable={false}
+        <img src={before} srcSet={beforeSrcSet} sizes={sizes} alt={beforeAlt} width={width} height={height} loading="lazy" draggable={false}
           className="absolute inset-0 h-full w-full object-cover"
           style={{ clipPath: `inset(0 ${100 - pos}% 0 0)` }} />
         <span className="absolute left-4 top-4 rounded-full bg-[#0B2545]/85 px-3 py-1 text-xs font-bold uppercase tracking-widest text-white">Before</span>
@@ -71,12 +75,30 @@ export default function BeforeAfter() {
             Drag the handle to compare. Professional cleaning removes years of hidden buildup, with a written scope first and payment after the job is done.
           </p>
         </div>
+        <div className="mx-auto mb-10 max-w-6xl">
+          <Compare
+            wide
+            title="Inside a Real Air Duct"
+            caption="Thick dust buildup cleared from a rectangular duct"
+            before="/images/duct-before-cleaning-heavy-dust.webp"
+            after="/images/duct-after-cleaning-clean-interior.webp"
+            beforeSrcSet="/images/duct-before-cleaning-heavy-dust-640.webp 640w, /images/duct-before-cleaning-heavy-dust.webp 982w"
+            afterSrcSet="/images/duct-after-cleaning-clean-interior-640.webp 640w, /images/duct-after-cleaning-clean-interior.webp 982w"
+            sizes="(min-width: 1152px) 1152px, 100vw"
+            beforeAlt="Rectangular air duct interior coated in thick gray dust buildup before cleaning"
+            afterAlt="Rectangular air duct interior clean and clear after professional duct cleaning"
+            width={982} height={424}
+          />
+        </div>
         <div className="mx-auto grid max-w-6xl gap-10 md:grid-cols-2">
           <Compare
             title="Air Duct Cleaning"
             caption="Removing years of dust and debris buildup"
             before="/images/air-duct-before-cleaning.webp"
             after="/images/air-duct-after-cleaning.webp"
+            beforeSrcSet="/images/air-duct-before-cleaning-640.webp 640w, /images/air-duct-before-cleaning.webp 1184w"
+            afterSrcSet="/images/air-duct-after-cleaning-640.webp 640w, /images/air-duct-after-cleaning.webp 1184w"
+            sizes="(min-width: 768px) 50vw, 100vw"
             beforeAlt="Dirty air duct interior with heavy dust and cobweb buildup before cleaning"
             afterAlt="Clean air duct interior after professional duct cleaning"
             width={1184} height={864}
