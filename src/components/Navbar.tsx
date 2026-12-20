@@ -1,5 +1,5 @@
 import { Link, useLocation } from 'react-router-dom';
-import { Menu, X, ChevronDown, MessageCircle } from 'lucide-react';
+import { Menu, X, ChevronDown, MessageCircle, Check } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { cn } from '../lib/utils';
 import Logo from './Logo';
@@ -8,9 +8,9 @@ const services = [
   { name: 'All Services', path: '/services/' },
   { name: 'Air Duct Cleaning', path: '/air-duct-cleaning-houston/' },
   { name: 'Dryer Vent Cleaning', path: '/dryer-vent-cleaning-houston/' },
-  { name: 'HVAC Restoration', path: '/services/#hvac-restoration' },
-  { name: 'Coil Cleaning & Maintenance', path: '/services/#coil-cleaning' },
-  { name: 'Indoor Air Quality Testing', path: '/services/#iaq-testing' },
+  { name: 'HVAC Restoration', path: '/hvac-restoration-houston/' },
+  { name: 'Coil Cleaning & Maintenance', path: '/coil-cleaning-houston/' },
+  { name: 'Indoor Air Quality Testing', path: '/indoor-air-quality-testing-houston/' },
   { name: 'Commercial Air Duct Cleaning', path: '/commercial-air-duct-cleaning/' },
 ];
 
@@ -28,9 +28,12 @@ export default function Navbar() {
   }, []);
   useEffect(() => { setOpen(false); setDrop(false); }, [location]);
 
+  const norm = (path: string) => (path.endsWith('/') ? path : `${path}/`);
+  const isActive = (path: string) => norm(location.pathname) === norm(path);
+  const serviceActive = services.some((s) => isActive(s.path));
   const linkCls = (path: string) => cn(
     'text-sm font-medium transition-colors hover:text-blue-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 rounded-full px-1 py-1',
-    location.pathname === path ? 'text-blue-600' : 'text-slate-600'
+    isActive(path) ? 'text-blue-600' : 'text-slate-600'
   );
 
   return (
@@ -41,19 +44,27 @@ export default function Navbar() {
         <div className="hidden xl:flex items-center gap-7">
           <Link to="/" className={linkCls('/')}>Home</Link>
           <div className="relative" onMouseLeave={() => setDrop(false)}>
-            <button className={cn(linkCls('/services'), 'flex items-center gap-1')}
+            <button className={cn(linkCls('/services/'), serviceActive && 'text-blue-600 font-semibold', 'flex items-center gap-1')}
               onClick={() => setDrop(!drop)} onMouseEnter={() => setDrop(true)} aria-expanded={drop} aria-haspopup="true">
               Services <ChevronDown size={15} className={cn('transition-transform', drop && 'rotate-180')} />
             </button>
             {drop && (
               <div className="absolute left-1/2 top-full -translate-x-1/2 pt-3">
                 <div className="w-72 rounded-3xl border border-slate-100 bg-white p-2 shadow-2xl shadow-blue-900/10">
-                  {services.map((s) => (
-                    <Link key={s.path} to={s.path}
-                      className="block rounded-2xl px-4 py-3 text-sm font-semibold text-slate-700 transition-colors hover:bg-blue-50 hover:text-blue-700">
-                      {s.name}
-                    </Link>
-                  ))}
+                  {services.map((s) => {
+                    const active = isActive(s.path);
+                    return (
+                      <Link key={s.path} to={s.path} aria-current={active ? 'page' : undefined}
+                        className={cn('flex items-center justify-between gap-3 rounded-2xl px-4 py-3 text-sm transition-colors hover:bg-blue-50 hover:text-blue-700',
+                          active ? 'bg-blue-50 text-blue-600 font-semibold' : 'font-semibold text-slate-700')}>
+                        <span className="flex items-center gap-2.5">
+                          <span aria-hidden="true" className={cn('h-2 w-2 shrink-0 rounded-full', active ? 'bg-blue-600' : 'bg-transparent')} />
+                          {s.name}
+                        </span>
+                        {active && <Check size={16} aria-hidden="true" className="shrink-0 text-blue-600" />}
+                      </Link>
+                    );
+                  })}
                 </div>
               </div>
             )}
@@ -79,9 +90,20 @@ export default function Navbar() {
             className="xl:hidden bg-white/95 backdrop-blur-md border-t border-slate-100 overflow-hidden shadow-lg">
             <div className="container mx-auto px-4 py-6 flex flex-col gap-2">
               <Link to="/" className="text-lg font-medium py-2 text-slate-700">Home</Link>
-              {services.map((s) => (
-                <Link key={s.path} to={s.path} className="text-base font-medium py-2 pl-4 text-slate-600">{s.name}</Link>
-              ))}
+              {services.map((s) => {
+                const active = isActive(s.path);
+                return (
+                  <Link key={s.path} to={s.path} aria-current={active ? 'page' : undefined}
+                    className={cn('flex items-center justify-between gap-3 rounded-2xl py-3 pl-4 pr-3 text-base transition-colors',
+                      active ? 'bg-blue-50 text-blue-600 font-semibold' : 'font-medium text-slate-600')}>
+                    <span className="flex items-center gap-2.5">
+                      <span aria-hidden="true" className={cn('h-2 w-2 shrink-0 rounded-full', active ? 'bg-blue-600' : 'bg-transparent')} />
+                      {s.name}
+                    </span>
+                    {active && <Check size={16} aria-hidden="true" className="shrink-0 text-blue-600" />}
+                  </Link>
+                );
+              })}
               <Link to="/air-duct-cleaning-cost-houston/" className="text-lg font-medium py-2 text-slate-700">Pricing</Link>
               <Link to="/about/" className="text-lg font-medium py-2 text-slate-700">About</Link>
               <Link to="/contact/" className="text-lg font-medium py-2 text-slate-700">Contact</Link>

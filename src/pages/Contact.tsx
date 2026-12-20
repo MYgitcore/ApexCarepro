@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { Phone, Mail, MapPin, Send, CheckCircle, CheckCircle2, Lock, Star, ShieldCheck, Facebook, Twitter, Instagram, Linkedin, Loader2, MessageCircle } from 'lucide-react';
 import emailjs from '@emailjs/browser';
+import Breadcrumbs from '../components/Breadcrumbs';
 
 const iconMap: { [key: string]: any } = {
   Phone, Mail, MapPin
@@ -103,6 +104,7 @@ export default function Contact() {
       <div className="container mx-auto px-4">
         {/* Header */}
         <div className="text-center max-w-3xl mx-auto mb-20">
+          <div className="mb-5"><Breadcrumbs route="/contact/" centered /></div>
           <span
             className="text-blue-600 font-bold tracking-widest uppercase text-sm"
           >

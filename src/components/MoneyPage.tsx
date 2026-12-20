@@ -5,6 +5,7 @@ import {
 } from 'lucide-react';
 import data from '../content/pages.json';
 import QuoteForm from './QuoteForm';
+import Breadcrumbs from './Breadcrumbs';
 import BeforeAfter from './BeforeAfter';
 
 type Page = (typeof data.pages)[number] & { heroSub?: string };
@@ -49,6 +50,16 @@ const whyUs = [
   { icon: Shield, title: 'Industry Standards', desc: 'Services performed to NADCA (ACR) industry standards by vetted, certified technicians.' },
 ];
 
+const priceBadges: Record<string, string> = {
+  '/air-duct-cleaning-houston/': 'Starting at $199 • Pay After Job Done',
+  '/dryer-vent-cleaning-houston/': 'Starting at $129 • Pay After Job Done',
+  '/coil-cleaning-houston/': 'Starting at $199 • Pay After Job Done',
+  '/indoor-air-quality-testing-houston/': 'Starting at $249 • Pay After Job Done',
+  '/hvac-restoration-houston/': 'Free Written Quote • Pay After Job Done',
+  '/commercial-air-duct-cleaning/': 'Free Written Quote • Pay After Job Done',
+  '/air-duct-cleaning-cost-houston/': 'Starting at $199 • Pay After Job Done',
+};
+
 const cities = ['Houston', 'Katy', 'Cypress', 'Sugar Land', 'Pearland', 'The Woodlands', 'Pasadena', 'Humble', 'Dallas', 'Austin', 'Atlanta'];
 
 function Eyebrow({ children }: { children: string }) {
@@ -59,6 +70,8 @@ export default function MoneyPage({ route }: { route: string }) {
   const page = data.pages.find((p) => p.route === route) as Page;
   const site = data.site;
   const isHome = route === '/';
+  const no640 = ['/images/technician-outdoor-ac-units.webp', '/images/hvac-furnace-air-handler-service.webp'];
+  const srcSetFor = (img: string, w: number) => no640.includes(img) ? undefined : `${img.replace('.webp', '-640.webp')} 640w, ${img} ${w}w`;
 
   return (
     <div className="overflow-x-clip pb-24 lg:pb-0">
@@ -67,6 +80,7 @@ export default function MoneyPage({ route }: { route: string }) {
         <div className="container mx-auto px-4 grid grid-cols-1 lg:grid-cols-[55%_45%] gap-10 lg:gap-12 items-center">
           <div
             className="fade-up flex flex-col gap-5 lg:gap-7">
+            {!isHome && <Breadcrumbs route={route} />}
             <div className="inline-flex items-center gap-2 px-4 py-2 bg-blue-100 text-blue-700 rounded-full text-sm font-bold w-fit">
               <Shield size={16} /><span>{page.badge}</span>
             </div>
@@ -99,12 +113,12 @@ export default function MoneyPage({ route }: { route: string }) {
           <div
             className="relative">
             <div className="relative z-10 rounded-3xl overflow-hidden shadow-2xl border-8 border-white">
-              <img src={page.heroImg} srcSet={`${page.heroImg.replace(".webp","-640.webp")} 640w, ${page.heroImg} 1118w`} sizes="(max-width:1024px) 100vw, 45vw" alt={page.heroAlt} width={1118} height={896} fetchPriority="high"
+              <img src={page.heroImg} srcSet={srcSetFor(page.heroImg, (page as any).heroW || 1118)} sizes="(max-width:1024px) 100vw, 45vw" alt={page.heroAlt} width={(page as any).heroW || 1118} height={(page as any).heroH || 896} fetchPriority="high"
                 className="w-full aspect-[5/4] object-cover hover:scale-105 transition-transform duration-700" />
             </div>
             <div className="absolute -bottom-5 left-5 z-20 bg-white rounded-2xl shadow-2xl shadow-blue-900/15 border border-slate-100 px-5 py-3.5 flex items-center gap-3">
-              <span className="text-2xl font-extrabold text-blue-600">{isHome ? '$199' : (page as any).price ? `$${(page as any).price}` : '$199'}</span>
-              <span className="text-sm font-bold text-slate-800 leading-tight">Starting Price<br /><span className="text-slate-500 font-semibold">Pay After Job Done</span></span>
+              <span className="text-2xl font-extrabold text-blue-600">{isHome ? '$199' : (page as any).price ? `$${(page as any).price}` : 'Free Quote'}</span>
+              <span className="text-sm font-bold text-slate-800 leading-tight">{!isHome && !(page as any).price ? 'Written Quote' : 'Starting Price'}<br /><span className="text-slate-500 font-semibold">Pay After Job Done</span></span>
             </div>
             <div className="absolute -top-10 -right-10 w-40 h-40 bg-blue-200 rounded-full blur-3xl opacity-50 -z-10 animate-pulse" />
             <div className="absolute -bottom-10 -left-10 w-60 h-60 bg-sky-200 rounded-full blur-3xl opacity-50 -z-10 animate-pulse" />
@@ -126,7 +140,7 @@ export default function MoneyPage({ route }: { route: string }) {
                 <p className="text-sm font-bold uppercase tracking-widest text-blue-600">Why Homeowners Book Apex</p>
                 <ul className="mt-6 space-y-5">
                   {[
-                    { icon: BadgeDollarSign, title: '$199 Starting', desc: 'Basic small-zone air duct cleaning, typical full cleaning quoted in writing.' },
+                    { icon: BadgeDollarSign, title: isHome ? '$199 Starting' : ((page as any).price ? `$${(page as any).price} Starting` : 'Free Written Quote'), desc: isHome ? 'Basic small-zone air duct cleaning, typical full cleaning quoted in writing.' : 'Exact scope and price confirmed in writing before work starts.' },
                     { icon: Shield, title: 'Pay After Job Done', desc: 'No upfront payment. You pay when the scoped work is complete.' },
                     { icon: ClipboardCheck, title: 'Written Scope First', desc: 'Price, inclusions and exclusions confirmed before work starts.' },
                     { icon: MapPin, title: 'Houston & Nationwide Partner Coverage', desc: 'Houston first, with partner cities across the USA.' },
@@ -235,7 +249,7 @@ export default function MoneyPage({ route }: { route: string }) {
                 )}
                 {s.img && (
                   <div className="mt-6 rounded-3xl overflow-hidden shadow-lg border-4 border-white">
-                    <img src={s.img} srcSet={`${s.img.replace('.webp', '-640.webp')} 640w, ${s.img} 1184w`} sizes="(max-width:1024px) 100vw, 760px" alt={s.alt} width={1184} height={864} loading="lazy" className="w-full aspect-[5/3] object-cover" />
+                    <img src={s.img} srcSet={srcSetFor(s.img, s.imgW || 1184)} sizes="(max-width:1024px) 100vw, 760px" alt={s.alt} width={s.imgW || 1184} height={s.imgH || 864} loading="lazy" className="w-full aspect-[5/3] object-cover" />
                   </div>
                 )}
               </article>
@@ -244,7 +258,7 @@ export default function MoneyPage({ route }: { route: string }) {
           </div>
 
           <aside className="space-y-5 self-start lg:sticky lg:top-24">
-            <QuoteForm page={page.route} defaultService={(page as any).service || 'Air Duct Cleaning'} />
+            <QuoteForm page={page.route} defaultService={(page as any).service || 'Air Duct Cleaning'} priceBadge={isHome ? undefined : priceBadges[route]} />
             <p className="rounded-3xl border border-slate-100 bg-white shadow-sm p-6 text-sm leading-relaxed text-slate-600">{site.nadca}</p>
           </aside>
         </div>
@@ -279,14 +293,24 @@ export default function MoneyPage({ route }: { route: string }) {
             <Eyebrow>Keep Exploring</Eyebrow>
             <h2 className="mt-3 text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">Explore Apex Services</h2>
             <ul className="mx-auto mt-10 grid max-w-4xl gap-4 text-left font-semibold text-blue-700 sm:grid-cols-2 lg:grid-cols-3">
-              {[
+              {(isHome ? [
                 { to: '/services/', label: 'All Apex services' },
                 { to: '/air-duct-cleaning-houston/', label: 'Air duct cleaning in Houston' },
                 { to: '/dryer-vent-cleaning-houston/', label: 'Dryer vent cleaning in Houston' },
                 { to: '/air-duct-cleaning-cost-houston/', label: 'Air duct cleaning cost in Houston' },
                 { to: '/commercial-air-duct-cleaning/', label: 'Commercial air duct cleaning' },
                 { to: '/contact/', label: 'Contact Apex Duct Cleaning' },
-              ].map((l) => (
+              ] : [
+                { to: '/services/', label: 'All Apex services' },
+                { to: '/air-duct-cleaning-houston/', label: 'Air duct cleaning in Houston' },
+                { to: '/dryer-vent-cleaning-houston/', label: 'Dryer vent cleaning in Houston' },
+                { to: '/air-duct-cleaning-cost-houston/', label: 'Air duct cleaning cost in Houston' },
+                { to: '/hvac-restoration-houston/', label: 'HVAC restoration in Houston' },
+                { to: '/coil-cleaning-houston/', label: 'Coil cleaning in Houston' },
+                { to: '/indoor-air-quality-testing-houston/', label: 'Indoor air quality testing in Houston' },
+                { to: '/commercial-air-duct-cleaning/', label: 'Commercial air duct cleaning' },
+                { to: '/contact/', label: 'Contact Apex Duct Cleaning' },
+              ]).map((l) => (
                 <li key={l.to}>
                   <Link className="flex items-center justify-between gap-3 rounded-3xl border border-blue-100/70 bg-white px-6 py-5 shadow-sm transition-all hover:-translate-y-0.5 hover:shadow-lg" to={l.to}>
                     {l.label}<ArrowRight size={18} className="shrink-0" />
@@ -298,6 +322,7 @@ export default function MoneyPage({ route }: { route: string }) {
         </div>
       </section>
 
+      {isHome && (<>
       {/* Pricing tiers + inclusions (visual cards, no text table) */}
       <section className="py-14 lg:py-24 bg-white">
         <div className="container mx-auto px-4">
@@ -414,6 +439,7 @@ export default function MoneyPage({ route }: { route: string }) {
           </div>
         </div>
       </section>
+      </>)}
     </div>
   );
 }

@@ -43,6 +43,12 @@ function AppContent() {
             <Route path="/air-duct-cleaning-cost-houston/" element={<MoneyPage route="/air-duct-cleaning-cost-houston/" />} />
             <Route path="/commercial-air-duct-cleaning" element={<MoneyPage route="/commercial-air-duct-cleaning/" />} />
             <Route path="/commercial-air-duct-cleaning/" element={<MoneyPage route="/commercial-air-duct-cleaning/" />} />
+            <Route path="/hvac-restoration-houston" element={<MoneyPage route="/hvac-restoration-houston/" />} />
+            <Route path="/hvac-restoration-houston/" element={<MoneyPage route="/hvac-restoration-houston/" />} />
+            <Route path="/coil-cleaning-houston" element={<MoneyPage route="/coil-cleaning-houston/" />} />
+            <Route path="/coil-cleaning-houston/" element={<MoneyPage route="/coil-cleaning-houston/" />} />
+            <Route path="/indoor-air-quality-testing-houston" element={<MoneyPage route="/indoor-air-quality-testing-houston/" />} />
+            <Route path="/indoor-air-quality-testing-houston/" element={<MoneyPage route="/indoor-air-quality-testing-houston/" />} />
             <Route path="/services" element={<ServicesPage />} />
             <Route path="/services/" element={<ServicesPage />} />
             <Route path="/services/:id" element={<ServiceDetail />} />
@@ -51,7 +57,9 @@ function AppContent() {
             <Route path="/contact" element={<Contact />} />
             <Route path="/contact/" element={<Contact />} />
             <Route path="/privacy" element={<PrivacyPolicy />} />
+            <Route path="/privacy/" element={<PrivacyPolicy />} />
             <Route path="/terms" element={<TermsOfService />} />
+            <Route path="/terms/" element={<TermsOfService />} />
             <Route path="/admin-ddk/*" element={<AdminShell />} />
             <Route path="/404" element={<NotFound />} />
             <Route path="*" element={<Navigate to="/404" replace />} />

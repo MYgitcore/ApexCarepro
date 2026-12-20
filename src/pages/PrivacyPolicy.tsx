@@ -1,3 +1,4 @@
+import Breadcrumbs from '../components/Breadcrumbs';
 
 export default function PrivacyPolicy() {
   const sections = [
@@ -43,6 +44,7 @@ export default function PrivacyPolicy() {
         <div
           className="bg-white p-8 md:p-16 rounded-[40px] shadow-xl border border-slate-100"
         >
+          <div className="mb-5"><Breadcrumbs route="/privacy/" /></div>
           <h1 className="text-4xl md:text-5xl font-bold text-slate-900 mb-8 tracking-tight">Privacy Policy</h1>
           <p className="text-slate-500 mb-12">Last updated: April 2, 2026</p>
 

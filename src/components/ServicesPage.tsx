@@ -5,6 +5,7 @@ import {
 } from 'lucide-react';
 import data from '../content/pages.json';
 import QuoteForm from './QuoteForm';
+import Breadcrumbs from './Breadcrumbs';
 import BeforeAfter from './BeforeAfter';
 
 const WA = 'https://wa.me/16089250728?text=Hi%20Apex%20Duct%20Cleaning%2C%20I%20need%20a%20quote.%20My%20ZIP%20is%3A';
@@ -25,21 +26,21 @@ export const allServices = [
     benefits: ['Fire-Risk Reduction', 'Faster Drying', 'Lower Energy Bills', 'Pay After Job Done'],
   },
   {
-    id: 'hvac-restoration', title: 'HVAC Restoration', price: 'Written Quote After Inspection', path: '/contact/', icon: Wrench,
+    id: 'hvac-restoration', title: 'HVAC Restoration', price: 'Written Quote After Inspection', path: '/hvac-restoration-houston/', icon: Wrench,
     image: '/images/apex-technician-duct-camera-inspection.webp', width: 1248, height: 832,
     alt: 'Technician inspecting ductwork with a camera during HVAC restoration assessment',
     desc: 'Air handler, blower and duct system restoration scoped after inspection, with every step confirmed in writing.',
     benefits: ['System Performance', 'Written Scope First', 'Cost Control', 'Pay After Job Done'],
   },
   {
-    id: 'coil-cleaning', title: 'Coil Cleaning & Maintenance', price: 'From $199', path: '/contact/', icon: Snowflake,
+    id: 'coil-cleaning', title: 'Coil Cleaning & Maintenance', price: 'From $199', path: '/coil-cleaning-houston/', icon: Snowflake,
     image: '/images/technician-outdoor-ac-units.webp', width: 554, height: 443,
     alt: 'Technician servicing outdoor air conditioning units for coil cleaning',
     desc: 'Professional cleaning of evaporator and condenser coils to support better cooling and system efficiency.',
     benefits: ['Better Cooling', 'Lower Energy Bills', 'Compressor Protection', 'Pay After Job Done'],
   },
   {
-    id: 'iaq-testing', title: 'Indoor Air Quality Testing', price: 'From $249', path: '/contact/', icon: Gauge,
+    id: 'iaq-testing', title: 'Indoor Air Quality Testing', price: 'From $249', path: '/indoor-air-quality-testing-houston/', icon: Gauge,
     image: '/images/air-duct-after-cleaning.webp', width: 1184, height: 864,
     alt: 'Clean duct interior supporting healthy indoor air quality',
     desc: 'Indoor air quality testing with clear written findings, so you can decide next steps with real measurements.',
@@ -61,7 +62,8 @@ export default function ServicesPage() {
     <div className="overflow-x-clip pb-24 lg:pb-0">
       <section className="bg-gradient-to-br from-blue-50 via-white to-[#EBF3FA] pb-14 pt-28 lg:pb-20 lg:pt-36">
         <div className="container mx-auto px-4 text-center">
-          <span className="text-sm font-bold uppercase tracking-widest text-blue-600">Our Services</span>
+          <Breadcrumbs route="/services/" centered />
+          <span className="mt-4 block text-sm font-bold uppercase tracking-widest text-blue-600">Our Services</span>
           <h1 className="mx-auto mt-4 max-w-3xl text-4xl font-extrabold tracking-tight text-slate-900 sm:text-5xl lg:text-6xl">{page.h1}</h1>
           <p className="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-slate-600 lg:text-xl">{page.heroSub}</p>
           <div className="mt-8 flex flex-col justify-center gap-3.5 sm:flex-row">

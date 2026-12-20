@@ -4,7 +4,7 @@ import emailjs from '@emailjs/browser';
 const services = ['Air Duct Cleaning','Dryer Vent Cleaning','Both (Bundle)','Coil Cleaning','IAQ Testing','HVAC Restoration','Commercial','Other'];
 const sizes = ['Small zone','1 system (typical)','Large or multi-system','Commercial property'];
 
-export default function QuoteForm({ defaultService = 'Air Duct Cleaning', page = '/' }: { defaultService?: string; page?: string }) {
+export default function QuoteForm({ defaultService = 'Air Duct Cleaning', page = '/', priceBadge }: { defaultService?: string; page?: string; priceBadge?: string }) {
   const [step, setStep] = useState(1);
   const [zip, setZip] = useState('');
   const [service, setService] = useState(defaultService);
@@ -44,6 +44,12 @@ export default function QuoteForm({ defaultService = 'Air Duct Cleaning', page =
 
   return (
     <div id="quote" className="rounded-[32px] border border-slate-100 bg-white p-6 sm:p-8 shadow-2xl shadow-blue-900/10">
+      {priceBadge && (
+        <div className="mb-4 flex flex-wrap items-center gap-2">
+          <span className="rounded-full bg-blue-600 px-3.5 py-1.5 text-sm font-bold text-white">{priceBadge}</span>
+          <span className="rounded-full bg-emerald-50 px-3 py-1.5 text-xs font-bold text-emerald-700 ring-1 ring-emerald-200">Same-Week Slots Open</span>
+        </div>
+      )}
       <h2 className="text-2xl font-bold text-slate-900 tracking-tight">Get My 60-Second Quote</h2>
       <p className="mt-1 text-sm text-slate-700">Pay After Job Done, No Upfront Payment. Step {step} of 3</p>
       <div className="mt-3 h-2 rounded-full bg-white"><div className="h-2 rounded-full bg-[#0052CC] transition-all" style={{ width: `${step * 33.33}%` }} /></div>
