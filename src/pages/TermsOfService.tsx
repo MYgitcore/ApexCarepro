@@ -1,4 +1,3 @@
-import { motion } from 'motion/react';
 
 export default function TermsOfService() {
   const sections = [
@@ -41,9 +40,7 @@ export default function TermsOfService() {
   return (
     <div className="pt-32 pb-24 bg-slate-50 min-h-screen">
       <div className="container mx-auto px-4 max-w-4xl">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
+        <div
           className="bg-white p-8 md:p-16 rounded-[40px] shadow-xl border border-slate-100"
         >
           <h1 className="text-4xl md:text-5xl font-bold text-slate-900 mb-8 tracking-tight">Terms of Service</h1>
@@ -51,22 +48,18 @@ export default function TermsOfService() {
 
           <div className="space-y-12">
             {sections.map((section, index) => (
-              <motion.section
+              <section
                 key={index}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: index * 0.1 }}
                 className="flex flex-col gap-4"
               >
                 <h2 className="text-2xl font-bold text-slate-900">{section.title}</h2>
                 <p className="text-lg text-slate-600 leading-relaxed">
                   {section.content}
                 </p>
-              </motion.section>
+              </section>
             ))}
           </div>
-        </motion.div>
+        </div>
       </div>
     </div>
   );

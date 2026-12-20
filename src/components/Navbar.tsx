@@ -1,7 +1,6 @@
 import { Link, useLocation } from 'react-router-dom';
 import { Menu, X, ChevronDown, MessageCircle } from 'lucide-react';
 import { useEffect, useState } from 'react';
-import { motion, AnimatePresence } from 'motion/react';
 import { cn } from '../lib/utils';
 import Logo from './Logo';
 
@@ -70,9 +69,9 @@ export default function Navbar() {
           {open ? <X size={24} /> : <Menu size={24} />}
         </button>
       </div>
-      <AnimatePresence>
+      <>
         {open && (
-          <motion.div initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: 'auto' }} exit={{ opacity: 0, height: 0 }}
+          <div
             className="xl:hidden bg-white/95 backdrop-blur-md border-t border-slate-100 overflow-hidden shadow-lg">
             <div className="container mx-auto px-4 py-6 flex flex-col gap-2">
               <Link to="/" className="text-lg font-medium py-2 text-slate-700">Home</Link>
@@ -90,9 +89,9 @@ export default function Navbar() {
                   target="_blank" rel="noopener noreferrer" className="text-slate-800 font-bold">(608) 925-0728</a>
               </div>
             </div>
-          </motion.div>
+          </div>
         )}
-      </AnimatePresence>
+      </>
     </nav>
   );
 }

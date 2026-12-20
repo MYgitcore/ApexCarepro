@@ -1,5 +1,4 @@
 import { Link } from 'react-router-dom';
-import { motion } from 'motion/react';
 import {
   Shield, CheckCircle, CheckCircle2, ArrowRight, Wind, Sparkles,
   Building2, Camera, ClipboardCheck, BadgeDollarSign, MessageCircle, ChevronDown,
@@ -65,8 +64,8 @@ export default function MoneyPage({ route }: { route: string }) {
       {/* ── Hero (original main design system) ─────────────────────────── */}
       <section className="relative flex items-center pt-28 pb-14 lg:pt-36 lg:pb-24 bg-gradient-to-br from-blue-50 via-white to-[#EBF3FA]">
         <div className="container mx-auto px-4 grid grid-cols-1 lg:grid-cols-[55%_45%] gap-10 lg:gap-12 items-center">
-          <motion.div initial={{ opacity: 0, x: -40 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.7, ease: 'easeOut' }}
-            className="flex flex-col gap-5 lg:gap-7">
+          <div
+            className="fade-up flex flex-col gap-5 lg:gap-7">
             <div className="inline-flex items-center gap-2 px-4 py-2 bg-blue-100 text-blue-700 rounded-full text-sm font-bold w-fit">
               <Shield size={16} /><span>{page.badge}</span>
             </div>
@@ -94,12 +93,12 @@ export default function MoneyPage({ route }: { route: string }) {
               <a href="tel:+16089250728" className="font-bold text-slate-800 hover:text-blue-600">(608) 925-0728</a>
               {' '}· {site.area}
             </p>
-          </motion.div>
+          </div>
 
-          <motion.div initial={{ opacity: 0, scale: 0.92 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 0.9, ease: 'easeOut' }}
+          <div
             className="relative">
             <div className="relative z-10 rounded-3xl overflow-hidden shadow-2xl border-8 border-white">
-              <img src={page.heroImg} alt={page.heroAlt} width={1118} height={896} fetchPriority="high"
+              <img src={page.heroImg} srcSet={`${page.heroImg.replace(".webp","-640.webp")} 640w, ${page.heroImg} 1118w`} sizes="(max-width:1024px) 100vw, 45vw" alt={page.heroAlt} width={1118} height={896} fetchPriority="high"
                 className="w-full aspect-[5/4] object-cover hover:scale-105 transition-transform duration-700" />
             </div>
             <div className="absolute -bottom-5 left-5 z-20 bg-white rounded-2xl shadow-2xl shadow-blue-900/15 border border-slate-100 px-5 py-3.5 flex items-center gap-3">
@@ -108,7 +107,7 @@ export default function MoneyPage({ route }: { route: string }) {
             </div>
             <div className="absolute -top-10 -right-10 w-40 h-40 bg-blue-200 rounded-full blur-3xl opacity-50 -z-10 animate-pulse" />
             <div className="absolute -bottom-10 -left-10 w-60 h-60 bg-sky-200 rounded-full blur-3xl opacity-50 -z-10 animate-pulse" />
-          </motion.div>
+          </div>
         </div>
       </section>
 
@@ -143,8 +142,7 @@ export default function MoneyPage({ route }: { route: string }) {
             </div>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
               {serviceCards.map((s, i) => (
-                <motion.div key={s.title} initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}
-                  transition={{ delay: i * 0.15 }}
+                <div key={s.title}
                   className="group relative bg-white rounded-[32px] overflow-hidden border border-slate-100 shadow-sm hover:shadow-2xl transition-all duration-500 flex flex-col">
                   {i === 0 && (
                     <div className="absolute top-4 right-4 z-20 bg-blue-600 text-white px-4 py-1 rounded-full text-xs font-bold uppercase tracking-widest shadow-lg">Best Seller</div>
@@ -174,7 +172,7 @@ export default function MoneyPage({ route }: { route: string }) {
                       Book Now <ArrowRight size={18} />
                     </Link>
                   </div>
-                </motion.div>
+                </div>
               ))}
             </div>
           </div>
@@ -186,7 +184,7 @@ export default function MoneyPage({ route }: { route: string }) {
         <div className="container mx-auto px-4 grid gap-12 lg:grid-cols-[1fr_420px]">
           <div className="space-y-8 min-w-0">
             {page.sections.map((s: any, i: number) => (
-              <motion.article key={s.h2} initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}
+              <article key={s.h2}
                 className="bg-white rounded-[32px] border border-slate-100 shadow-sm hover:shadow-xl transition-shadow duration-500 p-7 sm:p-10">
                 <Eyebrow>{`Step ${String(i + 1).padStart(2, '0')}`}</Eyebrow>
                 <h2 className="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight mt-3">{s.h2}</h2>
@@ -196,7 +194,7 @@ export default function MoneyPage({ route }: { route: string }) {
                     <img src={s.img} alt={s.alt} width={900} height={720} loading="lazy" className="w-full aspect-[5/3] object-cover" />
                   </div>
                 )}
-              </motion.article>
+              </article>
             ))}
 
             {/* FAQ accordion */}
@@ -235,6 +233,43 @@ export default function MoneyPage({ route }: { route: string }) {
         </div>
       </section>
 
+
+      {/* Pricing tiers + inclusions (visual cards, no text table) */}
+      <section className="py-14 lg:py-24 bg-white">
+        <div className="container mx-auto px-4">
+          <div className="text-center max-w-3xl mx-auto mb-12">
+            <Eyebrow>Transparent Pricing</Eyebrow>
+            <h2 className="text-4xl md:text-5xl font-bold text-slate-900 tracking-tight mt-4">Written Quote First. Pay After.</h2>
+            <p className="text-xl text-slate-600 mt-6 leading-relaxed">Approved starting anchors below. Your exact price is confirmed in a written scope before work starts — no surprise charges.</p>
+          </div>
+          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            {[
+              {t:'Air Duct Cleaning',p:'$199',u:'basic small-zone starting',d:'Typical Houston 1-system full cleaning $399–$699, written quote first.'},
+              {t:'Dryer Vent Cleaning',p:'$129',u:'ground-floor starting',d:'Upper-floor or roof runs: Written Quote After Inspection.'},
+              {t:'Coil Cleaning',p:'$199',u:'starting',d:'Coil cleaning & maintenance, scoped in writing before work.'},
+              {t:'IAQ Testing',p:'$249',u:'starting',d:'Indoor air quality testing with clear written findings.'},
+            ].map((c)=>(
+              <div key={c.t} className="rounded-[32px] bg-[#F4F8FE] border border-blue-100/60 p-7 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300">
+                <h3 className="text-lg font-bold text-slate-900">{c.t}</h3>
+                <p className="mt-4"><span className="text-4xl font-extrabold text-blue-600">{c.p}</span> <span className="text-sm font-semibold text-slate-500">{c.u}</span></p>
+                <p className="mt-3 text-slate-600 leading-relaxed">{c.d}</p>
+                <p className="mt-4 flex items-center gap-2 text-sm font-bold text-slate-800"><CheckCircle className="text-blue-500" size={16}/>Pay After Job Done</p>
+              </div>
+            ))}
+          </div>
+          <div className="mt-8 grid md:grid-cols-2 gap-6">
+            <div className="rounded-[32px] bg-white border border-slate-100 shadow-sm p-8">
+              <h3 className="text-2xl font-bold text-slate-900">What Is Included</h3>
+              <ul className="mt-5 space-y-3 text-slate-600">{['Vent-by-vent inspection and condition photos','Rotary brush + vacuum deep cleaning of scoped ducts','Register/vent cleaning within written scope','Final walkthrough before payment'].map(x=><li key={x} className="flex gap-2"><CheckCircle2 className="text-blue-500 shrink-0"/>{x}</li>)}</ul>
+            </div>
+            <div className="rounded-[32px] bg-white border border-slate-100 shadow-sm p-8">
+              <h3 className="text-2xl font-bold text-slate-900">Quoted Separately</h3>
+              <ul className="mt-5 space-y-3 text-slate-600">{['Additional systems, zones or hard-to-reach runs','Antimicrobial sanitizing and coil work','Dryer vent repair, guards or bird-nest removal','Anything outside the written scope — approved by you first'].map(x=><li key={x} className="flex gap-2"><CheckCircle2 className="text-blue-500 shrink-0"/>{x}</li>)}</ul>
+            </div>
+          </div>
+          <p className="mt-8 text-center text-sm text-slate-500">Cleaning approach follows NADCA ACR industry guidance for source removal; EPA guidance notes duct cleaning is most useful when ducts are visibly contaminated or airflow is restricted. We confirm need and scope in writing first.</p>
+        </div>
+      </section>
       {/* ── Process ────────────────────────────────────────────────────── */}
       <section className="py-14 lg:py-24 bg-white">
         <div className="container mx-auto px-4">
@@ -244,13 +279,12 @@ export default function MoneyPage({ route }: { route: string }) {
           </div>
           <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
             {process.map((p, i) => (
-              <motion.div key={p.title} initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}
-                transition={{ delay: i * 0.12 }}
+              <div key={p.title}
                 className="rounded-[32px] bg-[#F4F8FE] border border-blue-100/60 p-7 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300">
                 <span className="inline-flex w-11 h-11 items-center justify-center rounded-full bg-blue-600 text-white font-extrabold">{i + 1}</span>
                 <h3 className="mt-5 text-xl font-bold text-slate-900">{p.title}</h3>
                 <p className="mt-2 text-slate-600 leading-relaxed">{p.desc}</p>
-              </motion.div>
+              </div>
             ))}
           </div>
         </div>
@@ -265,13 +299,12 @@ export default function MoneyPage({ route }: { route: string }) {
           </div>
           <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
             {whyUs.map((w, i) => (
-              <motion.div key={w.title} initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}
-                transition={{ delay: i * 0.12 }}
+              <div key={w.title}
                 className="rounded-[32px] bg-white border border-slate-100 p-7 shadow-sm hover:shadow-2xl transition-all duration-300">
                 <div className="p-3.5 rounded-2xl bg-blue-50 text-blue-600 w-fit"><w.icon size={26} /></div>
                 <h3 className="mt-5 text-xl font-bold text-slate-900">{w.title}</h3>
                 <p className="mt-2 text-slate-600 leading-relaxed">{w.desc}</p>
-              </motion.div>
+              </div>
             ))}
           </div>
         </div>

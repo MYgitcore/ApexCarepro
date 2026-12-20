@@ -1,5 +1,4 @@
 import { useState, useEffect } from 'react';
-import { motion, AnimatePresence } from 'motion/react';
 import { Shield, X } from 'lucide-react';
 
 export default function CookieConsent() {
@@ -19,12 +18,9 @@ export default function CookieConsent() {
   };
 
   return (
-    <AnimatePresence>
+    <>
       {isVisible && (
-        <motion.div
-          initial={{ y: 100, opacity: 0 }}
-          animate={{ y: 0, opacity: 1 }}
-          exit={{ y: 100, opacity: 0 }}
+        <div
           className="fixed bottom-8 left-4 right-4 md:left-auto md:right-8 md:max-w-md z-[100]"
         >
           <div className="bg-white p-6 rounded-[32px] shadow-2xl border border-slate-100 flex flex-col gap-6">
@@ -62,8 +58,8 @@ export default function CookieConsent() {
               </button>
             </div>
           </div>
-        </motion.div>
+        </div>
       )}
-    </AnimatePresence>
+    </>
   );
 }

@@ -1,452 +1,504 @@
 {
-  "site": {
-    "name": "Apex Duct Cleaning",
-    "tagline": "Breathe Cleaner. Live Better.",
-    "phone": "(608) 925-0728",
-    "phoneHref": "tel:+16089250728",
-    "whatsapp": "https://wa.me/16089250728",
-    "email": "info@apexductcleaning.com",
-    "area": "Serving Houston, TX & Nationwide USA Partner Cities",
-    "usp": "Pay After Job Done — No Upfront Payment, Transparent Written Scope & Fast WhatsApp Booking.",
-    "nadca": "Services performed to NADCA (ACR) industry standards by vetted, certified technicians — credentials available on-site upon request.",
-    "hours": "Flexible Same-Week Scheduling — Message Anytime on WhatsApp"
-  },
-  "pages": [
+ "site": {
+  "name": "Apex Duct Cleaning",
+  "tagline": "Breathe Cleaner. Live Better.",
+  "phone": "(608) 925-0728",
+  "phoneHref": "tel:+16089250728",
+  "whatsapp": "https://wa.me/16089250728",
+  "email": "info@apexductcleaning.com",
+  "area": "Serving Houston, TX & Nationwide USA Partner Cities",
+  "usp": "Pay After Job Done — No Upfront Payment, Transparent Written Scope & Fast WhatsApp Booking.",
+  "nadca": "Services performed to NADCA (ACR) industry standards by vetted, certified technicians — credentials available on-site upon request.",
+  "hours": "Flexible Same-Week Scheduling — Message Anytime on WhatsApp"
+ },
+ "pages": [
+  {
+   "route": "/",
+   "title": "Air Duct Cleaning Houston | $199, Pay After Job Done | Apex Duct Cleaning",
+   "meta": "Professional air duct & dryer vent cleaning in Houston. Basic small-zone cleaning from $199, written quote before work, pay after job done. WhatsApp (608) 925-0728.",
+   "h1": "Breathe Cleaner Air with Apex Duct Cleaning",
+   "badge": "$199 Starting • Pay After Job Done",
+   "heroSub": "Professional air duct & dryer vent cleaning in Houston. Transparent written quote first — and you pay only after the job is done.",
+   "heroImg": "/images/apex-branded-truck-houston.webp",
+   "heroAlt": "Apex Duct Cleaning branded service truck with vacuum equipment in Houston, Texas",
+   "answer": "Professional air duct cleaning in Houston starts at $199 for a basic small-zone cleaning, while a typical one-system full cleaning runs $399–$699 depending on vents, access and buildup. Apex gives a transparent written quote before work starts, and you pay only after the job is done.",
+   "sections": [
     {
-      "route": "/",
-      "title": "Air Duct Cleaning Houston | $199, Pay After Job Done | Apex Duct Cleaning",
-      "meta": "Professional air duct & dryer vent cleaning in Houston. Basic small-zone cleaning from $199, written quote before work, pay after job done. WhatsApp (608) 925-0728.",
-      "h1": "Breathe Cleaner Air with Apex Duct Cleaning",
-      "badge": "$199 Starting • Pay After Job Done",
-      "heroSub": "Professional air duct & dryer vent cleaning in Houston. Transparent written quote first — and you pay only after the job is done.",
-      "heroImg": "/images/apex-branded-truck-houston.webp",
-      "heroAlt": "Apex Duct Cleaning branded service truck with vacuum equipment in Houston, Texas",
-      "answer": "Professional air duct cleaning in Houston starts at $199 for a basic small-zone cleaning, while a typical one-system full cleaning runs $399–$699 depending on vents, access and buildup. Apex gives a transparent written quote before work starts, and you pay only after the job is done.",
-      "sections": [
-        {
-          "h2": "Transparent Houston Pricing",
-          "body": "Basic small-zone air duct cleaning starts at $199. A typical Houston one-system full cleaning is $399–$699, confirmed in a written quote before work starts. Dryer vent cleaning starts at $129, coil cleaning and maintenance from $199, and indoor air quality testing from $249. Unconfirmed or complex work is priced as: Written Quote After Inspection.",
-          "img": "/images/rotary-brush-duct-cleaning.webp",
-          "alt": "Rotary brush deep cleaning inside a residential air duct"
-        },
-        {
-          "h2": "How It Works",
-          "body": "1. Book in 60 seconds on WhatsApp. 2. Inspection and written quote before work. 3. Professional cleaning at your doorstep. 4. Pay after job done — no upfront payment.",
-          "img": "/images/apex-technician-ceiling-vent-cleaning-houston.webp",
-          "alt": "Apex Duct Cleaning technician cleaning a ceiling air vent in a Houston home"
-        },
-        {
-          "h2": "Signs Your Ducts Need Cleaning",
-          "body": "Dust builds up again days after cleaning, a musty smell when the AC starts, weak or uneven airflow, more sneezing at home, or visible dust around vents can all mean your ducts need attention."
-        },
-        {
-          "h2": "Related Services",
-          "body": "Antimicrobial sanitizing, dryer vent repair and replacement, bird nest and pest removal with vent guards, commercial air duct cleaning, coil cleaning, IAQ testing, HVAC restoration and annual maintenance plans — each quoted in writing before work."
-        }
-      ],
-      "faqs": [
-        {
-          "q": "How much does air duct cleaning cost in Houston?",
-          "a": "Basic small-zone cleaning starts at $199; a typical one-system full cleaning is $399–$699. Your exact price is in the written quote before work starts."
-        },
-        {
-          "q": "Do I pay before the work?",
-          "a": "No — Pay After Job Done, no upfront payment. You pay the agreed written-quote amount after the job is done."
-        },
-        {
-          "q": "Which areas do you serve?",
-          "a": "Serving Houston, TX & Nationwide USA Partner Cities. WhatsApp your ZIP code to check availability."
-        },
-        {
-          "q": "How do I book?",
-          "a": "Message our Nationwide / WhatsApp Dispatch Line at (608) 925-0728 or use the 60-second quote form on this page."
-        }
-      ]
+     "h2": "Transparent Houston Pricing",
+     "body": "Basic small-zone air duct cleaning starts at $199. A typical Houston one-system full cleaning is $399–$699, confirmed in a written quote before work starts. Dryer vent cleaning starts at $129, coil cleaning and maintenance from $199, and indoor air quality testing from $249. Unconfirmed or complex work is priced as: Written Quote After Inspection.",
+     "img": "/images/rotary-brush-duct-cleaning.webp",
+     "alt": "Rotary brush deep cleaning inside a residential air duct"
     },
     {
-      "route": "/about/",
-      "title": "About Apex Duct Cleaning | How We Work in Houston, TX",
-      "meta": "How Apex Duct Cleaning works: vetted local partner technicians, written scope before work, pay after job done. Real job photos, standards and Houston service area.",
-      "h1": "About Apex Duct Cleaning",
-      "badge": "$199 Starting • Pay After Job Done",
-      "heroSub": "Houston-focused duct cleaning with one dispatch line, vetted local technicians, and honest written pricing. Breathe Cleaner. Live Better.",
-      "heroImg": "/images/apex-branded-truck-houston.webp",
-      "heroAlt": "Apex Duct Cleaning branded service truck with vacuum equipment in Houston, Texas",
-      "answer": "Apex Duct Cleaning is a Houston-focused air duct and dryer vent cleaning service coordinated through one dispatch line. Vetted local partner technicians perform the work, you approve a transparent written scope before cleaning starts, and you pay only after the job is done — no upfront payment.",
-      "sections": [
-        {
-          "h2": "How Apex Works",
-          "body": "Book in 60 seconds on WhatsApp, get an inspection and written quote before work, professional cleaning at your doorstep, then pay after job done. Apex Duct Cleaning coordinates your service with vetted local partner technicians in the Houston area. You get one booking line, a written scope before work starts, and payment only after the job is done.",
-          "img": "/images/apex-technician-vacuum-equipment.webp",
-          "alt": "Apex Duct Cleaning technician with professional vacuum equipment"
-        },
-        {
-          "h2": "Our Standards",
-          "body": "Services performed to NADCA (ACR) industry standards by vetted, certified technicians — credentials available on-site upon request. Written scope means the services, price and exclusions are agreed before cleaning starts. Our clean-home promise includes shoe covers and floor protection.",
-          "img": "/images/technician-shoe-covers.webp",
-          "alt": "Apex technician wearing shoe covers to protect floors during duct cleaning"
-        },
-        {
-          "h2": "Real Job Proof",
-          "body": "Real Apex job photos: branded service truck, ceiling vent cleaning, vacuum equipment, rotary brush duct cleaning and air handler service. No stock photos and no AI certificates.",
-          "img": "/images/hvac-furnace-air-handler-service.webp",
-          "alt": "Air handler and furnace service as part of HVAC restoration"
-        },
-        {
-          "h2": "Pricing Honesty",
-          "body": "Basic small-zone air duct cleaning starts at $199; typical Houston one-system full cleaning is $399–$699 with a written quote before work. Dryer vent cleaning from $129, coil cleaning from $199, IAQ testing from $249."
-        },
-        {
-          "h2": "Service Area",
-          "body": "Serving Houston, TX & Nationwide USA Partner Cities, with Houston as our primary service anchor. WhatsApp your ZIP code to check availability."
-        }
-      ],
-      "faqs": [
-        {
-          "q": "Who actually performs the cleaning?",
-          "a": "Vetted local partner technicians coordinated by Apex; you book through one dispatch line and approve a written scope before work starts."
-        },
-        {
-          "q": "Do I pay anything upfront?",
-          "a": "No. Pay After Job Done — no upfront payment. You pay the agreed written-quote amount after the job is done."
-        },
-        {
-          "q": "Are you NADCA certified?",
-          "a": "Services performed to NADCA (ACR) industry standards by vetted, certified technicians — credentials available on-site upon request."
-        },
-        {
-          "q": "Which areas do you serve?",
-          "a": "Serving Houston, TX & Nationwide USA Partner Cities. WhatsApp your ZIP to check availability."
-        }
-      ]
+     "h2": "How It Works",
+     "body": "1. Book in 60 seconds on WhatsApp. 2. Inspection and written quote before work. 3. Professional cleaning at your doorstep. 4. Pay after job done — no upfront payment.",
+     "img": "/images/apex-technician-ceiling-vent-cleaning-houston.webp",
+     "alt": "Apex Duct Cleaning technician cleaning a ceiling air vent in a Houston home"
     },
     {
-      "route": "/air-duct-cleaning-houston/",
-      "title": "Air Duct Cleaning Houston TX | From $199, Pay After Job Done",
-      "meta": "Air duct cleaning in Houston from $199 basic small-zone; typical 1-system full cleaning $399–$699 with written quote first. Pay after job done. WhatsApp (608) 925-0728.",
-      "h1": "Air Duct Cleaning in Houston, TX",
-      "badge": "$199 Starting • Pay After Job Done",
-      "heroSub": "Deep air duct cleaning for Houston homes, starting at $199. Written quote before work — pay after the job is done.",
-      "heroImg": "/images/apex-technician-ceiling-vent-cleaning-houston.webp",
-      "heroAlt": "Apex Duct Cleaning technician cleaning a ceiling air vent in a Houston home",
-      "answer": "Professional air duct cleaning in Houston starts at $199 for a basic small-zone cleaning, while a typical one-system full cleaning runs $399–$699 depending on vents, access and buildup. Apex gives a transparent written quote before work starts, and you pay only after the job is done.",
-      "service": "Air Duct Cleaning",
-      "price": "199",
-      "sections": [
-        {
-          "h2": "What the $199 Basic Small-Zone Cleaning Includes — and What It Doesn't",
-          "body": "Includes: one small zone or system section as defined in the written scope, supply and return vent cleaning in that zone, basic inspection, and standard access. Excludes: full multi-system homes, heavy contamination remediation, duct repair or replacement, coil and blower restoration, sanitizing add-on, and roof or attic access work — each quoted in writing before work. A typical full one-system cleaning is $399–$699 depending on vent count, system size, access and buildup."
-        },
-        {
-          "h2": "Signs Your Air Ducts Need Cleaning",
-          "body": "Dust returns quickly after cleaning, a musty smell at AC startup, weak or uneven airflow, visible dust at vents, or a recent renovation can all mean your ducts need professional cleaning.",
-          "img": "/images/rotary-brush-duct-cleaning.webp",
-          "alt": "Rotary brush deep cleaning inside a residential air duct"
-        },
-        {
-          "h2": "Our Cleaning Process",
-          "body": "Inspection first, camera where needed. Written scope and price approval. Source-removal deep cleaning with brush and negative-air vacuum. Final walkthrough, then payment — pay after job done.",
-          "img": "/images/duct-camera-inspection.webp",
-          "alt": "Camera inspection inside an air duct before professional duct cleaning"
-        },
-        {
-          "h2": "How Often Should Air Ducts Be Cleaned?",
-          "body": "Air ducts are commonly cleaned every 3–5 years, sooner after renovation, water damage, or heavy pet dander. We do not make medical promises; IAQ testing from $249 is available if you want measurements."
-        },
-        {
-          "h2": "Related Services & Pricing Menu",
-          "body": "Dryer vent cleaning from $129, coil cleaning and maintenance from $199, IAQ testing from $249, antimicrobial sanitizing, dryer vent repair and replacement, bird nest and pest removal with vent guards, commercial air duct cleaning and annual maintenance plans. HVAC restoration — air handler and blower restoration versus duct sealing — is priced as: Written Quote After Inspection.",
-          "img": "/images/technician-outdoor-ac-units.webp",
-          "alt": "Technician servicing outdoor air conditioning units for coil cleaning and maintenance"
-        },
-        {
-          "h2": "Why Houston Homeowners Choose Pay-After",
-          "body": "Pay After Job Done — No Upfront Payment, Transparent Written Scope & Fast WhatsApp Booking. Services performed to NADCA (ACR) industry standards by vetted, certified technicians — credentials available on-site upon request."
-        }
-      ],
-      "faqs": [
-        {
-          "q": "How much does air duct cleaning cost in Houston?",
-          "a": "Basic small-zone cleaning starts at $199; a typical one-system full cleaning is $399–$699. Your exact price is in the written quote before work starts."
-        },
-        {
-          "q": "What does the $199 cleaning include?",
-          "a": "One small zone as defined in the written scope, vent cleaning in that zone, basic inspection and standard access. Anything beyond that scope is quoted in writing first — no surprise charges."
-        },
-        {
-          "q": "How long does duct cleaning take?",
-          "a": "Most single-system homes take about 2–4 hours depending on vent count, access and buildup; your written scope includes the time estimate."
-        },
-        {
-          "q": "Do I pay before the work?",
-          "a": "No — Pay After Job Done, no upfront payment."
-        },
-        {
-          "q": "Will cleaning help with dust and allergies?",
-          "a": "Removing built-up dust and debris can improve indoor air quality and airflow; we don't make medical claims, and IAQ testing (from $249) is available if you want measurements."
-        }
-      ]
+     "h2": "Signs Your Ducts Need Cleaning",
+     "body": "Dust builds up again days after cleaning, a musty smell when the AC starts, weak or uneven airflow, more sneezing at home, or visible dust around vents can all mean your ducts need attention."
     },
     {
-      "route": "/dryer-vent-cleaning-houston/",
-      "title": "Dryer Vent Cleaning Houston TX | From $129, Pay After Job Done",
-      "meta": "Dryer vent cleaning in Houston from $129 ground-floor. Fire-safety lint removal, written quote before work, pay after job done. WhatsApp (608) 925-0728.",
-      "h1": "Dryer Vent Cleaning in Houston, TX",
-      "badge": "$129 Starting • Pay After Job Done",
-      "heroSub": "Lint removal that helps your dryer run safer and faster, starting at $129. Written quote first, pay after the job is done.",
-      "heroImg": "/images/apex-technician-vacuum-equipment.webp",
-      "heroAlt": "Apex Duct Cleaning technician with professional vacuum equipment",
-      "answer": "Dryer vent cleaning in Houston starts at $129 for a standard ground-floor vent run. Second-floor and roof-access vents are priced by written quote after inspection because of ladder and roof work, and bundling with air duct cleaning is quoted for the combined visit. You approve a written quote first and pay after the job is done.",
-      "service": "Dryer Vent Cleaning",
-      "price": "129",
-      "sections": [
-        {
-          "h2": "Dryer Vent Pricing",
-          "body": "Ground-floor standard run: starting at $129. Second-floor wall exit: Written Quote After Inspection. Roof-access vent: Written Quote After Inspection. Dryer vent plus air duct cleaning bundle, same visit: Written Quote After Inspection. Long or complex runs, bird nest or pest removal, vent repair or replacement and vent guards: Written Quote After Inspection."
-        },
-        {
-          "h2": "Signs Your Dryer Vent Needs Cleaning",
-          "body": "Clothes take longer to dry, the dryer or laundry room feels hot or humid, a burning smell, lint around the vent exit, or a vent flap that does not open. Lint buildup restricts airflow and is a recognised fire-safety concern."
-        },
-        {
-          "h2": "What's Included",
-          "body": "Lint removal through the full vent run, vent exit check, airflow check and a transparent written scope. Dryer appliance repair and new vent installation are not included unless quoted in writing."
-        },
-        {
-          "h2": "Our Process",
-          "body": "Inspect, written quote, clean, verify airflow, then pay after job done. Pay After Job Done — No Upfront Payment, Transparent Written Scope & Fast WhatsApp Booking."
-        },
-        {
-          "h2": "Related Services",
-          "body": "Bird nest and pest removal, vent guards, dryer vent repair and replacement, air duct cleaning from $199, coil cleaning from $199 and IAQ testing from $249."
-        }
-      ],
-      "faqs": [
-        {
-          "q": "How much is dryer vent cleaning in Houston?",
-          "a": "From $129 for a standard ground-floor run; second-floor and roof runs are priced by written quote after inspection. Bundle with duct cleaning for a combined-visit quote."
-        },
-        {
-          "q": "How often should a dryer vent be cleaned?",
-          "a": "Typically once a year for regular household use; sooner if drying times increase or lint is visible."
-        },
-        {
-          "q": "Is a clogged dryer vent a fire risk?",
-          "a": "Lint buildup restricts airflow and is a recognised fire-safety concern; regular cleaning and a working vent flap reduce that risk."
-        },
-        {
-          "q": "Do you clean roof vents?",
-          "a": "Yes, roof-access runs are quoted in writing before work based on access and safety."
-        }
-      ]
-    },
-    {
-      "route": "/air-duct-cleaning-cost-houston/",
-      "title": "Air Duct Cleaning Cost Houston | $199–$699 Honest Pricing",
-      "meta": "What air duct cleaning really costs in Houston: $199 basic small-zone, $399–$699 typical 1-system full cleaning, written quote before work, pay after job done.",
-      "h1": "How Much Does Air Duct Cleaning Cost in Houston?",
-      "badge": "Written Quote First • Pay After Job Done",
-      "heroSub": "Clear Houston pricing with no coupon games: $199 basic small-zone, typical full cleaning $399–$699, quoted in writing first.",
-      "heroImg": "/images/rotary-brush-duct-cleaning.webp",
-      "heroAlt": "Rotary brush deep cleaning inside a residential air duct",
-      "answer": "In Houston, basic small-zone air duct cleaning starts at $199, and a typical one-system full cleaning costs $399–$699 depending on vent count, access and buildup. Apex quotes in writing first, explains exactly what is included, and you pay only after the job is done.",
-      "service": "Air Duct Cleaning",
-      "price": "199",
-      "sections": [
-        {
-          "h2": "Apex Houston Price Table",
-          "body": "Air duct cleaning: basic small-zone starting at $199; typical Houston one-system full cleaning $399–$699, written quote before work starts. Dryer vent cleaning: starting at $129 ground-floor. Coil cleaning and maintenance: starting at $199. Indoor air quality testing: starting at $249. HVAC restoration, sanitizing, vent repair, pest removal and guards: Written Quote After Inspection."
-        },
-        {
-          "h2": "What the $199 Includes and Excludes",
-          "body": "Includes one small zone as defined in the written scope, vent cleaning in that zone, basic inspection and standard access. Excludes full multi-system homes, heavy contamination remediation, duct repair, coil and blower restoration, sanitizing and roof or attic access work — each quoted in writing before work."
-        },
-        {
-          "h2": "What Changes the Price",
-          "body": "Number of systems, vent count, attic or roof access, buildup level and add-on services. Small-zone cleaning starts at $199, a typical one-system home is $399–$699, and large or multi-system homes get a written quote after inspection."
-        },
-        {
-          "h2": "How to Avoid Surprise Bills",
-          "body": "Compare written scope, not headline price. Approve any extras before work starts. Pay After Job Done — No Upfront Payment, Transparent Written Scope & Fast WhatsApp Booking.",
-          "img": "/images/apex-branded-truck-houston.webp",
-          "alt": "Apex Duct Cleaning branded service truck with vacuum equipment in Houston, Texas"
-        },
-        {
-          "h2": "Bundle Savings",
-          "body": "Combine air duct cleaning and dryer vent cleaning in one visit for a combined written quote after inspection."
-        }
-      ],
-      "faqs": [
-        {
-          "q": "Is $199 the full price for my whole house?",
-          "a": "$199 is the basic small-zone starting price; a typical one-system full cleaning is $399–$699. Your written quote states your exact scope and price before work."
-        },
-        {
-          "q": "Why do some companies advertise very low prices?",
-          "a": "Headline coupon prices often cover only part of a system or exclude vents and access; always compare the written scope, not the headline price."
-        },
-        {
-          "q": "When do I pay?",
-          "a": "After the job is done, for the agreed written scope. No upfront payment."
-        },
-        {
-          "q": "Is the quote free?",
-          "a": "WhatsApp quote guidance is free; the final price is confirmed in the written scope after inspection, before cleaning starts."
-        }
-      ]
-    },
-    {
-      "route": "/commercial-air-duct-cleaning/",
-      "title": "Commercial Air Duct Cleaning Houston | Apartments, Hotels, Clinics",
-      "meta": "Commercial air duct & dryer vent cleaning in Houston for apartments, hotels, laundromats, clinics and property managers. Written scope, scheduled service, pay after job done.",
-      "h1": "Commercial Air Duct & Dryer Vent Cleaning in Houston",
-      "badge": "Site Quote • Pay After Job Done",
-      "heroSub": "Duct and dryer vent cleaning for Houston apartments, hotels, clinics and laundromats — scoped in writing, pay after completion.",
-      "heroImg": "/images/apex-branded-truck-houston.webp",
-      "heroAlt": "Apex Duct Cleaning branded service truck with vacuum equipment in Houston, Texas",
-      "answer": "Apex Duct Cleaning provides commercial air duct and dryer vent cleaning in Houston for apartment communities, hotels, laundromats, clinics, daycare centers and property management portfolios. Every job starts with a site assessment and transparent written scope, scheduled around your operations, with payment after the job is done.",
-      "service": "Commercial Air Duct Cleaning",
-      "sections": [
-        {
-          "h2": "Who We Serve",
-          "body": "Multi-unit apartments and property management companies needing dryer vent fire-safety compliance; hotels, motels and commercial laundromats; dental and medical clinics and daycare centers focused on indoor air quality and duct hygiene; remodeling and restoration partners needing post-renovation duct cleaning."
-        },
-        {
-          "h2": "Commercial Services",
-          "body": "Commercial air duct cleaning, dryer vent cleaning programs, coil cleaning from $199, IAQ testing from $249, HVAC restoration, antimicrobial sanitizing, vent repair and guards, and annual maintenance plans. Commercial pricing is by written site quote.",
-          "img": "/images/technician-outdoor-ac-units.webp",
-          "alt": "Technician servicing outdoor air conditioning units for coil cleaning and maintenance"
-        },
-        {
-          "h2": "How Commercial Jobs Work",
-          "body": "Site assessment, written scope and schedule, phased work where partner capacity confirms, completion photos, then pay after job done. Multi-unit pricing is by written quote only."
-        },
-        {
-          "h2": "Maintenance Plans",
-          "body": "Annual dryer vent cleaning and periodic duct cleaning programs with a custom written plan for your property or portfolio."
-        }
-      ],
-      "faqs": [
-        {
-          "q": "Do you offer recurring dryer vent cleaning for apartments?",
-          "a": "Yes — scheduled programs with a written scope per property; WhatsApp your property details for a site quote."
-        },
-        {
-          "q": "Can work be done after hours?",
-          "a": "Scheduling options are confirmed in the written scope based on partner capacity for your property."
-        },
-        {
-          "q": "How is commercial pricing set?",
-          "a": "By site assessment — units, vent runs, access and schedule — quoted in writing before work. No upfront payment."
-        }
-      ]
-    },
-    {
-      "route": "/contact/",
-      "title": "Contact Apex Duct Cleaning | WhatsApp (608) 925-0728",
-      "meta": "Contact Apex Duct Cleaning for air duct and dryer vent cleaning in Houston. Nationwide / WhatsApp Dispatch Line (608) 925-0728. Pay after job done.",
-      "h1": "Contact Apex Duct Cleaning",
-      "badge": "Pay After Job Done • No Upfront Payment",
-      "heroSub": "Message us on WhatsApp or send the form — we reply with your written-quote next step. No upfront payment, ever.",
-      "heroImg": "/images/apex-technician-vacuum-equipment.webp",
-      "heroAlt": "Apex Duct Cleaning technician with professional vacuum equipment",
-      "answer": "Contact Apex Duct Cleaning on our Nationwide / WhatsApp Dispatch Line at (608) 925-0728, or email info@apexductcleaning.com. Serving Houston, TX & Nationwide USA Partner Cities with flexible same-week scheduling — message anytime on WhatsApp. Pay after job done, no upfront payment.",
-      "sections": [
-        {
-          "h2": "Fastest Way to Book",
-          "body": "WhatsApp (608) 925-0728 with your ZIP code and service needed, or complete the 60-second quote form. Flexible Same-Week Scheduling — Message Anytime on WhatsApp."
-        },
-        {
-          "h2": "Service Area",
-          "body": "Serving Houston, TX & Nationwide USA Partner Cities. Houston is our primary service anchor; WhatsApp your ZIP code to check availability."
-        }
-      ],
-      "faqs": [
-        {
-          "q": "How fast can I get a quote?",
-          "a": "Message us on WhatsApp with your ZIP code and service, or use the 60-second quote form. Final price is confirmed in the written scope before work."
-        },
-        {
-          "q": "Do I pay upfront?",
-          "a": "No — Pay After Job Done, no upfront payment."
-        }
-      ]
-    },
-    {
-      "route": "/privacy/",
-      "title": "Privacy Policy | Apex Duct Cleaning",
-      "meta": "How Apex Duct Cleaning collects, uses and protects your information when you request air duct or dryer vent cleaning. Contact info@apexductcleaning.com.",
-      "h1": "Privacy Policy",
-      "answer": "Last updated: April 2, 2026. This Privacy Policy explains what information Apex Duct Cleaning collects when you request a service or contact us, how we use it, and the rights you have over your information.",
-      "sections": [
-        {
-          "h2": "Information We Collect",
-          "body": "We collect information you provide directly to us, such as when you request a service, sign up for our newsletter, or contact us. This may include your name, email address, phone number, and service address."
-        },
-        {
-          "h2": "How We Use Your Information",
-          "body": "We use the information we collect to provide, maintain, and improve our services, to communicate with you, and to develop new products and services. We also use it to protect Apex Duct Cleaning and our users."
-        },
-        {
-          "h2": "Cookies",
-          "body": "We use cookies and similar tracking technologies to track the activity on our service and hold certain information. Cookies are files with small amount of data which may include an anonymous unique identifier."
-        },
-        {
-          "h2": "Data Security",
-          "body": "The security of your data is important to us, but remember that no method of transmission over the Internet, or method of electronic storage is 100% secure. While we strive to use commercially acceptable means to protect your personal information, we cannot guarantee its absolute security."
-        },
-        {
-          "h2": "Third-Party Sharing",
-          "body": "We do not sell, trade, or otherwise transfer to outside parties your personally identifiable information unless we provide users with advance notice. This does not include website hosting partners and other parties who assist us in operating our website, conducting our business, or serving our users."
-        },
-        {
-          "h2": "Your Rights",
-          "body": "You have the right to access, update or delete the information we have on you. Whenever made possible, you can access, update or request deletion of your personal information directly within your account settings section."
-        },
-        {
-          "h2": "Contact Information",
-          "body": "If you have any questions about this Privacy Policy, please contact us at info@apexductcleaning.com or on our Nationwide / WhatsApp Dispatch Line at (608) 925-0728."
-        }
-      ],
-      "faqs": []
-    },
-    {
-      "route": "/terms/",
-      "title": "Terms of Service | Apex Duct Cleaning",
-      "meta": "Terms of Service for Apex Duct Cleaning air duct, dryer vent and HVAC cleaning services: payment after job done, cancellation, liability and governing law.",
-      "h1": "Terms of Service",
-      "answer": "Last updated: April 2, 2026. These Terms of Service govern your use of Apex Duct Cleaning services, including payment after the job is done, cancellation, and limitation of liability.",
-      "sections": [
-        {
-          "h2": "Acceptance of Terms",
-          "body": "By accessing or using Apex Duct Cleaning's services, you agree to be bound by these Terms of Service and all applicable laws and regulations. If you do not agree with any of these terms, you are prohibited from using or accessing our services."
-        },
-        {
-          "h2": "Service Description",
-          "body": "Apex Duct Cleaning provides professional air duct cleaning, dryer vent cleaning, HVAC restoration, and related indoor air quality services. We reserve the right to modify or discontinue any service at any time without notice."
-        },
-        {
-          "h2": "Payment Terms",
-          "body": "Payment is due upon completion of services unless otherwise agreed upon in writing — pay after job done, no upfront payment. We accept major credit cards, checks, and other approved payment methods. Late payments may be subject to interest charges."
-        },
-        {
-          "h2": "Cancellation Policy",
-          "body": "Please provide at least 24 hours notice for cancellations or rescheduling. Cancellations made less than 24 hours before the scheduled service may be subject to a cancellation fee."
-        },
-        {
-          "h2": "Limitation of Liability",
-          "body": "In no event shall Apex Duct Cleaning or its suppliers be liable for any damages (including, without limitation, damages for loss of data or profit, or due to business interruption) arising out of the use or inability to use our services."
-        },
-        {
-          "h2": "Governing Law",
-          "body": "These terms and conditions are governed by and construed in accordance with the laws of the State of Texas, USA, and you irrevocably submit to the exclusive jurisdiction of the courts in that State or location."
-        },
-        {
-          "h2": "Contact",
-          "body": "If you have any questions about these Terms of Service, please contact us at info@apexductcleaning.com or on our Nationwide / WhatsApp Dispatch Line at (608) 925-0728."
-        }
-      ],
-      "faqs": []
+     "h2": "Related Services",
+     "body": "Antimicrobial sanitizing, dryer vent repair and replacement, bird nest and pest removal with vent guards, commercial air duct cleaning, coil cleaning, IAQ testing, HVAC restoration and annual maintenance plans — each quoted in writing before work."
     }
-  ]
+   ],
+   "faqs": [
+    {
+     "q": "How much does air duct cleaning cost in Houston?",
+     "a": "Basic small-zone cleaning starts at $199; a typical one-system full cleaning is $399–$699. Your exact price is in the written quote before work starts."
+    },
+    {
+     "q": "Do I pay before the work?",
+     "a": "No — Pay After Job Done, no upfront payment. You pay the agreed written-quote amount after the job is done."
+    },
+    {
+     "q": "Which areas do you serve?",
+     "a": "Serving Houston, TX & Nationwide USA Partner Cities. WhatsApp your ZIP code to check availability."
+    },
+    {
+     "q": "How do I book?",
+     "a": "Message our Nationwide / WhatsApp Dispatch Line at (608) 925-0728 or use the 60-second quote form on this page."
+    }
+   ]
+  },
+  {
+   "route": "/about/",
+   "title": "About Apex Duct Cleaning | How We Work in Houston, TX",
+   "meta": "How Apex Duct Cleaning works: vetted local partner technicians, written scope before work, pay after job done. Real job photos, standards and Houston service area.",
+   "h1": "About Apex Duct Cleaning",
+   "badge": "$199 Starting • Pay After Job Done",
+   "heroSub": "Houston-focused duct cleaning with one dispatch line, vetted local technicians, and honest written pricing. Breathe Cleaner. Live Better.",
+   "heroImg": "/images/apex-branded-truck-houston.webp",
+   "heroAlt": "Apex Duct Cleaning branded service truck with vacuum equipment in Houston, Texas",
+   "answer": "Apex Duct Cleaning is a Houston-focused air duct and dryer vent cleaning service coordinated through one dispatch line. Vetted local partner technicians perform the work, you approve a transparent written scope before cleaning starts, and you pay only after the job is done — no upfront payment.",
+   "sections": [
+    {
+     "h2": "How Apex Works",
+     "body": "Book in 60 seconds on WhatsApp, get an inspection and written quote before work, professional cleaning at your doorstep, then pay after job done. Apex Duct Cleaning coordinates your service with vetted local partner technicians in the Houston area. You get one booking line, a written scope before work starts, and payment only after the job is done.",
+     "img": "/images/apex-technician-vacuum-equipment.webp",
+     "alt": "Apex Duct Cleaning technician with professional vacuum equipment"
+    },
+    {
+     "h2": "Our Standards",
+     "body": "Services performed to NADCA (ACR) industry standards by vetted, certified technicians — credentials available on-site upon request. Written scope means the services, price and exclusions are agreed before cleaning starts. Our clean-home promise includes shoe covers and floor protection.",
+     "img": "/images/technician-shoe-covers.webp",
+     "alt": "Apex technician wearing shoe covers to protect floors during duct cleaning"
+    },
+    {
+     "h2": "Real Job Proof",
+     "body": "Real Apex job photos: branded service truck, ceiling vent cleaning, vacuum equipment, rotary brush duct cleaning and air handler service. No stock photos and no AI certificates.",
+     "img": "/images/hvac-furnace-air-handler-service.webp",
+     "alt": "Air handler and furnace service as part of HVAC restoration"
+    },
+    {
+     "h2": "Pricing Honesty",
+     "body": "Basic small-zone air duct cleaning starts at $199; typical Houston one-system full cleaning is $399–$699 with a written quote before work. Dryer vent cleaning from $129, coil cleaning from $199, IAQ testing from $249."
+    },
+    {
+     "h2": "Service Area",
+     "body": "Serving Houston, TX & Nationwide USA Partner Cities, with Houston as our primary service anchor. WhatsApp your ZIP code to check availability."
+    }
+   ],
+   "faqs": [
+    {
+     "q": "Who actually performs the cleaning?",
+     "a": "Vetted local partner technicians coordinated by Apex; you book through one dispatch line and approve a written scope before work starts."
+    },
+    {
+     "q": "Do I pay anything upfront?",
+     "a": "No. Pay After Job Done — no upfront payment. You pay the agreed written-quote amount after the job is done."
+    },
+    {
+     "q": "Are you NADCA certified?",
+     "a": "Services performed to NADCA (ACR) industry standards by vetted, certified technicians — credentials available on-site upon request."
+    },
+    {
+     "q": "Which areas do you serve?",
+     "a": "Serving Houston, TX & Nationwide USA Partner Cities. WhatsApp your ZIP to check availability."
+    }
+   ]
+  },
+  {
+   "route": "/air-duct-cleaning-houston/",
+   "title": "Air Duct Cleaning Houston TX | From $199, Pay After Job Done",
+   "meta": "Air duct cleaning in Houston from $199 basic small-zone; typical 1-system full cleaning $399–$699 with written quote first. Pay after job done. WhatsApp (608) 925-0728.",
+   "h1": "Air Duct Cleaning in Houston, TX",
+   "badge": "$199 Starting • Pay After Job Done",
+   "heroSub": "Deep air duct cleaning for Houston homes, starting at $199. Written quote before work — pay after the job is done.",
+   "heroImg": "/images/apex-technician-ceiling-vent-cleaning-houston.webp",
+   "heroAlt": "Apex Duct Cleaning technician cleaning a ceiling air vent in a Houston home",
+   "answer": "Professional air duct cleaning in Houston starts at $199 for a basic small-zone cleaning, while a typical one-system full cleaning runs $399–$699 depending on vents, access and buildup. Apex gives a transparent written quote before work starts, and you pay only after the job is done.",
+   "service": "Air Duct Cleaning",
+   "price": "199",
+   "sections": [
+    {
+     "h2": "What the $199 Basic Small-Zone Cleaning Includes — and What It Doesn't",
+     "body": "Includes: one small zone or system section as defined in the written scope, supply and return vent cleaning in that zone, basic inspection, and standard access. Excludes: full multi-system homes, heavy contamination remediation, duct repair or replacement, coil and blower restoration, sanitizing add-on, and roof or attic access work — each quoted in writing before work. A typical full one-system cleaning is $399–$699 depending on vent count, system size, access and buildup."
+    },
+    {
+     "h2": "Signs Your Air Ducts Need Cleaning",
+     "body": "Dust returns quickly after cleaning, a musty smell at AC startup, weak or uneven airflow, visible dust at vents, or a recent renovation can all mean your ducts need professional cleaning.",
+     "img": "/images/rotary-brush-duct-cleaning.webp",
+     "alt": "Rotary brush deep cleaning inside a residential air duct"
+    },
+    {
+     "h2": "Our Cleaning Process",
+     "body": "Inspection first, camera where needed. Written scope and price approval. Source-removal deep cleaning with brush and negative-air vacuum. Final walkthrough, then payment — pay after job done.",
+     "img": "/images/duct-camera-inspection.webp",
+     "alt": "Camera inspection inside an air duct before professional duct cleaning"
+    },
+    {
+     "h2": "How Often Should Air Ducts Be Cleaned?",
+     "body": "Air ducts are commonly cleaned every 3–5 years, sooner after renovation, water damage, or heavy pet dander. We do not make medical promises; IAQ testing from $249 is available if you want measurements."
+    },
+    {
+     "h2": "Related Services & Pricing Menu",
+     "body": "Dryer vent cleaning from $129, coil cleaning and maintenance from $199, IAQ testing from $249, antimicrobial sanitizing, dryer vent repair and replacement, bird nest and pest removal with vent guards, commercial air duct cleaning and annual maintenance plans. HVAC restoration — air handler and blower restoration versus duct sealing — is priced as: Written Quote After Inspection.",
+     "img": "/images/technician-outdoor-ac-units.webp",
+     "alt": "Technician servicing outdoor air conditioning units for coil cleaning and maintenance"
+    },
+    {
+     "h2": "Why Houston Homeowners Choose Pay-After",
+     "body": "Pay After Job Done — No Upfront Payment, Transparent Written Scope & Fast WhatsApp Booking. Services performed to NADCA (ACR) industry standards by vetted, certified technicians — credentials available on-site upon request."
+    },
+    {
+     "h2": "Houston Homes: When Duct Cleaning Actually Helps",
+     "body": "Houston humidity, long AC seasons and attic duct runs mean dust and debris can build up inside supply and return lines. Duct cleaning helps most when you see dust blowing from vents, visible debris inside registers, musty odors when the system starts, or uneven airflow room to room. Following NADCA ACR source-removal principles, we inspect first, photograph the condition, and only recommend cleaning the scope that is actually contaminated — confirmed in a written quote before work, paid after completion."
+    },
+    {
+     "h2": "What the $199 Basic Covers — and What It Does Not",
+     "body": "The $199 starting anchor covers a basic small-zone air duct cleaning. A typical Houston one-system full cleaning runs $399–$699 depending on vent count, access, system layout and buildup. Additional systems, antimicrobial sanitizing, coil cleaning (from $199) and IAQ testing (from $249) are quoted separately in writing. Nothing outside the written scope is charged without your approval first — that is the pay-after-job-done promise."
+    },
+    {
+     "h2": "Our Houston Cleaning Method, Step by Step",
+     "body": "We protect floors and registers, connect professional vacuum equipment to create negative pressure, agitate each scoped run with rotary brushes, and clean registers before a final walkthrough. EPA guidance is clear that duct cleaning is not a routine cure-all; it is worthwhile when ducts are visibly contaminated or airflow is restricted. We show you the condition, explain the scope in plain language, and let the written quote — not a coupon — do the selling."
+    }
+   ],
+   "faqs": [
+    {
+     "q": "How much does air duct cleaning cost in Houston?",
+     "a": "Basic small-zone cleaning starts at $199; a typical one-system full cleaning is $399–$699. Your exact price is in the written quote before work starts."
+    },
+    {
+     "q": "What does the $199 cleaning include?",
+     "a": "One small zone as defined in the written scope, vent cleaning in that zone, basic inspection and standard access. Anything beyond that scope is quoted in writing first — no surprise charges."
+    },
+    {
+     "q": "How long does duct cleaning take?",
+     "a": "Most single-system homes take about 2–4 hours depending on vent count, access and buildup; your written scope includes the time estimate."
+    },
+    {
+     "q": "Do I pay before the work?",
+     "a": "No — Pay After Job Done, no upfront payment."
+    },
+    {
+     "q": "Will cleaning help with dust and allergies?",
+     "a": "Removing built-up dust and debris can improve indoor air quality and airflow; we don't make medical claims, and IAQ testing (from $249) is available if you want measurements."
+    },
+    {
+     "q": "How is my exact price confirmed?",
+     "a": "Inspection and condition photos first, then a transparent written scope and price before work starts. You pay only after the job is done, with no upfront payment."
+    }
+   ]
+  },
+  {
+   "route": "/dryer-vent-cleaning-houston/",
+   "title": "Dryer Vent Cleaning Houston TX | From $129, Pay After Job Done",
+   "meta": "Dryer vent cleaning in Houston from $129 ground-floor. Fire-safety lint removal, written quote before work, pay after job done. WhatsApp (608) 925-0728.",
+   "h1": "Dryer Vent Cleaning in Houston, TX",
+   "badge": "$129 Starting • Pay After Job Done",
+   "heroSub": "Lint removal that helps your dryer run safer and faster, starting at $129. Written quote first, pay after the job is done.",
+   "heroImg": "/images/apex-technician-vacuum-equipment.webp",
+   "heroAlt": "Apex Duct Cleaning technician with professional vacuum equipment",
+   "answer": "Dryer vent cleaning in Houston starts at $129 for a standard ground-floor vent run. Second-floor and roof-access vents are priced by written quote after inspection because of ladder and roof work, and bundling with air duct cleaning is quoted for the combined visit. You approve a written quote first and pay after the job is done.",
+   "service": "Dryer Vent Cleaning",
+   "price": "129",
+   "sections": [
+    {
+     "h2": "Dryer Vent Pricing",
+     "body": "Ground-floor standard run: starting at $129. Second-floor wall exit: Written Quote After Inspection. Roof-access vent: Written Quote After Inspection. Dryer vent plus air duct cleaning bundle, same visit: Written Quote After Inspection. Long or complex runs, bird nest or pest removal, vent repair or replacement and vent guards: Written Quote After Inspection."
+    },
+    {
+     "h2": "Signs Your Dryer Vent Needs Cleaning",
+     "body": "Clothes take longer to dry, the dryer or laundry room feels hot or humid, a burning smell, lint around the vent exit, or a vent flap that does not open. Lint buildup restricts airflow and is a recognised fire-safety concern."
+    },
+    {
+     "h2": "What's Included",
+     "body": "Lint removal through the full vent run, vent exit check, airflow check and a transparent written scope. Dryer appliance repair and new vent installation are not included unless quoted in writing."
+    },
+    {
+     "h2": "Our Process",
+     "body": "Inspect, written quote, clean, verify airflow, then pay after job done. Pay After Job Done — No Upfront Payment, Transparent Written Scope & Fast WhatsApp Booking."
+    },
+    {
+     "h2": "Related Services",
+     "body": "Bird nest and pest removal, vent guards, dryer vent repair and replacement, air duct cleaning from $199, coil cleaning from $199 and IAQ testing from $249."
+    },
+    {
+     "h2": "Why Houston Dryer Vents Clog Faster",
+     "body": "Long vent runs, roof terminations and humid Gulf air help lint stick inside dryer ducts. Warning signs include clothes taking two cycles to dry, a hot dryer top, a burning smell, or lint visible at the exterior flap. Ground-floor dryer vent cleaning starts at $129; second-floor and roof runs are priced as Written Quote After Inspection because access and run length change the work."
+    },
+    {
+     "h2": "Safety First: Lint, Airflow and Fire Risk",
+     "body": "Lint is flammable, and restricted airflow forces dryers to run hotter and longer. Our cleaning removes lint buildup through the scoped run and checks airflow at the termination so you can see the difference. If we find crushed flex duct, bird nests or a missing guard, we quote repair or guards separately in writing — you approve before any extra work, and you pay after the job is done."
+    }
+   ],
+   "faqs": [
+    {
+     "q": "How much is dryer vent cleaning in Houston?",
+     "a": "From $129 for a standard ground-floor run; second-floor and roof runs are priced by written quote after inspection. Bundle with duct cleaning for a combined-visit quote."
+    },
+    {
+     "q": "How often should a dryer vent be cleaned?",
+     "a": "Typically once a year for regular household use; sooner if drying times increase or lint is visible."
+    },
+    {
+     "q": "Is a clogged dryer vent a fire risk?",
+     "a": "Lint buildup restricts airflow and is a recognised fire-safety concern; regular cleaning and a working vent flap reduce that risk."
+    },
+    {
+     "q": "Do you clean roof vents?",
+     "a": "Yes, roof-access runs are quoted in writing before work based on access and safety."
+    },
+    {
+     "q": "How is my exact price confirmed?",
+     "a": "Inspection and condition photos first, then a transparent written scope and price before work starts. You pay only after the job is done, with no upfront payment."
+    }
+   ]
+  },
+  {
+   "route": "/air-duct-cleaning-cost-houston/",
+   "title": "Air Duct Cleaning Cost Houston | $199–$699 Honest Pricing",
+   "meta": "What air duct cleaning really costs in Houston: $199 basic small-zone, $399–$699 typical 1-system full cleaning, written quote before work, pay after job done.",
+   "h1": "How Much Does Air Duct Cleaning Cost in Houston?",
+   "badge": "Written Quote First • Pay After Job Done",
+   "heroSub": "Clear Houston pricing with no coupon games: $199 basic small-zone, typical full cleaning $399–$699, quoted in writing first.",
+   "heroImg": "/images/rotary-brush-duct-cleaning.webp",
+   "heroAlt": "Rotary brush deep cleaning inside a residential air duct",
+   "answer": "In Houston, basic small-zone air duct cleaning starts at $199, and a typical one-system full cleaning costs $399–$699 depending on vent count, access and buildup. Apex quotes in writing first, explains exactly what is included, and you pay only after the job is done.",
+   "service": "Air Duct Cleaning",
+   "price": "199",
+   "sections": [
+    {
+     "h2": "Apex Houston Price Table",
+     "body": "Air duct cleaning: basic small-zone starting at $199; typical Houston one-system full cleaning $399–$699, written quote before work starts. Dryer vent cleaning: starting at $129 ground-floor. Coil cleaning and maintenance: starting at $199. Indoor air quality testing: starting at $249. HVAC restoration, sanitizing, vent repair, pest removal and guards: Written Quote After Inspection."
+    },
+    {
+     "h2": "What the $199 Includes and Excludes",
+     "body": "Includes one small zone as defined in the written scope, vent cleaning in that zone, basic inspection and standard access. Excludes full multi-system homes, heavy contamination remediation, duct repair, coil and blower restoration, sanitizing and roof or attic access work — each quoted in writing before work."
+    },
+    {
+     "h2": "What Changes the Price",
+     "body": "Number of systems, vent count, attic or roof access, buildup level and add-on services. Small-zone cleaning starts at $199, a typical one-system home is $399–$699, and large or multi-system homes get a written quote after inspection."
+    },
+    {
+     "h2": "How to Avoid Surprise Bills",
+     "body": "Compare written scope, not headline price. Approve any extras before work starts. Pay After Job Done — No Upfront Payment, Transparent Written Scope & Fast WhatsApp Booking.",
+     "img": "/images/apex-branded-truck-houston.webp",
+     "alt": "Apex Duct Cleaning branded service truck with vacuum equipment in Houston, Texas"
+    },
+    {
+     "h2": "Bundle Savings",
+     "body": "Combine air duct cleaning and dryer vent cleaning in one visit for a combined written quote after inspection."
+    },
+    {
+     "h2": "How Houston Duct Cleaning Prices Are Really Calculated",
+     "body": "Honest pricing depends on the number of systems and vents, attic or crawlspace access, duct material, and how much buildup inspection actually finds. That is why Apex publishes anchors — $199 basic small-zone starting, $399–$699 typical one-system full cleaning, $129 dryer vent starting, $199 coil starting, $249 IAQ testing starting — then confirms your exact number in a written scope before work starts."
+    },
+    {
+     "h2": "Coupon Prices vs Written-Scope Prices",
+     "body": "Very low coupon offers often exclude most vents, systems or access work, then grow at the door. Apex works the other way: inspection and photos first, transparent written scope, no upfront payment, and pay after the job is done. Unconfirmed or complex tiers are labelled Written Quote After Inspection instead of invented ranges, so the price you approve is the price you pay for the scoped work."
+    }
+   ],
+   "faqs": [
+    {
+     "q": "Is $199 the full price for my whole house?",
+     "a": "$199 is the basic small-zone starting price; a typical one-system full cleaning is $399–$699. Your written quote states your exact scope and price before work."
+    },
+    {
+     "q": "Why do some companies advertise very low prices?",
+     "a": "Headline coupon prices often cover only part of a system or exclude vents and access; always compare the written scope, not the headline price."
+    },
+    {
+     "q": "When do I pay?",
+     "a": "After the job is done, for the agreed written scope. No upfront payment."
+    },
+    {
+     "q": "Is the quote free?",
+     "a": "WhatsApp quote guidance is free; the final price is confirmed in the written scope after inspection, before cleaning starts."
+    },
+    {
+     "q": "How is my exact price confirmed?",
+     "a": "Inspection and condition photos first, then a transparent written scope and price before work starts. You pay only after the job is done, with no upfront payment."
+    }
+   ]
+  },
+  {
+   "route": "/commercial-air-duct-cleaning/",
+   "title": "Commercial Air Duct Cleaning Houston | Apartments, Hotels, Clinics",
+   "meta": "Commercial air duct & dryer vent cleaning in Houston for apartments, hotels, laundromats, clinics and property managers. Written scope, scheduled service, pay after job done.",
+   "h1": "Commercial Air Duct & Dryer Vent Cleaning in Houston",
+   "badge": "Site Quote • Pay After Job Done",
+   "heroSub": "Duct and dryer vent cleaning for Houston apartments, hotels, clinics and laundromats — scoped in writing, pay after completion.",
+   "heroImg": "/images/apex-branded-truck-houston.webp",
+   "heroAlt": "Apex Duct Cleaning branded service truck with vacuum equipment in Houston, Texas",
+   "answer": "Apex Duct Cleaning provides commercial air duct and dryer vent cleaning in Houston for apartment communities, hotels, laundromats, clinics, daycare centers and property management portfolios. Every job starts with a site assessment and transparent written scope, scheduled around your operations, with payment after the job is done.",
+   "service": "Commercial Air Duct Cleaning",
+   "sections": [
+    {
+     "h2": "Who We Serve",
+     "body": "Multi-unit apartments and property management companies needing dryer vent fire-safety compliance; hotels, motels and commercial laundromats; dental and medical clinics and daycare centers focused on indoor air quality and duct hygiene; remodeling and restoration partners needing post-renovation duct cleaning."
+    },
+    {
+     "h2": "Commercial Services",
+     "body": "Commercial air duct cleaning, dryer vent cleaning programs, coil cleaning from $199, IAQ testing from $249, HVAC restoration, antimicrobial sanitizing, vent repair and guards, and annual maintenance plans. Commercial pricing is by written site quote.",
+     "img": "/images/technician-outdoor-ac-units.webp",
+     "alt": "Technician servicing outdoor air conditioning units for coil cleaning and maintenance"
+    },
+    {
+     "h2": "How Commercial Jobs Work",
+     "body": "Site assessment, written scope and schedule, phased work where partner capacity confirms, completion photos, then pay after job done. Multi-unit pricing is by written quote only."
+    },
+    {
+     "h2": "Maintenance Plans",
+     "body": "Annual dryer vent cleaning and periodic duct cleaning programs with a custom written plan for your property or portfolio."
+    },
+    {
+     "h2": "Commercial Scopes for Houston Properties",
+     "body": "Apartments, hotels, clinics, laundromats and offices need duct and dryer-vent cleaning planned around occupancy, access and documentation. Apex scopes each site in writing — systems, zones, vent counts, scheduling windows and price — before work begins, with payment after completion for the agreed scope. Multi-unit and recurring maintenance plans are quoted per site after inspection."
+    },
+    {
+     "h2": "What Property Managers Get in Writing",
+     "body": "Every commercial proposal states what is included, what is excluded, access requirements, and the completion walkthrough. Services are performed to NADCA (ACR) industry standards by vetted, certified technicians, with credentials available on-site upon request. Send your property type, city and approximate unit or system count on WhatsApp for a fast written-quote conversation."
+    }
+   ],
+   "faqs": [
+    {
+     "q": "Do you offer recurring dryer vent cleaning for apartments?",
+     "a": "Yes — scheduled programs with a written scope per property; WhatsApp your property details for a site quote."
+    },
+    {
+     "q": "Can work be done after hours?",
+     "a": "Scheduling options are confirmed in the written scope based on partner capacity for your property."
+    },
+    {
+     "q": "How is commercial pricing set?",
+     "a": "By site assessment — units, vent runs, access and schedule — quoted in writing before work. No upfront payment."
+    },
+    {
+     "q": "How is my exact price confirmed?",
+     "a": "Inspection and condition photos first, then a transparent written scope and price before work starts. You pay only after the job is done, with no upfront payment."
+    }
+   ]
+  },
+  {
+   "route": "/contact/",
+   "title": "Contact Apex Duct Cleaning | WhatsApp (608) 925-0728",
+   "meta": "Contact Apex Duct Cleaning for air duct and dryer vent cleaning in Houston. Nationwide / WhatsApp Dispatch Line (608) 925-0728. Pay after job done.",
+   "h1": "Contact Apex Duct Cleaning",
+   "badge": "Pay After Job Done • No Upfront Payment",
+   "heroSub": "Message us on WhatsApp or send the form — we reply with your written-quote next step. No upfront payment, ever.",
+   "heroImg": "/images/apex-technician-vacuum-equipment.webp",
+   "heroAlt": "Apex Duct Cleaning technician with professional vacuum equipment",
+   "answer": "Contact Apex Duct Cleaning on our Nationwide / WhatsApp Dispatch Line at (608) 925-0728, or email info@apexductcleaning.com. Serving Houston, TX & Nationwide USA Partner Cities with flexible same-week scheduling — message anytime on WhatsApp. Pay after job done, no upfront payment.",
+   "sections": [
+    {
+     "h2": "Fastest Way to Book",
+     "body": "WhatsApp (608) 925-0728 with your ZIP code and service needed, or complete the 60-second quote form. Flexible Same-Week Scheduling — Message Anytime on WhatsApp."
+    },
+    {
+     "h2": "Service Area",
+     "body": "Serving Houston, TX & Nationwide USA Partner Cities. Houston is our primary service anchor; WhatsApp your ZIP code to check availability."
+    }
+   ],
+   "faqs": [
+    {
+     "q": "How fast can I get a quote?",
+     "a": "Message us on WhatsApp with your ZIP code and service, or use the 60-second quote form. Final price is confirmed in the written scope before work."
+    },
+    {
+     "q": "Do I pay upfront?",
+     "a": "No — Pay After Job Done, no upfront payment."
+    }
+   ]
+  },
+  {
+   "route": "/privacy/",
+   "title": "Privacy Policy | Apex Duct Cleaning",
+   "meta": "How Apex Duct Cleaning collects, uses and protects your information when you request air duct or dryer vent cleaning. Contact info@apexductcleaning.com.",
+   "h1": "Privacy Policy",
+   "answer": "Last updated: April 2, 2026. This Privacy Policy explains what information Apex Duct Cleaning collects when you request a service or contact us, how we use it, and the rights you have over your information.",
+   "sections": [
+    {
+     "h2": "Information We Collect",
+     "body": "We collect information you provide directly to us, such as when you request a service, sign up for our newsletter, or contact us. This may include your name, email address, phone number, and service address."
+    },
+    {
+     "h2": "How We Use Your Information",
+     "body": "We use the information we collect to provide, maintain, and improve our services, to communicate with you, and to develop new products and services. We also use it to protect Apex Duct Cleaning and our users."
+    },
+    {
+     "h2": "Cookies",
+     "body": "We use cookies and similar tracking technologies to track the activity on our service and hold certain information. Cookies are files with small amount of data which may include an anonymous unique identifier."
+    },
+    {
+     "h2": "Data Security",
+     "body": "The security of your data is important to us, but remember that no method of transmission over the Internet, or method of electronic storage is 100% secure. While we strive to use commercially acceptable means to protect your personal information, we cannot guarantee its absolute security."
+    },
+    {
+     "h2": "Third-Party Sharing",
+     "body": "We do not sell, trade, or otherwise transfer to outside parties your personally identifiable information unless we provide users with advance notice. This does not include website hosting partners and other parties who assist us in operating our website, conducting our business, or serving our users."
+    },
+    {
+     "h2": "Your Rights",
+     "body": "You have the right to access, update or delete the information we have on you. Whenever made possible, you can access, update or request deletion of your personal information directly within your account settings section."
+    },
+    {
+     "h2": "Contact Information",
+     "body": "If you have any questions about this Privacy Policy, please contact us at info@apexductcleaning.com or on our Nationwide / WhatsApp Dispatch Line at (608) 925-0728."
+    }
+   ],
+   "faqs": []
+  },
+  {
+   "route": "/terms/",
+   "title": "Terms of Service | Apex Duct Cleaning",
+   "meta": "Terms of Service for Apex Duct Cleaning air duct, dryer vent and HVAC cleaning services: payment after job done, cancellation, liability and governing law.",
+   "h1": "Terms of Service",
+   "answer": "Last updated: April 2, 2026. These Terms of Service govern your use of Apex Duct Cleaning services, including payment after the job is done, cancellation, and limitation of liability.",
+   "sections": [
+    {
+     "h2": "Acceptance of Terms",
+     "body": "By accessing or using Apex Duct Cleaning's services, you agree to be bound by these Terms of Service and all applicable laws and regulations. If you do not agree with any of these terms, you are prohibited from using or accessing our services."
+    },
+    {
+     "h2": "Service Description",
+     "body": "Apex Duct Cleaning provides professional air duct cleaning, dryer vent cleaning, HVAC restoration, and related indoor air quality services. We reserve the right to modify or discontinue any service at any time without notice."
+    },
+    {
+     "h2": "Payment Terms",
+     "body": "Payment is due upon completion of services unless otherwise agreed upon in writing — pay after job done, no upfront payment. We accept major credit cards, checks, and other approved payment methods. Late payments may be subject to interest charges."
+    },
+    {
+     "h2": "Cancellation Policy",
+     "body": "Please provide at least 24 hours notice for cancellations or rescheduling. Cancellations made less than 24 hours before the scheduled service may be subject to a cancellation fee."
+    },
+    {
+     "h2": "Limitation of Liability",
+     "body": "In no event shall Apex Duct Cleaning or its suppliers be liable for any damages (including, without limitation, damages for loss of data or profit, or due to business interruption) arising out of the use or inability to use our services."
+    },
+    {
+     "h2": "Governing Law",
+     "body": "These terms and conditions are governed by and construed in accordance with the laws of the State of Texas, USA, and you irrevocably submit to the exclusive jurisdiction of the courts in that State or location."
+    },
+    {
+     "h2": "Contact",
+     "body": "If you have any questions about these Terms of Service, please contact us at info@apexductcleaning.com or on our Nationwide / WhatsApp Dispatch Line at (608) 925-0728."
+    }
+   ],
+   "faqs": []
+  }
+ ]
 }

@@ -1,4 +1,3 @@
-import { motion } from 'motion/react';
 import { Link } from 'react-router-dom';
 import { ArrowLeft } from 'lucide-react';
 import Logo from '../components/Logo';
@@ -7,18 +6,12 @@ export default function NotFound() {
   return (
     <div className="min-h-screen pt-32 pb-24 flex items-center justify-center bg-slate-50 px-4">
       <div className="max-w-2xl w-full text-center flex flex-col items-center gap-8">
-        <motion.div
-          initial={{ scale: 0, y: -20 }}
-          animate={{ scale: 1, y: 0 }}
-          transition={{ type: "spring", stiffness: 260, damping: 20 }}
+        <div
         >
           <Logo orientation="vertical" className="mb-4" />
-        </motion.div>
+        </div>
 
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.2 }}
+        <div
           className="flex flex-col gap-4"
         >
           <h1 className="text-8xl font-black text-slate-900 tracking-tighter">404</h1>
@@ -26,12 +19,9 @@ export default function NotFound() {
           <p className="text-xl text-slate-500 max-w-md mx-auto leading-relaxed">
             Oops! It seems the air has cleared and this page has vanished. Let's get you back on track.
           </p>
-        </motion.div>
+        </div>
 
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.4 }}
+        <div
         >
           <Link
             to="/"
@@ -39,7 +29,7 @@ export default function NotFound() {
           >
             <ArrowLeft size={24} /> Back to Home
           </Link>
-        </motion.div>
+        </div>
       </div>
     </div>
   );

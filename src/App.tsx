@@ -9,12 +9,8 @@ import ScrollToTop from './components/ScrollToTop';
 import ScrollToTopButton from './components/ScrollToTopButton';
 import CookieConsent from './components/CookieConsent';
 import ErrorBoundary from './components/ErrorBoundary';
-import LoadingSpinner from './components/LoadingSpinner';
-import { AuthProvider, useAuth } from './context/AuthContext';
-import ProtectedRoute from './components/ProtectedRoute';
 
 // Lazy load pages
-import Home from './pages/Home';
 const About = lazy(() => import('./pages/About'));
 const Services = lazy(() => import('./pages/Services'));
 const ServiceDetail = lazy(() => import('./pages/ServiceDetail'));
@@ -23,23 +19,17 @@ const BlogPostDetail = lazy(() => import('./pages/BlogPostDetail'));
 const Contact = lazy(() => import('./pages/Contact'));
 const PrivacyPolicy = lazy(() => import('./pages/PrivacyPolicy'));
 const TermsOfService = lazy(() => import('./pages/TermsOfService'));
-const AdminLogin = lazy(() => import('./pages/AdminLogin'));
-const AdminDashboard = lazy(() => import('./pages/AdminDashboard'));
+const AdminShell = lazy(() => import('./pages/AdminShell'));
 const NotFound = lazy(() => import('./pages/NotFound'));
 
 function AppContent() {
-  const { loading } = useAuth();
-
-  if (loading) {
-    return <LoadingSpinner />;
-  }
 
   return (
     <div className="min-h-screen bg-white font-sans text-slate-900">
       <ScrollToTop />
       <Navbar />
       <main>
-        <Suspense fallback={<LoadingSpinner />}>
+        <Suspense fallback={null}>
           <Routes>
             <Route path="/" element={<MoneyPage route="/" />} />
             <Route path="/about" element={<MoneyPage route="/about/" />} />
@@ -60,15 +50,7 @@ function AppContent() {
             <Route path="/contact/" element={<Contact />} />
             <Route path="/privacy" element={<PrivacyPolicy />} />
             <Route path="/terms" element={<TermsOfService />} />
-            <Route path="/admin-ddk" element={<AdminLogin />} />
-            <Route 
-              path="/admin-ddk/dashboard/*" 
-              element={
-                <ProtectedRoute>
-                  <AdminDashboard />
-                </ProtectedRoute>
-              } 
-            />
+            <Route path="/admin-ddk/*" element={<AdminShell />} />
             <Route path="/404" element={<NotFound />} />
             <Route path="*" element={<Navigate to="/404" replace />} />
           </Routes>
@@ -86,9 +68,7 @@ function AppContent() {
 export default function App() {
   return (
     <ErrorBoundary>
-      <AuthProvider>
-        <AppContent />
-      </AuthProvider>
+      <AppContent />
     </ErrorBoundary>
   );
 }

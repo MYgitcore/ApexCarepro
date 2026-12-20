@@ -1,10 +1,6 @@
-import React, { useState, useEffect } from 'react';
-import { motion } from 'motion/react';
+import React, { useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { Phone, Mail, MapPin, Send, CheckCircle, CheckCircle2, Lock, Star, ShieldCheck, Facebook, Twitter, Instagram, Linkedin, Loader2, MessageCircle } from 'lucide-react';
-import { db, handleFirestoreError, OperationType } from '../lib/firebase';
-import { collection, doc, onSnapshot, query, orderBy } from 'firebase/firestore';
-import { Service } from '../types';
 import emailjs from '@emailjs/browser';
 
 const iconMap: { [key: string]: any } = {
@@ -14,9 +10,8 @@ const iconMap: { [key: string]: any } = {
 export default function Contact() {
   const [searchParams] = useSearchParams();
   const serviceParam = searchParams.get('service');
-  const [content, setContent] = useState<any>(null);
-  const [services, setServices] = useState<Service[]>([]);
-  const [loading, setLoading] = useState(true);
+  const content: any = null;
+  const services: any[] = [];
   const [formData, setFormData] = useState({
     name: '',
     email: '',
@@ -27,29 +22,6 @@ export default function Contact() {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSuccess, setIsSuccess] = useState(false);
 
-  useEffect(() => {
-    const unsubContent = onSnapshot(doc(db, 'page_content', 'contact'), (docSnap) => {
-      if (docSnap.exists()) {
-        setContent(docSnap.data());
-      }
-      setLoading(false);
-    }, (error) => {
-      handleFirestoreError(error, OperationType.GET, 'page_content/contact');
-      setLoading(false);
-    });
-
-    const qServices = query(collection(db, 'services'), orderBy('title', 'asc'));
-    const unsubServices = onSnapshot(qServices, (snapshot) => {
-      setServices(snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() } as Service)));
-    }, (error) => {
-      handleFirestoreError(error, OperationType.LIST, 'services');
-    });
-
-    return () => {
-      unsubContent();
-      unsubServices();
-    };
-  }, []);
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -131,36 +103,26 @@ export default function Contact() {
       <div className="container mx-auto px-4">
         {/* Header */}
         <div className="text-center max-w-3xl mx-auto mb-20">
-          <motion.span
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
+          <span
             className="text-blue-600 font-bold tracking-widest uppercase text-sm"
           >
             Contact Us
-          </motion.span>
-          <motion.h1
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.1 }}
+          </span>
+          <h1
             className="text-4xl md:text-6xl font-bold text-slate-900 tracking-tight mt-4"
           >
             {contactInfo.title}
-          </motion.h1>
-          <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.2 }}
+          </h1>
+          <p
             className="text-xl text-slate-600 mt-6 leading-relaxed"
           >
             {contactInfo.description}
-          </motion.p>
+          </p>
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-12">
           {/* Contact Form */}
-          <motion.div
-            initial={{ opacity: 0, scale: 0.95 }}
-            animate={{ opacity: 1, scale: 1 }}
+          <div
             className="lg:col-span-2 bg-white p-8 md:p-12 rounded-[40px] shadow-2xl border border-slate-100"
           >
             {isSuccess ? (
@@ -269,16 +231,13 @@ export default function Contact() {
                 </button>
               </form>
             )}
-          </motion.div>
+          </div>
 
           {/* Contact Info Cards */}
           <div className="lg:col-span-1 flex flex-col gap-6">
             {contactItems.map((info, index) => (
-              <motion.div
+              <div
                 key={info.label}
-                initial={{ opacity: 0, x: 30 }}
-                animate={{ opacity: 1, x: 0 }}
-                transition={{ delay: index * 0.1 }}
                 className="p-6 md:p-8 rounded-3xl bg-slate-50 border border-slate-100 flex items-center gap-4 md:gap-6 hover:bg-white hover:shadow-2xl hover:shadow-blue-500/20 hover:-translate-y-1 transition-all duration-300"
               >
                 <div className={`p-4 rounded-2xl ${info.color} shrink-0`}>
@@ -297,7 +256,7 @@ export default function Contact() {
                     <span className="text-lg font-bold text-slate-900 break-words">{info.value}</span>
                   )}
                 </div>
-              </motion.div>
+              </div>
             ))}
 
             {/* Support Image Placeholder */}
@@ -362,25 +321,17 @@ export default function Contact() {
 
         {/* Why Choose Us — below the contact form */}
         <section aria-labelledby="why-choose-us" className="mt-20 md:mt-24 pt-16 md:pt-20 border-t border-slate-200 pb-4">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: '-80px' }}
-            transition={{ duration: 0.5 }}
+          <div
             className="text-center max-w-3xl mx-auto mb-12 md:mb-14"
           >
             <h2 id="why-choose-us" className="text-4xl md:text-5xl font-extrabold text-[#0B2545] tracking-tight">Why Choose Us?</h2>
             <p className="text-lg md:text-xl text-slate-600 mt-4 leading-relaxed">Professional service, written scope and pay-after-job-done peace of mind</p>
-          </motion.div>
+          </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 md:gap-6 max-w-6xl mx-auto">
             {whyChooseUs.map((item, i) => (
-              <motion.div
+              <div
                 key={item.title}
-                initial={{ opacity: 0, y: 24 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: '-60px' }}
-                transition={{ duration: 0.45, delay: i * 0.08 }}
                 className={`flex flex-col items-center text-center px-6 py-10 md:py-12 rounded-[32px] border transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-slate-900/5 ${item.card}`}
               >
                 <div className={`w-16 h-16 md:w-[72px] md:h-[72px] rounded-full flex items-center justify-center mb-6 ${item.tile}`}>
@@ -388,7 +339,7 @@ export default function Contact() {
                 </div>
                 <h3 className="text-xl md:text-2xl font-extrabold text-[#0B2545] leading-snug">{item.title}</h3>
                 <p className="text-base md:text-lg text-slate-500 mt-2 leading-relaxed">{item.sub}</p>
-              </motion.div>
+              </div>
             ))}
           </div>
         </section>
