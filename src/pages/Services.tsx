@@ -194,8 +194,8 @@ export default function Services() {
             >
               <div className="rounded-[32px] overflow-hidden shadow-2xl border-4 border-white aspect-[3/2]">
                 <ReactCompareSlider
-                  itemOne={<ReactCompareSliderImage src="https://i.ibb.co/mrTLCkfG/Screenshot-2026-0412-144522.png" alt="Dryer Vent Before" referrerPolicy="no-referrer" style={{ objectFit: 'cover' }} />}
-                  itemTwo={<ReactCompareSliderImage src="https://i.ibb.co/8gjkbTjs/Screenshot-2026-0412-144542.png" alt="Dryer Vent After" referrerPolicy="no-referrer" style={{ objectFit: 'cover' }} />}
+                  itemOne={<ReactCompareSliderImage src="/images/dryer-before.webp" alt="Dryer Vent Before" referrerPolicy="no-referrer" style={{ objectFit: 'cover' }} />}
+                  itemTwo={<ReactCompareSliderImage src="/images/dryer-after.webp" alt="Dryer Vent After" referrerPolicy="no-referrer" style={{ objectFit: 'cover' }} />}
                   className="h-full"
                 />
               </div>
