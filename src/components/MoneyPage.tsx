@@ -55,7 +55,7 @@ const priceBadges: Record<string, string> = {
   '/dryer-vent-cleaning-houston/': 'Starting at $129 • Pay After Job Done',
   '/coil-cleaning-houston/': 'Starting at $199 • Pay After Job Done',
   '/indoor-air-quality-testing-houston/': 'Starting at $249 • Pay After Job Done',
-  '/hvac-restoration-houston/': 'Free Written Quote • Pay After Job Done',
+  '/hvac-restoration-houston/': 'Starting at $499 • Pay After Job Done',
   '/commercial-air-duct-cleaning/': 'Free Written Quote • Pay After Job Done',
   '/air-duct-cleaning-cost-houston/': 'Starting at $199 • Pay After Job Done',
 };
@@ -230,6 +230,7 @@ export default function MoneyPage({ route }: { route: string }) {
                       { t: 'Dryer Vent Cleaning', p: '$129', u: 'ground-floor starting', d: 'Upper-floor or roof runs quoted after inspection.' },
                       { t: 'Coil Cleaning & Maintenance', p: '$199', u: 'starting', d: 'Scoped in writing before work starts.' },
                       { t: 'Indoor Air Quality Testing', p: '$249', u: 'starting', d: 'Clear written findings before you decide.' },
+                      { t: 'HVAC Restoration', p: '$499', u: 'starting', d: 'Air handler, blower and duct restoration scoped in writing.' },
                     ].map((c) => (
                       <div key={c.t} className="rounded-3xl border border-blue-100/70 bg-[#F4F8FE] p-6 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-lg">
                         <span className="inline-block rounded-full bg-blue-600 px-3 py-1 text-xs font-bold uppercase tracking-widest text-white">Written Quote Before Work</span>
@@ -242,7 +243,7 @@ export default function MoneyPage({ route }: { route: string }) {
                         </ul>
                       </div>
                     ))}
-                    <p className="text-sm leading-relaxed text-slate-500 sm:col-span-2">HVAC restoration, sanitizing, vent repair, pest removal and guards: Written Quote After Inspection.</p>
+                    <p className="text-sm leading-relaxed text-slate-500 sm:col-span-2">Sanitizing, vent repair, pest removal and guards: Written Quote After Inspection.</p>
                   </div>
                 ) : (
                   <p className="mt-4 text-lg text-slate-600 leading-relaxed">{s.body}</p>

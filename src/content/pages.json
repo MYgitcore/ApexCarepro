@@ -132,7 +132,7 @@
    "heroSub": "Air duct, dryer vent, coil and indoor air quality services with a transparent written quote first. You pay only after the job is done.",
    "heroImg": "/images/apex-technician-ceiling-vent-cleaning-houston.webp",
    "heroAlt": "Apex Duct Cleaning technician cleaning a ceiling air vent in a Houston home",
-   "answer": "Apex Duct Cleaning offers air duct cleaning from $199, dryer vent cleaning from $129, coil cleaning and maintenance from $199, and indoor air quality testing from $249 in Houston. HVAC restoration and commercial cleaning are priced by written quote after inspection. Every service starts with a transparent written scope, and you pay after the job is done.",
+   "answer": "Apex Duct Cleaning offers air duct cleaning from $199, dryer vent cleaning from $129, coil cleaning and maintenance from $199, and indoor air quality testing from $249, and HVAC restoration from $499 in Houston. Commercial cleaning is priced by written quote after inspection. Every service starts with a transparent written scope, and you pay after the job is done.",
    "service": "Air Duct Cleaning",
    "price": "199",
    "sections": [
@@ -142,7 +142,7 @@
     },
     {
      "h2": "Written Quote First, Pay After",
-     "body": "Inspection and condition photos first, then a transparent written scope and price before work starts. Unconfirmed or complex work, including HVAC restoration and commercial sites, is priced as Written Quote After Inspection. No upfront payment on any service."
+     "body": "Inspection and condition photos first, then a transparent written scope and price before work starts. HVAC restoration starts at $499, and complex or commercial work is priced as Written Quote After Inspection. No upfront payment on any service."
     },
     {
      "h2": "Serving Houston and Partner Cities",
@@ -160,7 +160,7 @@
     },
     {
      "q": "How is HVAC restoration priced?",
-     "a": "HVAC restoration is priced by written quote after inspection, because system condition and access change the scope."
+     "a": "HVAC restoration starts at $499. Final scope depends on system condition and access, so the full price is confirmed in writing after inspection before work starts."
     },
     {
      "q": "How do I book any service?",
@@ -203,7 +203,7 @@
     },
     {
      "h2": "Related Services & Pricing Menu",
-     "body": "Dryer vent cleaning from $129, coil cleaning and maintenance from $199, IAQ testing from $249, antimicrobial sanitizing, dryer vent repair and replacement, bird nest and pest removal with vent guards, commercial air duct cleaning and annual maintenance plans. HVAC restoration, air handler and blower restoration versus duct sealing, is priced as: Written Quote After Inspection.",
+     "body": "Dryer vent cleaning from $129, coil cleaning and maintenance from $199, IAQ testing from $249, antimicrobial sanitizing, dryer vent repair and replacement, bird nest and pest removal with vent guards, commercial air duct cleaning and annual maintenance plans. HVAC restoration, air handler and blower restoration versus duct sealing, starts at $499 with the final scope confirmed in writing.",
      "img": "/images/apex-branded-truck-houston.webp",
      "alt": "Apex Duct Cleaning branded service truck in Houston, Texas"
     },
@@ -331,7 +331,7 @@
    "sections": [
     {
      "h2": "Apex Houston Price Table",
-     "body": "Air duct cleaning: basic small-zone starting at $199; typical Houston one-system full cleaning $399–$699, written quote before work starts. Dryer vent cleaning: starting at $129 ground-floor. Coil cleaning and maintenance: starting at $199. Indoor air quality testing: starting at $249. HVAC restoration, sanitizing, vent repair, pest removal and guards: Written Quote After Inspection."
+     "body": "Air duct cleaning: basic small-zone starting at $199; typical Houston one-system full cleaning $399–$699, written quote before work starts. Dryer vent cleaning: starting at $129 ground-floor. Coil cleaning and maintenance: starting at $199. Indoor air quality testing: starting at $249. HVAC restoration: starting at $499. Sanitizing, vent repair, pest removal and guards: Written Quote After Inspection."
     },
     {
      "h2": "What the $199 Includes and Excludes",
@@ -443,15 +443,16 @@
   },
   {
    "route": "/hvac-restoration-houston/",
-   "title": "HVAC Restoration Houston TX | Written Quote, Pay After Job Done",
-   "meta": "HVAC restoration in Houston for air handler, blower and duct systems. Inspection first, Written Quote After Inspection, pay after job done. WhatsApp (608) 925-0728.",
+   "title": "HVAC Restoration Houston TX | From $499, Pay After Job Done",
+   "meta": "HVAC restoration in Houston from $499 for air handler, blower and duct systems. Inspection first, written scope, pay after job done. WhatsApp (608) 925-0728.",
    "h1": "HVAC Restoration in Houston, TX",
-   "badge": "Free Written Quote • Pay After Job Done",
-   "heroSub": "Air handler, blower and duct system restoration, inspected first and scoped in writing. Pay only after the job is done.",
+   "badge": "$499 Starting • Pay After Job Done",
+   "heroSub": "Air handler, blower and duct system restoration from $499, inspected first and scoped in writing. Pay only after the job is done.",
    "heroImg": "/images/attic-air-handler-duct-restoration.webp",
    "heroAlt": "Attic air handler and insulated ductwork during HVAC restoration in Houston",
-   "answer": "HVAC restoration in Houston is priced by Written Quote After Inspection because the right scope depends on the condition of your air handler, blower, coils and ductwork. Apex inspects first, documents what needs cleaning or restoration, confirms a transparent written scope and price, and you pay only after the job is done.",
+   "answer": "HVAC restoration in Houston starts at $499, with the final scope confirmed in writing after inspection because the right scope depends on the condition of your air handler, blower, coils and ductwork. Apex inspects first, documents what needs cleaning or restoration, confirms a transparent written scope and price, and you pay only after the job is done.",
    "service": "HVAC Restoration",
+   "price": "499",
    "sections": [
     {
      "h2": "What HVAC Restoration Can Include",
@@ -484,7 +485,7 @@
    "faqs": [
     {
      "q": "How much does HVAC restoration cost in Houston?",
-     "a": "It is priced by Written Quote After Inspection. The scope depends on system size, access and condition, so we inspect first and confirm the full price in writing before any work starts."
+     "a": "HVAC restoration starts at $499. The final scope depends on system size, access and condition, so we inspect first and confirm the full price in writing before any work starts."
     },
     {
      "q": "What is the difference between duct cleaning and HVAC restoration?",

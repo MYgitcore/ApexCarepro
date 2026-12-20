@@ -26,7 +26,7 @@ export const allServices = [
     benefits: ['Fire-Risk Reduction', 'Faster Drying', 'Lower Energy Bills', 'Pay After Job Done'],
   },
   {
-    id: 'hvac-restoration', title: 'HVAC Restoration', price: 'Written Quote After Inspection', path: '/hvac-restoration-houston/', icon: Wrench,
+    id: 'hvac-restoration', title: 'HVAC Restoration', price: 'From $499', path: '/hvac-restoration-houston/', icon: Wrench,
     image: '/images/attic-air-handler-duct-restoration.webp', width: 1247, height: 832,
     alt: 'Attic air handler and insulated ductwork during HVAC restoration',
     desc: 'Air handler, blower and duct system restoration scoped after inspection, with every step confirmed in writing.',
