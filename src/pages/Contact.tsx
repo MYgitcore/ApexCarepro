@@ -1,11 +1,8 @@
-import React, { useState, useEffect } from 'react';
-import { motion } from 'motion/react';
+import React, { useRef, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
-import { Phone, Mail, MapPin, Send, CheckCircle, Facebook, Twitter, Instagram, Linkedin, Loader2, MessageCircle } from 'lucide-react';
-import { db, handleFirestoreError, OperationType } from '../lib/firebase';
-import { collection, doc, onSnapshot, query, orderBy } from 'firebase/firestore';
-import { Service } from '../types';
+import { Phone, Mail, MapPin, Send, CheckCircle, CheckCircle2, Lock, Star, ShieldCheck, Facebook, Twitter, Instagram, Linkedin, Loader2, MessageCircle } from 'lucide-react';
 import emailjs from '@emailjs/browser';
+import Breadcrumbs from '../components/Breadcrumbs';
 
 const iconMap: { [key: string]: any } = {
   Phone, Mail, MapPin
@@ -14,45 +11,32 @@ const iconMap: { [key: string]: any } = {
 export default function Contact() {
   const [searchParams] = useSearchParams();
   const serviceParam = searchParams.get('service');
-  const [content, setContent] = useState<any>(null);
-  const [services, setServices] = useState<Service[]>([]);
-  const [loading, setLoading] = useState(true);
+  const content: any = null;
+  const services: any[] = [];
   const [formData, setFormData] = useState({
     name: '',
     email: '',
     phone: '',
     service: serviceParam || '',
+    street: '',
+    zip: '',
     message: '',
   });
+  const [honeypot, setHoneypot] = useState('');
+  const [humanCheck, setHumanCheck] = useState('');
+  const [humanError, setHumanError] = useState('');
+  const [math] = useState(() => ({ a: 2 + Math.floor(Math.random() * 7), b: 2 + Math.floor(Math.random() * 7) }));
+  const startedAt = useRef(Date.now());
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSuccess, setIsSuccess] = useState(false);
 
-  useEffect(() => {
-    const unsubContent = onSnapshot(doc(db, 'page_content', 'contact'), (docSnap) => {
-      if (docSnap.exists()) {
-        setContent(docSnap.data());
-      }
-      setLoading(false);
-    }, (error) => {
-      handleFirestoreError(error, OperationType.GET, 'page_content/contact');
-      setLoading(false);
-    });
-
-    const qServices = query(collection(db, 'services'), orderBy('title', 'asc'));
-    const unsubServices = onSnapshot(qServices, (snapshot) => {
-      setServices(snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() } as Service)));
-    }, (error) => {
-      handleFirestoreError(error, OperationType.LIST, 'services');
-    });
-
-    return () => {
-      unsubContent();
-      unsubServices();
-    };
-  }, []);
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    if (honeypot) { setIsSuccess(true); return; }
+    if (Date.now() - startedAt.current < 3000) { setHumanError('Please take a moment to review your details, then submit again.'); return; }
+    if (Number(humanCheck) !== math.a + math.b) { setHumanError(`Human Check: please answer ${math.a} + ${math.b} correctly.`); return; }
+    setHumanError('');
     setIsSubmitting(true);
 
     try {
@@ -87,7 +71,7 @@ export default function Contact() {
       }
 
       setIsSuccess(true);
-      setFormData({ name: '', email: '', phone: '', service: '', message: '' });
+      setFormData({ name: '', email: '', phone: '', service: '', street: '', zip: '', message: '' });
     } catch (error: any) {
       console.error('EmailJS submission error:', error);
       alert('Failed to send message: ' + (error?.text || error?.message || 'Please check your EmailJS keys and console logs.'));
@@ -102,7 +86,7 @@ export default function Contact() {
       description: 'Have questions about our services or need to schedule an inspection? Our team is here to help you breathe easier.',
       phone: '(608) 925-0728',
       email: 'info@apexductcleaning.com',
-      address: '123 Air Quality Way, Suite 100, Houston, TX 77001'
+      address: 'Serving Houston, TX & Nationwide USA Partner Cities'
     }),
     phone: '(608) 925-0728'
   };
@@ -119,42 +103,40 @@ export default function Contact() {
     { icon: MapPin, label: 'Visit Us', value: contactInfo.address, color: 'bg-blue-100 text-blue-600' },
   ];
 
+  const whyChooseUs = [
+    { icon: CheckCircle2, title: 'NADCA (ACR) Standards', sub: 'Industry Standard', card: 'bg-blue-50/70 border-blue-100 hover:border-blue-200', tile: 'bg-blue-100 text-blue-600' },
+    { icon: Lock, title: 'Written Scope First', sub: 'No Surprise Charges', card: 'bg-sky-50/70 border-sky-100 hover:border-sky-200', tile: 'bg-sky-100 text-sky-600' },
+    { icon: Star, title: 'Clean & Professional', sub: 'Pay After Job Done', card: 'bg-amber-50/80 border-amber-100 hover:border-amber-200', tile: 'bg-amber-100 text-amber-500' },
+    { icon: ShieldCheck, title: 'No Hidden Charges', sub: 'Pay After Job Done', card: 'bg-green-50/70 border-green-100 hover:border-green-200', tile: 'bg-green-100 text-green-600' },
+  ];
+
   return (
     <div className="pt-32 pb-24">
       <div className="container mx-auto px-4">
         {/* Header */}
         <div className="text-center max-w-3xl mx-auto mb-20">
-          <motion.span
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
+          <div className="mb-5"><Breadcrumbs route="/contact/" centered /></div>
+          <span
             className="text-blue-600 font-bold tracking-widest uppercase text-sm"
           >
             Contact Us
-          </motion.span>
-          <motion.h1
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.1 }}
+          </span>
+          <h1
             className="text-4xl md:text-6xl font-bold text-slate-900 tracking-tight mt-4"
           >
             {contactInfo.title}
-          </motion.h1>
-          <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.2 }}
+          </h1>
+          <p
             className="text-xl text-slate-600 mt-6 leading-relaxed"
           >
             {contactInfo.description}
-          </motion.p>
+          </p>
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-12">
           {/* Contact Form */}
-          <motion.div
-            initial={{ opacity: 0, scale: 0.95 }}
-            animate={{ opacity: 1, scale: 1 }}
-            className="lg:col-span-2 bg-white p-8 md:p-12 rounded-[40px] shadow-2xl border border-slate-100"
+          <div
+            id="quote-form" className="lg:col-span-2 scroll-mt-32 bg-white p-8 md:p-12 rounded-[40px] shadow-2xl border border-slate-100"
           >
             {isSuccess ? (
               <div className="h-full flex flex-col items-center justify-center text-center gap-6 py-12">
@@ -239,11 +221,28 @@ export default function Contact() {
                   </div>
                 </div>
 
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                  <div className="flex flex-col gap-2">
+                    <label className="text-sm font-bold text-slate-700 uppercase tracking-widest" htmlFor="street">Street Address</label>
+                    <input id="street" name="street_address" autoComplete="street-address" type="text" value={formData.street}
+                      onChange={(e) => setFormData({ ...formData, street: e.target.value })}
+                      className="p-4 rounded-2xl bg-slate-50 border border-slate-200 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:bg-white transition-all"
+                      placeholder="Street address" />
+                  </div>
+                  <div className="flex flex-col gap-2">
+                    <label className="text-sm font-bold text-slate-700 uppercase tracking-widest" htmlFor="zip">ZIP Code</label>
+                    <input id="zip" name="zip_code" autoComplete="postal-code" inputMode="numeric" maxLength={5} type="text" value={formData.zip}
+                      onChange={(e) => setFormData({ ...formData, zip: e.target.value.replace(/\D/g, '') })}
+                      className="p-4 rounded-2xl bg-slate-50 border border-slate-200 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:bg-white transition-all"
+                      placeholder="77001" />
+                  </div>
+                </div>
+
                 <div className="flex flex-col gap-2">
                   <label className="text-sm font-bold text-slate-700 uppercase tracking-widest" htmlFor="message">Your Message</label>
                   <textarea
                     id="message"
-                    name="message"
+                    name="message_text"
                     required
                     rows={5}
                     value={formData.message}
@@ -251,6 +250,19 @@ export default function Contact() {
                     className="p-4 rounded-2xl bg-slate-50 border border-slate-200 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:bg-white transition-all resize-none"
                     placeholder="Tell us about your needs..."
                   />
+                </div>
+
+                <input type="hidden" name="message" value={`${formData.message} Street Address: ${formData.street}. ZIP: ${formData.zip}.`} />
+                <div aria-hidden="true" className="absolute -left-[9999px] top-auto h-px w-px overflow-hidden">
+                  <label>Leave this field empty<input tabIndex={-1} autoComplete="off" value={honeypot} onChange={(e) => setHoneypot(e.target.value)} /></label>
+                </div>
+                <div className="flex flex-col gap-2">
+                  <label className="text-sm font-bold text-slate-700 uppercase tracking-widest" htmlFor="human-check">Human Check: {math.a} + {math.b} = ?</label>
+                  <input id="human-check" inputMode="numeric" required type="text" value={humanCheck}
+                    onChange={(e) => setHumanCheck(e.target.value.replace(/[^0-9]/g, ''))}
+                    className="p-4 rounded-2xl bg-slate-50 border border-slate-200 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:bg-white transition-all"
+                    placeholder="Your answer" />
+                  {humanError && <p className="text-sm font-semibold text-red-700" aria-live="polite">{humanError}</p>}
                 </div>
 
                 <button
@@ -262,16 +274,13 @@ export default function Contact() {
                 </button>
               </form>
             )}
-          </motion.div>
+          </div>
 
           {/* Contact Info Cards */}
           <div className="lg:col-span-1 flex flex-col gap-6">
             {contactItems.map((info, index) => (
-              <motion.div
+              <div
                 key={info.label}
-                initial={{ opacity: 0, x: 30 }}
-                animate={{ opacity: 1, x: 0 }}
-                transition={{ delay: index * 0.1 }}
                 className="p-6 md:p-8 rounded-3xl bg-slate-50 border border-slate-100 flex items-center gap-4 md:gap-6 hover:bg-white hover:shadow-2xl hover:shadow-blue-500/20 hover:-translate-y-1 transition-all duration-300"
               >
                 <div className={`p-4 rounded-2xl ${info.color} shrink-0`}>
@@ -290,7 +299,7 @@ export default function Contact() {
                     <span className="text-lg font-bold text-slate-900 break-words">{info.value}</span>
                   )}
                 </div>
-              </motion.div>
+              </div>
             ))}
 
             {/* Support Image Placeholder */}
@@ -302,7 +311,7 @@ export default function Contact() {
                 referrerPolicy="no-referrer"
                 loading="lazy"
                 onError={(e) => {
-                  (e.target as HTMLImageElement).src = 'https://picsum.photos/seed/hvac-support/800/600';
+                  (e.target as HTMLImageElement).src = '/images/apex-technician-vacuum-equipment.webp';
                 }}
               />
               <div className="absolute inset-0 flex flex-col items-center justify-center p-8 text-center bg-slate-900/40 backdrop-blur-[2px]">
@@ -350,85 +359,33 @@ export default function Contact() {
                 Follow us for air quality tips, special offers, and behind-the-scenes looks at our restoration projects.
               </p>
             </div>
-
-        {/* ✅ Trust Badges Section */}
-        <div className="mt-16 pt-16 border-t border-gray-200">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.3 }}
-            className="text-center mb-12"
-          >
-            <h2 className="text-3xl md:text-4xl font-bold text-slate-900 mb-3">Why Choose Us?</h2>
-            <p className="text-lg text-slate-600">Trusted by thousands for professional service and quality</p>
-          </motion.div>
-
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6">
-            {/* Badge 1: NADCA Certified */}
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.4 }}
-              className="flex flex-col items-center p-4 md:p-6 rounded-2xl md:rounded-3xl bg-blue-50/50 hover:bg-blue-50 transition-all group border border-blue-100/50 hover:border-blue-200 hover:shadow-lg"
-            >
-              <div className="w-12 h-12 md:w-14 md:h-14 bg-blue-600/10 rounded-full flex items-center justify-center mb-3 md:mb-4 group-hover:scale-110 transition-all">
-                <svg className="w-6 h-6 md:w-7 md:h-7 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
-                </svg>
-              </div>
-              <span className="text-xs md:text-sm font-bold text-slate-700 text-center">NADCA Certified</span>
-              <span className="text-xs text-slate-500 text-center">Industry Standard</span>
-            </motion.div>
-
-            {/* Badge 2: Licensed & Insured */}
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.5 }}
-              className="flex flex-col items-center p-4 md:p-6 rounded-2xl md:rounded-3xl bg-blue-50/50 hover:bg-blue-50 transition-all group border border-blue-100/50 hover:border-blue-200 hover:shadow-lg"
-            >
-              <div className="w-12 h-12 md:w-14 md:h-14 bg-blue-600/10 rounded-full flex items-center justify-center mb-3 md:mb-4 group-hover:scale-110 transition-all">
-                <svg className="w-6 h-6 md:w-7 md:h-7 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
-                </svg>
-              </div>
-              <span className="text-xs md:text-sm font-bold text-slate-700 text-center">Licensed & Insured</span>
-              <span className="text-xs text-slate-500 text-center">Full Protection</span>
-            </motion.div>
-
-            {/* Badge 3: 5-Star Service */}
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.6 }}
-              className="flex flex-col items-center p-4 md:p-6 rounded-2xl md:rounded-3xl bg-yellow-50/50 hover:bg-yellow-50 transition-all group border border-yellow-100/50 hover:border-yellow-200 hover:shadow-lg"
-            >
-              <div className="w-12 h-12 md:w-14 md:h-14 bg-yellow-500/10 rounded-full flex items-center justify-center mb-3 md:mb-4 group-hover:scale-110 transition-all">
-                <svg className="w-6 h-6 md:w-7 md:h-7 text-yellow-500" fill="currentColor" viewBox="0 0 20 20">
-                  <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
-                </svg>
-              </div>
-              <span className="text-xs md:text-sm font-bold text-slate-700 text-center">5-Star Service</span>
-              <span className="text-xs text-slate-500 text-center">★★★★★ 4.9/5</span>
-            </motion.div>
-
-            {/* Badge 4: No Hidden Charges */}
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.7 }}
-              className="flex flex-col items-center p-4 md:p-6 rounded-2xl md:rounded-3xl bg-green-50/50 hover:bg-green-50 transition-all group border border-green-100/50 hover:border-green-200 hover:shadow-lg"
-            >
-              <div className="w-12 h-12 md:w-14 md:h-14 bg-green-500/10 rounded-full flex items-center justify-center mb-3 md:mb-4 group-hover:scale-110 transition-all">
-                <svg className="w-6 h-6 md:w-7 md:h-7 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
-                </svg>
-              </div>
-              <span className="text-xs md:text-sm font-bold text-slate-700 text-center">No Hidden Charges</span>
-              <span className="text-xs text-slate-500 text-center">Pay After Job Done</span>
-            </motion.div>
           </div>
         </div>
+
+        {/* Why Choose Us, below the contact form */}
+        <section aria-labelledby="why-choose-us" className="mt-20 md:mt-24 pt-16 md:pt-20 border-t border-slate-200 pb-4">
+          <div
+            className="text-center max-w-3xl mx-auto mb-12 md:mb-14"
+          >
+            <h2 id="why-choose-us" className="text-4xl md:text-5xl font-extrabold text-[#0B2545] tracking-tight">Why Choose Us?</h2>
+            <p className="text-lg md:text-xl text-slate-600 mt-4 leading-relaxed">Professional service, written scope and pay-after-job-done peace of mind</p>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 md:gap-6 max-w-6xl mx-auto">
+            {whyChooseUs.map((item, i) => (
+              <div
+                key={item.title}
+                className={`flex flex-col items-center text-center px-6 py-10 md:py-12 rounded-[32px] border transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-slate-900/5 ${item.card}`}
+              >
+                <div className={`w-16 h-16 md:w-[72px] md:h-[72px] rounded-full flex items-center justify-center mb-6 ${item.tile}`}>
+                  <item.icon size={32} strokeWidth={2.2} aria-hidden="true" />
+                </div>
+                <h3 className="text-xl md:text-2xl font-extrabold text-[#0B2545] leading-snug">{item.title}</h3>
+                <p className="text-base md:text-lg text-slate-500 mt-2 leading-relaxed">{item.sub}</p>
+              </div>
+            ))}
+          </div>
+        </section>
       </div>
     </div>
   );

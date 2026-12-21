@@ -20,8 +20,6 @@ export default defineConfig(({mode}) => {
         output: {
           manualChunks: {
             'vendor-react': ['react', 'react-dom', 'react-router-dom'],
-            'vendor-firebase': ['firebase/app', 'firebase/auth', 'firebase/firestore'],
-            'vendor-motion': ['motion/react'],
             'vendor-utils': ['lucide-react', 'clsx', 'tailwind-merge'],
           },
         },

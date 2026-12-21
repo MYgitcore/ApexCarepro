@@ -194,8 +194,8 @@ export default function Services() {
             >
               <div className="rounded-[32px] overflow-hidden shadow-2xl border-4 border-white aspect-[3/2]">
                 <ReactCompareSlider
-                  itemOne={<ReactCompareSliderImage src="https://i.ibb.co/mrTLCkfG/Screenshot-2026-0412-144522.png" alt="Dryer Vent Before" referrerPolicy="no-referrer" style={{ objectFit: 'cover' }} />}
-                  itemTwo={<ReactCompareSliderImage src="https://i.ibb.co/8gjkbTjs/Screenshot-2026-0412-144542.png" alt="Dryer Vent After" referrerPolicy="no-referrer" style={{ objectFit: 'cover' }} />}
+                  itemOne={<ReactCompareSliderImage src="/images/dryer-before.webp" alt="Dryer Vent Before" referrerPolicy="no-referrer" style={{ objectFit: 'cover' }} />}
+                  itemTwo={<ReactCompareSliderImage src="/images/dryer-after.webp" alt="Dryer Vent After" referrerPolicy="no-referrer" style={{ objectFit: 'cover' }} />}
                   className="h-full"
                 />
               </div>
@@ -239,7 +239,7 @@ export default function Services() {
           </div>
           <div className="lg:w-1/2 relative">
             <div className="rounded-3xl overflow-hidden shadow-2xl">
-              <img src="https://picsum.photos/seed/process/800/1000" alt="Our process" className="w-full h-auto" referrerPolicy="no-referrer" loading="lazy" />
+              <img src="/images/rotary-brush-duct-cleaning.webp" alt="Our process" className="w-full h-auto" referrerPolicy="no-referrer" loading="lazy" />
             </div>
             <div className="absolute -bottom-10 -right-10 bg-white p-8 rounded-3xl shadow-xl border border-slate-100 hidden md:block">
               <div className="flex items-center gap-4">

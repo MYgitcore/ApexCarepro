@@ -3,10 +3,27 @@
   publish = "dist"
   functions = "netlify/functions"
 
+# Admin SPA fallback only, public routes are prerendered static HTML,
+# unknown public URLs return a real 404 (404.html).
 [[redirects]]
-  from = "/*"
+  from = "/admin-ddk"
   to = "/index.html"
   status = 200
+
+[[redirects]]
+  from = "/admin-ddk/*"
+  to = "/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/blog"
+  to = "/"
+  status = 301
+
+[[redirects]]
+  from = "/blog/*"
+  to = "/"
+  status = 301
 
 [build.environment]
   NODE_VERSION = "20"

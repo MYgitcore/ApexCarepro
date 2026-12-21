@@ -202,7 +202,7 @@ export default function ServiceDetail() {
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6">
               {[
-                { icon: Award, title: 'Certified Pros', desc: 'NADCA certified technicians.' },
+                { icon: Award, title: 'Certified Pros', desc: 'vetted, certified technicians.' },
                 { icon: Zap, title: 'Fast Service', desc: 'Same-day appointments.' },
               ].map((feature, i) => (
                 <motion.div

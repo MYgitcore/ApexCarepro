@@ -1,1 +1,4 @@
-/*    /index.html   200
+/admin-ddk  /index.html  200
+/admin-ddk/*  /index.html  200
+/blog  /  301
+/blog/*  /  301
