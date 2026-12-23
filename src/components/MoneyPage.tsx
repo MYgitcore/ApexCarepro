@@ -104,8 +104,10 @@ export default function MoneyPage({ route }: { route: string }) {
               </a>
             </div>
             <p className="text-sm text-slate-500 font-medium">
-              Nationwide / WhatsApp Dispatch Line:{' '}
-              <a href="tel:+16089250728" className="font-bold text-slate-800 hover:text-blue-600">(608) 925-0728</a>
+              Call (Houston / USA):{' '}
+              <a href="tel:+13464580862" className="font-bold text-slate-800 hover:text-blue-600">(346) 458-0862</a>
+              {' '}· WhatsApp Dispatch:{' '}
+              <a href="https://wa.me/16089250728" target="_blank" rel="noopener noreferrer" className="font-bold text-slate-800 hover:text-blue-600">(608) 925-0728</a>
               {' '}· {site.area}
             </p>
           </div>

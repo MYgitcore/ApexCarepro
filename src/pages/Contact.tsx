@@ -84,11 +84,11 @@ export default function Contact() {
     ...(content?.info || {
       title: 'Get in Touch',
       description: 'Have questions about our services or need to schedule an inspection? Our team is here to help you breathe easier.',
-      phone: '(608) 925-0728',
+      phone: '(346) 458-0862',
       email: 'info@apexductcleaning.com',
       address: 'Serving Houston, TX & Nationwide USA Partner Cities'
     }),
-    phone: '(608) 925-0728'
+    phone: '(346) 458-0862'
   };
 
   const servicesList = services.length > 0 ? services : [
@@ -98,7 +98,8 @@ export default function Contact() {
   ];
 
   const contactItems = [
-    { icon: MessageCircle, label: 'WhatsApp', value: '(608) 925-0728', href: 'https://wa.me/16089250728?text=Hello%2C%20I%27m%20interested%20in%20your%20duct%20cleaning%20services', color: 'bg-blue-100 text-blue-600' },
+    { icon: Phone, label: 'Call (Houston / USA)', value: '(346) 458-0862', href: 'tel:+13464580862', color: 'bg-blue-100 text-blue-600' },
+    { icon: MessageCircle, label: 'WhatsApp Dispatch', value: '(608) 925-0728', href: 'https://wa.me/16089250728?text=Hello%2C%20I%27m%20interested%20in%20your%20duct%20cleaning%20services', color: 'bg-blue-100 text-blue-600' },
     { icon: Mail, label: 'Email Us', value: contactInfo.email, href: `mailto:${contactInfo.email}`, color: 'bg-blue-100 text-blue-600' },
     { icon: MapPin, label: 'Visit Us', value: contactInfo.address, color: 'bg-blue-100 text-blue-600' },
   ];

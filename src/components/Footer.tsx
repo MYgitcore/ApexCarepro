@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { MessageCircle, Mail, MapPin, Facebook } from 'lucide-react';
+import { MessageCircle, Mail, MapPin, Facebook, Phone } from 'lucide-react';
 import Logo from './Logo';
 
 export default function Footer() {
@@ -34,7 +34,8 @@ export default function Footer() {
           <h2 className="text-lg font-extrabold text-[#0B2545]">Contact Info</h2>
           <ul className="mt-4 space-y-3">
             <li className="flex gap-3"><MapPin className="shrink-0 text-[#0052CC]" size={20} /><span>Serving Houston, TX &amp; Nationwide USA Partner Cities</span></li>
-            <li className="flex gap-3"><MessageCircle className="shrink-0 text-[#0052CC]" size={20} /><span>Nationwide / WhatsApp Dispatch Line<br /><a className="font-bold text-[#0052CC]" href="https://wa.me/16089250728" target="_blank" rel="noopener noreferrer">(608) 925-0728</a></span></li>
+            <li className="flex gap-3"><Phone className="shrink-0 text-[#0052CC]" size={20} /><span>Call (Houston / USA): <a className="font-bold text-[#0052CC]" href="tel:+13464580862">(346) 458-0862</a></span></li>
+            <li className="flex gap-3"><MessageCircle className="shrink-0 text-[#0052CC]" size={20} /><span>WhatsApp Dispatch: <a className="font-bold text-[#0052CC]" href="https://wa.me/16089250728" target="_blank" rel="noopener noreferrer">(608) 925-0728</a></span></li>
             <li className="flex gap-3"><Mail className="shrink-0 text-[#0052CC]" size={20} /><a href="mailto:info@apexductcleaning.com">info@apexductcleaning.com</a></li>
             <li className="font-semibold text-[#0B2545]">Flexible Same-Week Scheduling. Message Anytime on WhatsApp</li>
           </ul>
