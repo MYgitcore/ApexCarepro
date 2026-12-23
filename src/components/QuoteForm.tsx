@@ -1,7 +1,16 @@
 import { useRef, useState } from 'react';
 import emailjs from '@emailjs/browser';
 
-const services = ['Air Duct Cleaning','Dryer Vent Cleaning','Both (Bundle)','Coil Cleaning','IAQ Testing','HVAC Restoration','Commercial','Other'];
+const services = [
+  { label: 'Air Duct Cleaning (From $199)', value: 'Air Duct Cleaning' },
+  { label: 'Dryer Vent Cleaning (From $129)', value: 'Dryer Vent Cleaning' },
+  { label: 'HVAC Restoration (From $499)', value: 'HVAC Restoration' },
+  { label: 'Coil Cleaning & Maintenance (From $199)', value: 'Coil Cleaning' },
+  { label: 'Indoor Air Quality Testing (From $249)', value: 'IAQ Testing' },
+  { label: 'Commercial Air Duct Cleaning', value: 'Commercial Air Duct Cleaning' },
+  { label: 'Not Sure / Need Advice', value: 'Not Sure / Need Advice' },
+  { label: 'General Inquiry / Contact Only', value: 'General Inquiry / Contact Only' },
+];
 const sizes = ['Small zone','1 system (typical)','Large or multi-system','Commercial property'];
 
 export default function QuoteForm({ defaultService = 'Air Duct Cleaning', page = '/', priceBadge }: { defaultService?: string; page?: string; priceBadge?: string }) {
@@ -49,7 +58,6 @@ export default function QuoteForm({ defaultService = 'Air Duct Cleaning', page =
 
   const btn = 'w-full rounded-full bg-blue-600 px-5 py-3.5 font-bold text-white hover:bg-blue-700 hover:shadow-lg transition-all active:scale-[0.98] disabled:opacity-60';
   const input = 'w-full rounded-xl border border-slate-300 bg-white px-4 py-3.5 text-base text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#2196F3]';
-  const chip = (active: boolean) => `rounded-full border px-3 py-3 text-sm font-semibold text-left transition-colors ${active ? 'border-[#0052CC] bg-[#0052CC] text-white' : 'border-slate-300 bg-white text-slate-800 hover:border-[#2196F3]'}`;
 
   return (
     <div id="quote" className="rounded-[32px] border border-slate-100 bg-white p-6 sm:p-8 shadow-2xl shadow-blue-900/10">
@@ -75,8 +83,8 @@ export default function QuoteForm({ defaultService = 'Air Duct Cleaning', page =
           <button type="button" className={`${btn} mt-4`} onClick={() => /^\d{5}$/.test(zip) ? setStep(2) : setStatus('Please enter a valid 5-digit ZIP code.')}>Continue</button>
         </div>)}
         {step === 2 && (<div>
-          <p className="mb-2 font-semibold text-[#0B2545]">Service Type</p>
-          <div className="grid grid-cols-2 gap-2">{services.map((s) => <button type="button" key={s} className={chip(service === s)} onClick={() => setService(s)}>{s}</button>)}</div>
+          <label htmlFor="qservice" className="mb-2 block font-semibold text-[#0B2545]">Select Service</label>
+          <select id="qservice" value={service} onChange={(e) => setService(e.target.value)} className={input}>{services.map((s) => <option key={s.value} value={s.value}>{s.label}</option>)}</select>
           <div className="mt-4 flex gap-2"><button type="button" className="rounded-xl border border-slate-300 bg-white px-5 py-3.5 font-bold" onClick={() => setStep(1)}>Back</button><button type="button" className={btn} onClick={() => setStep(3)}>Continue</button></div>
         </div>)}
         {step === 3 && (<div className="space-y-3">

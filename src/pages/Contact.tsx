@@ -12,7 +12,6 @@ export default function Contact() {
   const [searchParams] = useSearchParams();
   const serviceParam = searchParams.get('service');
   const content: any = null;
-  const services: any[] = [];
   const [formData, setFormData] = useState({
     name: '',
     email: '',
@@ -91,10 +90,15 @@ export default function Contact() {
     phone: '(346) 458-0862'
   };
 
-  const servicesList = services.length > 0 ? services : [
-    { id: 'air-duct', title: 'Air Duct Cleaning' },
-    { id: 'hvac-restoration', title: 'HVAC Restoration' },
-    { id: 'dryer-vent', title: 'Dryer Vent Cleaning' }
+  const servicesList = [
+    { id: 'air-duct', label: 'Air Duct Cleaning (From $199)', value: 'Air Duct Cleaning' },
+    { id: 'dryer-vent', label: 'Dryer Vent Cleaning (From $129)', value: 'Dryer Vent Cleaning' },
+    { id: 'hvac-restoration', label: 'HVAC Restoration (From $499)', value: 'HVAC Restoration' },
+    { id: 'coil-cleaning', label: 'Coil Cleaning & Maintenance (From $199)', value: 'Coil Cleaning' },
+    { id: 'iaq-testing', label: 'Indoor Air Quality Testing (From $249)', value: 'IAQ Testing' },
+    { id: 'commercial', label: 'Commercial Air Duct Cleaning', value: 'Commercial Air Duct Cleaning' },
+    { id: 'not-sure', label: 'Not Sure / Need Advice', value: 'Not Sure / Need Advice' },
+    { id: 'general-inquiry', label: 'General Inquiry / Contact Only', value: 'General Inquiry / Contact Only' },
   ];
 
   const contactItems = [
@@ -216,7 +220,7 @@ export default function Contact() {
                     >
                       <option value="">Select a service</option>
                       {servicesList.map((s) => (
-                        <option key={s.id} value={s.title}>{s.title}</option>
+                        <option key={s.id} value={s.value}>{s.label}</option>
                       ))}
                     </select>
                   </div>
