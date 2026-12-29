@@ -2,3 +2,18 @@
 /admin-ddk/*  /index.html  200
 /blog  /  301
 /blog/*  /  301
+
+# Legacy indexed slugs -> current prerendered routes (GSC 29 Dec 2026)
+/commercial-duct-cleaning-houston  /commercial-air-duct-cleaning/  301
+/commercial-duct-cleaning-houston/*  /commercial-air-duct-cleaning/  301
+/indoor-air-quality-houston  /indoor-air-quality-testing-houston/  301
+/indoor-air-quality-houston/*  /indoor-air-quality-testing-houston/  301
+/commercial-coil-cleaning-houston  /coil-cleaning-houston/  301
+/commercial-coil-cleaning-houston/*  /coil-cleaning-houston/  301
+/about-us  /about/  301
+/about-us/*  /about/  301
+/privacy-policy  /privacy/  301
+/privacy-policy/*  /privacy/  301
+/terms-of-service  /terms/  301
+/terms-of-service/*  /terms/  301
+https://www.apexductcleaning.com/*  https://apexductcleaning.com/:splat  301!
