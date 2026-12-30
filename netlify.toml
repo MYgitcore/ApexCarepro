@@ -25,6 +25,74 @@
   to = "/"
   status = 301
 
+
+# Legacy indexed slugs -> current prerendered routes (GSC 29 Dec 2026)
+[[redirects]]
+  from = "/commercial-duct-cleaning-houston"
+  to = "/commercial-air-duct-cleaning/"
+  status = 301
+
+[[redirects]]
+  from = "/commercial-duct-cleaning-houston/*"
+  to = "/commercial-air-duct-cleaning/"
+  status = 301
+
+[[redirects]]
+  from = "/indoor-air-quality-houston"
+  to = "/indoor-air-quality-testing-houston/"
+  status = 301
+
+[[redirects]]
+  from = "/indoor-air-quality-houston/*"
+  to = "/indoor-air-quality-testing-houston/"
+  status = 301
+
+[[redirects]]
+  from = "/commercial-coil-cleaning-houston"
+  to = "/coil-cleaning-houston/"
+  status = 301
+
+[[redirects]]
+  from = "/commercial-coil-cleaning-houston/*"
+  to = "/coil-cleaning-houston/"
+  status = 301
+
+[[redirects]]
+  from = "/about-us"
+  to = "/about/"
+  status = 301
+
+[[redirects]]
+  from = "/about-us/*"
+  to = "/about/"
+  status = 301
+
+[[redirects]]
+  from = "/privacy-policy"
+  to = "/privacy/"
+  status = 301
+
+[[redirects]]
+  from = "/privacy-policy/*"
+  to = "/privacy/"
+  status = 301
+
+[[redirects]]
+  from = "/terms-of-service"
+  to = "/terms/"
+  status = 301
+
+[[redirects]]
+  from = "/terms-of-service/*"
+  to = "/terms/"
+  status = 301
+
+[[redirects]]
+  from = "https://www.apexductcleaning.com/*"
+  to = "https://apexductcleaning.com/:splat"
+  status = 301
+  force = true
+
 [build.environment]
   NODE_VERSION = "20"
 
